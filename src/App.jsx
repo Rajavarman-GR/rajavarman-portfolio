@@ -1,5 +1,7 @@
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 import SiteLayout from './components/layout/SiteLayout'
+import CustomCursor from './components/effects/CustomCursor'
+import PageTransition from './components/effects/PageTransition'
 import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
@@ -9,13 +11,24 @@ import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
 export default function App() {
-  return <SiteLayout><Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/about" element={<About />} />
-    <Route path="/projects" element={<Projects />} />
-    <Route path="/projects/:slug" element={<ProjectDetail />} />
-    <Route path="/experience" element={<Experience />} />
-    <Route path="/contact" element={<Contact />} />
-    <Route path="*" element={<NotFound />} />
-  </Routes></SiteLayout>
+  const location = useLocation()
+
+  return (
+    <>
+      <CustomCursor />
+      <SiteLayout>
+        <PageTransition>
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="/experience" element={<Experience />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </PageTransition>
+      </SiteLayout>
+    </>
+  )
 }

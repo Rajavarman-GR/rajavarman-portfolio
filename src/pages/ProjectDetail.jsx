@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowUpRight, Code2 } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Code2 } from 'lucide-react'
 import { projects } from '../data/projects'
+import Reveal from '../components/effects/Reveal'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -12,21 +13,68 @@ export default function ProjectDetail() {
 
   const details = project.caseStudy
 
-  return <main className="mx-auto max-w-6xl px-6 py-20">
-    <Link to="/projects" className="mb-12 inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><ArrowLeft size={16} /> All projects</Link>
-    <div className="max-w-4xl">
-      <p className="text-sm uppercase tracking-[0.2em] text-accent">{project.number} / {project.category}</p>
-      <h1 className="mt-5 font-display text-4xl leading-tight md:text-6xl">{project.title}</h1>
-      <p className="mt-4 text-lg text-muted">{project.subtitle}</p>
-      <p className="mt-8 max-w-3xl leading-8 text-muted">{project.description}</p>
-      <div className="mt-8 flex flex-wrap gap-4"><a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm text-white hover:bg-accent"><Code2 size={16} /> View source code <ArrowUpRight size={15} /></a></div>
-    </div>
+  return (
+    <main className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+      <Link to="/projects" className="mb-12 inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><ArrowLeft size={16} /> All projects</Link>
+      <Reveal className="max-w-4xl">
+        <p className="eyebrow">{project.number} / {project.category}</p>
+        <h1 className="mt-5 font-display text-4xl leading-tight md:text-6xl">{project.title}</h1>
+        <p className="mt-4 text-lg text-muted">{project.subtitle}</p>
+        <p className="mt-8 max-w-3xl leading-8 text-muted">{project.description}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={project.githubUrl} target="_blank" rel="noreferrer" className="button-primary"><Code2 size={16} /> View source code <ArrowUpRight size={15} /></a>
+          <Link to="/contact" className="button-secondary">Discuss this project <ArrowUpRight size={15} /></Link>
+        </div>
+      </Reveal>
 
-    <section className="mt-20 border-t border-line py-12"><p className="text-sm uppercase tracking-widest text-accent">01 / Overview</p><h2 className="mt-4 font-display text-3xl">Project overview</h2><p className="mt-5 max-w-4xl leading-8 text-muted">{details.overview}</p></section>
-    {project.images?.length > 0 && <section className="border-t border-line py-12" aria-label="Project visuals">{project.images.map((image) => <figure key={image.src} className="mt-10"><img src={image.src} alt={image.alt} loading="lazy" className="w-full border border-line" /><figcaption className="mt-3 text-sm text-muted">{image.caption}</figcaption></figure>)}</section>}
-    <section className="border-t border-line py-12"><p className="text-sm uppercase tracking-widest text-accent">02 / Architecture</p><h2 className="mt-4 font-display text-3xl">System architecture</h2><ul className="mt-8 grid gap-4 md:grid-cols-2">{details.architecture.map((item, index) => <li key={item} className="border border-line p-5 leading-7 text-muted"><span className="mb-3 block text-sm text-accent">{String(index + 1).padStart(2, '0')}</span>{item}</li>)}</ul></section>
-    <section className="border-t border-line py-12"><p className="text-sm uppercase tracking-widest text-accent">03 / Implementation</p><h2 className="mt-4 font-display text-3xl">Key implementation areas</h2><ul className="mt-8 space-y-4">{project.features.map((feature, index) => <li key={feature} className="flex gap-4 border-b border-line pb-4"><span className="text-sm text-accent">{String(index + 1).padStart(2, '0')}</span><span className="leading-7 text-muted">{feature}</span></li>)}</ul></section>
-    <section className="border-t border-line py-12"><p className="text-sm uppercase tracking-widest text-accent">04 / Validation</p><h2 className="mt-4 font-display text-3xl">Testing and technical boundaries</h2><ul className="mt-8 space-y-4">{details.validation.map((item) => <li key={item} className="leading-7 text-muted">{item}</li>)}</ul><p className="mt-8 border-l-2 border-accent pl-5 leading-7 text-muted">{details.scopeNote}</p></section>
-    <section className="mt-12 border-y border-line py-12"><p className="text-sm uppercase tracking-widest text-accent">Technologies</p><div className="mt-6 flex flex-wrap gap-3">{project.technologies.map((technology) => <span key={technology} className="border border-line px-4 py-2 text-sm">{technology}</span>)}</div></section>
-  </main>
+      <Reveal className="project-impact-block mt-16">
+        <div className="flex items-center gap-2 text-accent"><BriefcaseBusiness size={18} /><p className="eyebrow">CAREER RELEVANCE</p></div>
+        <h2 className="mt-4 font-display text-3xl">What this project demonstrates.</h2>
+        <p className="mt-5 max-w-4xl leading-8 text-muted">{project.careerRelevance}</p>
+        <div className="mt-6 flex flex-wrap gap-2">{project.careerSignals?.map((signal) => <span key={signal} className="career-signal">{signal}</span>)}</div>
+      </Reveal>
+
+      <Reveal className="mt-16 border-t border-line py-12">
+        <p className="eyebrow">01 / OVERVIEW</p>
+        <h2 className="mt-4 font-display text-3xl">Project overview</h2>
+        <p className="mt-5 max-w-4xl leading-8 text-muted">{details.overview}</p>
+      </Reveal>
+
+      {project.images?.length > 0 && (
+        <Reveal className="border-t border-line py-12" aria-label="Project visuals">
+          <p className="eyebrow">VISUAL SYSTEM MAP</p>
+          {project.images.map((image) => (
+            <figure key={image.src} className="mt-8">
+              <img src={image.src} alt={image.alt} loading="lazy" className="w-full border border-line bg-white" />
+              <figcaption className="mt-3 text-sm text-muted">{image.caption}</figcaption>
+            </figure>
+          ))}
+        </Reveal>
+      )}
+
+      <Reveal className="border-t border-line py-12">
+        <p className="eyebrow">02 / ARCHITECTURE</p>
+        <h2 className="mt-4 font-display text-3xl">System architecture</h2>
+        <ul className="mt-8 grid gap-4 md:grid-cols-2">{details.architecture.map((item, index) => <li key={item} className="border border-line p-5 leading-7 text-muted"><span className="mb-3 block text-sm text-accent">{String(index + 1).padStart(2, '0')}</span>{item}</li>)}</ul>
+      </Reveal>
+
+      <Reveal className="border-t border-line py-12">
+        <p className="eyebrow">03 / IMPLEMENTATION</p>
+        <h2 className="mt-4 font-display text-3xl">Key implementation areas</h2>
+        <ul className="mt-8 space-y-4">{project.features.map((feature, index) => <li key={feature} className="flex gap-4 border-b border-line pb-4"><span className="text-sm text-accent">{String(index + 1).padStart(2, '0')}</span><span className="leading-7 text-muted">{feature}</span></li>)}</ul>
+      </Reveal>
+
+      <Reveal className="border-t border-line py-12">
+        <p className="eyebrow">04 / VALIDATION</p>
+        <h2 className="mt-4 font-display text-3xl">Testing and technical boundaries</h2>
+        <ul className="mt-8 space-y-4">{details.validation.map((item) => <li key={item} className="leading-7 text-muted">{item}</li>)}</ul>
+        <p className="mt-8 border-l-2 border-accent pl-5 leading-7 text-muted">{details.scopeNote}</p>
+      </Reveal>
+
+      <Reveal className="mt-12 border-y border-line py-12">
+        <p className="eyebrow">TECHNOLOGIES</p>
+        <div className="mt-6 flex flex-wrap gap-3">{project.technologies.map((technology) => <span key={technology} className="project-tech-tag">{technology}</span>)}</div>
+      </Reveal>
+    </main>
+  )
 }

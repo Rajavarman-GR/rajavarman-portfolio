@@ -1,223 +1,191 @@
 import { Link } from 'react-router'
-import { projects } from '../data/projects'
 import {
+  ArrowDown,
   ArrowUpRight,
-  MoveRight,
-  ShieldCheck,
-  Network,
   Activity,
+  Network,
+  ShieldCheck,
+  Terminal,
 } from 'lucide-react'
+import { projects } from '../data/projects'
+import CyberParticleField from '../components/effects/CyberParticleField'
+import Reveal from '../components/effects/Reveal'
+import SOCChallenge from '../components/interactions/SOCChallenge'
 
-function Home() {
+const focusAreas = [
+  {
+    icon: ShieldCheck,
+    title: 'Security Engineering',
+    description: 'Secure system design, defensive controls and practical security implementation.',
+  },
+  {
+    icon: Network,
+    title: 'Network & OT Security',
+    description: 'Network segmentation, packet analysis and infrastructure protection.',
+  },
+  {
+    icon: Activity,
+    title: 'Cyber Operations',
+    description: 'Threat detection, vulnerability assessment and incident investigation.',
+  },
+]
+
+export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl px-6">
+    <div className="overflow-hidden">
+      <div className="mx-auto max-w-7xl px-6">
+        <section className="home-hero grid min-h-[78vh] items-center gap-10 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
+          <div className="relative z-10">
+            <Reveal>
+              <p className="eyebrow mb-7">SECURITY ENGINEERING / CYBER OPERATIONS</p>
+              <h1 className="home-title font-display text-5xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+                Engineering
+                <br />
+                <span className="italic text-accent">security.</span>
+                <br />
+                Defending systems.
+              </h1>
+              <p className="mt-8 max-w-xl text-base leading-8 text-muted">
+                I'm Rajavarman G.R., a Cybersecurity-focused Computer Science student interested in security engineering, network defence, OT security operations and threat detection. I build practical tools and lab environments to understand and address security challenges.
+              </p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link to="/projects" className="button-primary">
+                  Explore projects <ArrowUpRight size={17} />
+                </Link>
+                <Link to="/contact" className="button-secondary">
+                  Get in touch <ArrowUpRight size={16} />
+                </Link>
+              </div>
+            </Reveal>
 
-      {/* HERO */}
-
-      <section className="grid min-h-[78vh] items-center gap-12 py-20 lg:grid-cols-[1.35fr_0.65fr]">
-
-        <div>
-          <p className="mb-8 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-            Security Engineering / Cyber Operations
-          </p>
-
-          <h1 className="font-display text-5xl leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
-            Engineering
-            <br />
-            <span className="italic text-accent">
-              security.
-            </span>
-            <br />
-            Defending systems.
-          </h1>
-
-          <p className="mt-8 max-w-xl text-base leading-8 text-muted">
-            I'm Rajavarman G.R., a Cybersecurity-focused Computer
-            Science student interested in security engineering,
-            network defence, OT security operations and threat detection.
-            I build practical tools and lab environments to understand
-            and address real-world security challenges.
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-4">
-
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-3 bg-ink px-6 py-4 text-sm text-white hover:bg-accent"
-            >
-              Explore Projects <ArrowUpRight size={17} />
-            </Link>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-3 border border-line px-6 py-4 text-sm hover:border-ink"
-            >
-              Get in Touch <MoveRight size={17} />
-            </Link>
-
-            <a
-              href="/resume.pdf"
-              download="Rajavarman_GR_Resume.pdf"
-              className="inline-flex items-center gap-2 border border-line px-5 py-3 text-sm hover:border-accent"
-            >
-              Download Resume
-            </a>
-
+            <Reveal delay={130} className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6">
+              <div>
+                <p className="font-display text-3xl sm:text-4xl">2027</p>
+                <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">Expected graduation</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl sm:text-4xl">7.29</p>
+                <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">CGPA / 10</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl sm:text-4xl">01</p>
+                <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">Featured internship</p>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-8 border-t border-line pt-7">
-
-            <div>
-              <p className="font-display text-3xl">2027</p>
-              <p className="mt-1 text-xs text-muted">Expected Graduation</p>
+          <Reveal delay={160} className="cyber-visual-panel">
+            <div className="cyber-visual-grid" />
+            <div className="cyber-visual-header">
+              <span><span className="status-pulse" /> NETWORK INTELLIGENCE</span>
+              <span>MODEL / 3D-01</span>
             </div>
-
-            <div>
-              <p className="font-display text-3xl">7.29</p>
-              <p className="mt-1 text-xs text-muted">CGPA / 10</p>
+            <CyberParticleField />
+            <div className="cyber-visual-center-label">
+              <span className="cyber-orbit-label">PACKET FLOW</span>
+              <span className="cyber-orbit-value">SIGNAL / ANALYSIS</span>
             </div>
-
-            <div>
-              <p className="font-display text-3xl">01</p>
-              <p className="mt-1 text-xs text-muted">Featured Internship</p>
+            <div className="cyber-visual-footer">
+              <span>INTERACTIVE PARTICLE FIELD</span>
+              <span>MOVE POINTER TO DISTURB</span>
             </div>
+            <span className="cyber-corner cyber-corner-tl" />
+            <span className="cyber-corner cyber-corner-br" />
+          </Reveal>
+        </section>
 
+        <Reveal className="scroll-cue" delay={200}>
+          <span>SCROLL TO EXPLORE</span>
+          <ArrowDown size={15} />
+          <span className="scroll-cue-line" />
+        </Reveal>
+
+        <Reveal className="approach-strip">
+          <div>
+            <p className="eyebrow">MY APPROACH</p>
+            <p className="approach-quote font-display">
+              Understand the system. Investigate the signal. Engineer a stronger defence.
+            </p>
           </div>
-        </div>
+          <div className="approach-meta">
+            <Terminal size={18} />
+            <span>OBSERVE / ANALYSE / IMPROVE</span>
+          </div>
+        </Reveal>
 
-        {/* PROFESSIONAL FOCUS */}
+        <section className="py-20">
+          <Reveal className="section-heading-row">
+            <div>
+              <p className="eyebrow">AREAS OF FOCUS</p>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl">Where I build depth.</h2>
+            </div>
+            <Link to="/about" className="text-link">More about me <ArrowUpRight size={16} /></Link>
+          </Reveal>
 
-        <aside className="border border-line bg-white/40 p-7">
-
-          <p className="text-xs uppercase tracking-[0.2em] text-muted">
-            Professional Focus
-          </p>
-
-          <div className="mt-9 space-y-8">
-
-            {[
-              {
-                icon: ShieldCheck,
-                title: 'Security Engineering',
-                description: 'Secure systems, network controls and defensive architecture.',
-              },
-              {
-                icon: Network,
-                title: 'Network & OT Security',
-                description: 'Network segmentation, packet analysis and infrastructure security.',
-              },
-              {
-                icon: Activity,
-                title: 'Cyber Operations',
-                description: 'Threat detection, vulnerability assessment and incident response.',
-              },
-            ].map((item) => {
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {focusAreas.map((item, index) => {
               const Icon = item.icon
-
               return (
-                <div key={item.title} className="flex gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-accent">
-                    <Icon size={20} />
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+                <Reveal key={item.title} delay={index * 90} className="focus-card">
+                  <span className="focus-card-number">0{index + 1}</span>
+                  <div className="focus-card-icon"><Icon size={21} /></div>
+                  <h3 className="mt-7 font-display text-2xl">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-muted">{item.description}</p>
+                </Reveal>
               )
             })}
-
           </div>
+        </section>
 
-          <div className="mt-9 border-t border-line pt-6">
-            <p className="text-xs uppercase tracking-widest text-muted">
-              Based in
-            </p>
-            <p className="mt-2 text-sm font-medium">
-              Chennai, Tamil Nadu, India
-            </p>
+        <section className="border-t border-line py-20">
+          <Reveal className="section-heading-row">
+            <div>
+              <p className="eyebrow">TECHNICAL PORTFOLIO</p>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl">Selected work.</h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Projects that demonstrate how I approach network investigation, defensive architecture and practical detection engineering.</p>
+            </div>
+            <Link to="/projects" className="text-link">All projects <ArrowUpRight size={16} /></Link>
+          </Reveal>
+
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {projects.map((project, index) => (
+              <Reveal key={project.slug} delay={index * 100} className="home-project-card">
+                <div className="home-project-topline">
+                  <span className="eyebrow">{project.number} / {project.category}</span>
+                  <span className="project-index-mark">0{index + 1}</span>
+                </div>
+                <h3 className="mt-9 font-display text-3xl sm:text-4xl">{project.title}</h3>
+                <p className="mt-2 text-sm italic text-accent">{project.subtitle}</p>
+                <p className="mt-5 text-sm leading-7 text-muted">{project.description}</p>
+                <div className="career-relevance-mini">
+                  <p className="eyebrow">CAREER RELEVANCE</p>
+                  <p className="mt-2 text-sm leading-6">{project.careerRelevance}</p>
+                </div>
+                <div className="mt-7 flex flex-wrap items-center gap-5">
+                  <Link to={`/projects/${project.slug}`} className="text-link">Explore case study <ArrowUpRight size={16} /></Link>
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-link text-muted">Source code <ArrowUpRight size={15} /></a>
+                </div>
+              </Reveal>
+            ))}
           </div>
+        </section>
 
-        </aside>
-      </section>
+        <Reveal className="challenge-intro">
+          <p className="eyebrow">A SMALL INTERACTIVE EXERCISE</p>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Think like an analyst.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Try three short defensive-security scenarios. Identify the signal, review the evidence and see how an analyst might reason about it.</p>
+        </Reveal>
+        <SOCChallenge />
 
-      {/* PROFILE STATEMENT */}
-
-      <section className="border-y border-line py-10">
-        <p className="text-xs uppercase tracking-[0.2em] text-accent">
-          My Approach
-        </p>
-
-        <p className="mt-5 max-w-4xl font-display text-2xl leading-relaxed sm:text-3xl">
-          "Understanding how systems operate, identifying where they
-          can fail, and engineering practical solutions to make them
-          more secure."
-        </p>
-      </section>
-
-      {/* SELECTED PROJECTS */}
-
-      <section className="py-20">
-
-        <div className="flex flex-wrap items-end justify-between gap-5">
+        <Reveal className="home-contact-cta">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-accent">
-              Technical Portfolio
-            </p>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-              Selected Work.
-            </h2>
+            <p className="eyebrow text-white/60">PROFESSIONAL CONNECTIONS</p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-white sm:text-5xl">Curious about security. Focused on building what comes next.</h2>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-white/65">Open to connecting with cybersecurity professionals, mentors and teams working on security engineering, network defence and OT security.</p>
           </div>
-
-          <Link
-            to="/projects"
-            className="flex items-center gap-2 text-sm hover:text-accent"
-          >
-            All Projects <ArrowUpRight size={16} />
-          </Link>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <article key={project.slug} className="border border-line p-7 transition hover:border-accent">
-              <p className="text-xs uppercase tracking-widest text-accent">{project.number} / {project.category}</p>
-              <h3 className="mt-10 font-display text-3xl">{project.title}</h3>
-              <p className="mt-4 text-sm leading-7 text-muted">{project.description}</p>
-              <div className="mt-8 flex flex-wrap gap-5 text-sm font-medium">
-                <Link to={`/projects/${project.slug}`} className="inline-flex items-center gap-2 hover:text-accent">View case study <ArrowUpRight size={16} /></Link>
-                <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-accent">Source code <ArrowUpRight size={16} /></a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* CAREER CTA */}
-
-      <section className="mb-20 bg-ink px-8 py-14 text-white sm:px-14">
-
-        <p className="text-xs uppercase tracking-[0.2em] text-gray-400">
-          Professional Connections
-        </p>
-
-        <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">
-          Exploring opportunities in cybersecurity and security engineering.
-        </h2>
-
-        <Link
-          to="/contact"
-          className="mt-8 inline-flex items-center gap-3 border-b border-white pb-2 text-sm hover:text-orange-300"
-        >
-          Let's Connect <ArrowUpRight size={17} />
-        </Link>
-
-      </section>
-
+          <Link to="/contact" className="button-primary button-primary-light mt-8">Let's connect <ArrowUpRight size={17} /></Link>
+        </Reveal>
+      </div>
     </div>
   )
 }
-
-export default Home
