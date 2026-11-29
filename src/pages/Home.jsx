@@ -10,6 +10,7 @@ import {
 import { projects } from '../data/projects'
 import CyberParticleField from '../components/effects/CyberParticleField'
 import Reveal from '../components/effects/Reveal'
+import Ticker from '../components/effects/Ticker'
 import SOCChallenge from '../components/interactions/SOCChallenge'
 
 const focusAreas = [
@@ -100,6 +101,8 @@ export default function Home() {
           <span className="scroll-cue-line" />
         </Reveal>
 
+        <Ticker />
+
         <Reveal className="approach-strip">
           <div>
             <p className="eyebrow">MY APPROACH</p>
@@ -157,11 +160,7 @@ export default function Home() {
                 <h3 className="mt-9 font-display text-3xl sm:text-4xl">{project.title}</h3>
                 <p className="mt-2 text-sm italic text-accent">{project.subtitle}</p>
                 <p className="mt-5 text-sm leading-7 text-muted">{project.description}</p>
-                <div className="project-summary-panel mt-6">
-                  <p className="eyebrow">PROJECT SUMMARY</p>
-                  <p className="mt-2 text-sm leading-6"><strong>Problem:</strong> {project.problem}</p>
-                  <p className="mt-2 text-sm leading-6"><strong>Result:</strong> {project.result}</p>
-                </div>
+                <p className="mt-4 text-sm leading-6 text-muted"><strong>Problem:</strong> {project.problem} <strong>Result:</strong> {project.result}</p>
                 <div className="mt-7 flex flex-wrap items-center gap-5">
                   <Link to={`/projects/${project.slug}`} className="text-link">Explore case study <ArrowUpRight size={16} /></Link>
                   <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-link text-muted">Source code <ArrowUpRight size={15} /></a>

@@ -8,13 +8,13 @@ export default function ProjectDetail() {
   const project = projects.find((item) => item.slug === slug)
 
   if (!project) {
-    return <main className="min-h-[65vh] px-6 py-24"><h1 className="font-display text-4xl">Project not found</h1><Link to="/projects" className="mt-6 inline-flex items-center gap-2"><ArrowLeft size={16} /> Back to projects</Link></main>
+    return <div className="min-h-[65vh] px-6 py-24"><h1 className="font-display text-4xl">Project not found</h1><Link to="/projects" className="mt-6 inline-flex items-center gap-2"><ArrowLeft size={16} /> Back to projects</Link></div>
   }
 
   const details = project.caseStudy
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Link to="/projects" className="mb-12 inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><ArrowLeft size={16} /> All projects</Link>
       <Reveal className="max-w-4xl">
         <p className="eyebrow">{project.number} / {project.category}</p>
@@ -78,6 +78,6 @@ export default function ProjectDetail() {
         <p className="eyebrow">TECHNOLOGIES</p>
         <div className="mt-6 flex flex-wrap gap-3">{project.technologies.map((technology) => <span key={technology} className="project-tech-tag">{technology}</span>)}</div>
       </Reveal>
-    </main>
+    </div>
   )
 }

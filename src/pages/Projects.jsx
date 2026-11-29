@@ -10,7 +10,7 @@ export default function Projects() {
   const filteredProjects = activeCategory === 'All' ? projects : projects.filter((project) => project.category === activeCategory)
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Reveal className="max-w-3xl">
         <p className="eyebrow">SELECTED WORK / TECHNICAL PORTFOLIO</p>
         <h1 className="mt-6 font-display text-5xl md:text-7xl">Projects &<br /><span className="italic text-accent">engineering.</span></h1>
@@ -37,6 +37,6 @@ export default function Projects() {
         <p className="max-w-xl text-sm leading-7 text-muted">Interested in the implementation details or the engineering decisions behind a project?</p>
         <a className="text-link" href="https://github.com/Rajavarman-GR" target="_blank" rel="noreferrer">Explore GitHub <ArrowUpRight size={16} /></a>
       </Reveal>
-    </main>
+    </div>
   )
 }

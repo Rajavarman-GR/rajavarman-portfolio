@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
@@ -15,10 +15,17 @@ const linkStyle = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup" aria-label="R. RAJAVARMAN G.R. CYBERSECURITY / ENGINEERING home">
+        <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup">
           <span className="brand-monogram">R<span>.</span></span>
           <span className="brand-copy"><strong>RAJAVARMAN G.R.</strong><small>CYBERSECURITY / ENGINEERING</small></span>
         </Link>

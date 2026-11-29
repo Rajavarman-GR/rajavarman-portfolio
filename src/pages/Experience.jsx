@@ -11,7 +11,7 @@ function ExperienceCard({ item, index }) {
           <h3 className="font-display text-2xl md:text-3xl">{item.role}</h3>
           <span className="border border-line px-3 py-1 text-xs text-muted">{item.type}</span>
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"><span>{item.organization}</span><span>{item.period}</span></div>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"><span>{item.organization}</span>{item.period !== item.type && <span>{item.period}</span>}</div>
         <p className="mt-5 max-w-2xl leading-8 text-muted">{item.description}</p>
         {item.highlights?.length > 0 && (
           <ul className="mt-5 space-y-2">
@@ -25,7 +25,7 @@ function ExperienceCard({ item, index }) {
 
 export default function Experience() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Reveal className="max-w-3xl">
         <p className="eyebrow">PROFESSIONAL JOURNEY</p>
         <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">Experience &<br /><span className="italic text-accent">leadership.</span></h1>
@@ -49,6 +49,6 @@ export default function Experience() {
           <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf" className="button-primary w-fit">Download resume <ArrowUpRight size={17} /></a>
         </div>
       </Reveal>
-    </main>
+    </div>
   )
 }

@@ -25,7 +25,7 @@ const approach = [
 
 export default function About() {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
+    <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
       <Reveal className="about-hero">
         <p className="eyebrow">ABOUT / BACKGROUND</p>
         <h1 className="mt-5 max-w-5xl font-display text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
@@ -126,6 +126,6 @@ export default function About() {
         </Reveal>
         <CertificationSection />
       </section>
-    </main>
+    </div>
   )
 }
