@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">SD-WAN IT/OT security lab topology</title>
+  <desc id="desc">Simulated IT and OT zones connect through a segmented branch router over primary WAN1 and backup WAN2 links to headquarters. A path-health controller manages failover, and detectors monitor simulated attacks.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a34e32"/></marker>
+    <style>
+      .bg{fill:#f7f6f2}.box{fill:#fff;stroke:#deddd6;stroke-width:2}.zone{fill:#f1e8e3;stroke:#a34e32;stroke-width:2}.title{font:600 22px 'DM Sans',Arial,sans-serif;fill:#1c1c1a}.sub{font:16px 'DM Sans',Arial,sans-serif;fill:#77766f}.label{font:600 14px 'DM Sans',Arial,sans-serif;fill:#a34e32;letter-spacing:2px}.line{fill:none;stroke:#a34e32;stroke-width:4;marker-end:url(#arrow)}.secondary{fill:none;stroke:#77766f;stroke-width:4;stroke-dasharray:9 7;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="650" rx="18"/>
+  <text class="label" x="55" y="58">SIMULATED BRANCH NETWORK · ISOLATED LINUX LAB</text>
+  <g transform="translate(56 152)"><rect class="zone" width="205" height="112" rx="14"/><text class="title" x="24" y="47">IT Zone</text><text class="sub" x="24" y="77">user / service namespace</text></g>
+  <g transform="translate(56 328)"><rect class="zone" width="205" height="112" rx="14"/><text class="title" x="24" y="47">OT Zone</text><text class="sub" x="24" y="77">segmented plant namespace</text></g>
+  <g transform="translate(346 223)"><rect class="box" width="218" height="132" rx="14"/><rect x="346" y="223" width="7" height="132" rx="4" fill="#a34e32"/><text class="title" x="371" y="266">Branch Router</text><text class="sub" x="371" y="296">default-deny forwarding</text><text class="sub" x="371" y="322">IT ↔ OT isolation</text></g>
+  <g transform="translate(676 130)"><rect class="box" width="174" height="84" rx="14"/><text class="title" x="24" y="39">WAN1 · primary</text><text class="sub" x="24" y="65">path with health checks</text></g>
+  <g transform="translate(676 356)"><rect class="box" width="174" height="84" rx="14"/><text class="title" x="24" y="39">WAN2 · backup</text><text class="sub" x="24" y="65">failover path</text></g>
+  <g transform="translate(954 223)"><rect class="box" width="190" height="132" rx="14"/><rect x="954" y="223" width="7" height="132" rx="4" fill="#a34e32"/><text class="title" x="979" y="270">HQ Router</text><text class="sub" x="979" y="300">headquarters gateway</text></g>
+  <g transform="translate(954 430)"><rect class="box" width="190" height="84" rx="14"/><text class="title" x="979" y="466">HQ Server</text><text class="sub" x="979" y="490">lab destination</text></g>
+  <path class="line" d="M261 208H338M261 384H305V336H338M564 252L668 176M564 326L668 398M850 172L946 252M850 398L946 326M1049 355V422"/>
+  <g transform="translate(346 486)"><rect class="box" width="350" height="102" rx="14"/><text class="label" x="22" y="30">CONTROL PLANE</text><text class="title" x="22" y="62">Path-health controller</text><text class="sub" x="22" y="86">WAN1 failover / recovery to WAN2</text></g>
+  <g transform="translate(730 486)"><rect class="box" width="414" height="102" rx="14"/><text class="label" x="22" y="30">SECURITY MONITORING</text><text class="title" x="22" y="62">Attack detectors + Flask dashboard</text><text class="sub" x="22" y="86">flood · ARP spoof · rogue gateway</text></g>
+  <path class="secondary" d="M476 355V478M937 355V478"/>
+  <text class="sub" x="56" y="616">Linux namespaces · bridges · veth pairs · no connection to real OT equipment</text>
+</svg>

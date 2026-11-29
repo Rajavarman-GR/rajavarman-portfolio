@@ -1,0 +1,14 @@
+import SkillSection from '../components/SkillSection'
+import CertificationSection from '../components/CertificationSection'
+
+export default function About() {
+  const interests = ['Security Operations', 'Threat Detection', 'Network Security', 'Incident Response']
+  return <div className="mx-auto max-w-6xl px-6 py-20"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">About / Background</p><h1 className="mt-5 max-w-4xl font-display text-5xl leading-tight sm:text-6xl">Learning, building and exploring the world of cybersecurity.</h1>
+    <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_0.7fr]"><div><h2 className="font-display text-3xl">Who I am.</h2><p className="mt-6 text-base leading-8 text-muted">I'm Rajavarman G.R., an undergraduate Computer Science and Engineering student specializing in Cybersecurity at B.S. Abdur Rahman Crescent Institute of Science and Technology.</p><p className="mt-5 text-base leading-8 text-muted">My interests revolve around security operations, network security, threat detection and incident response. I enjoy understanding how systems work, identifying security weaknesses and developing practical solutions through experimentation.</p><p className="mt-5 text-base leading-8 text-muted">My long-term goal is to build a career in cybersecurity, develop strong defensive security capabilities and contribute to building resilient digital environments.</p></div>
+      <div className="border border-line p-7"><p className="text-xs uppercase tracking-widest text-muted">Education</p><h3 className="mt-6 font-display text-2xl">B.Tech</h3><p className="mt-2 text-sm leading-7">Computer Science & Engineering</p><p className="text-sm leading-7 text-muted">Cybersecurity Specialization</p><div className="my-6 border-t border-line" /><p className="text-sm font-medium">B.S. Abdur Rahman Crescent Institute of Science and Technology</p><p className="mt-3 text-sm text-muted">Expected Graduation: 2027</p></div></div>
+    <section className="mt-20 border-t border-line pt-12"><h2 className="font-display text-3xl">Areas of interest.</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{interests.map((item, i) => <div key={item} className="border border-line p-5"><p className="text-xs text-accent">0{i + 1}</p><h3 className="mt-6 text-sm font-medium">{item}</h3></div>)}</div></section>
+    <section className="mt-20 border-t border-line pt-12"><p className="text-xs uppercase tracking-widest text-accent">Leadership & Community</p><h2 className="mt-4 font-display text-3xl">Beyond technical work.</h2><p className="mt-6 max-w-3xl text-base leading-8 text-muted">President of Crescent Cybertronics Security Club (CCSC), contributing to student-led cybersecurity initiatives, technical events, knowledge-sharing activities and community engagement.</p></section>
+    <SkillSection />
+    <CertificationSection />
+  </div>
+}

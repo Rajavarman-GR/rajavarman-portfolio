@@ -1,0 +1,85 @@
+export const projects = [
+  {
+    number: '01',
+    slug: 'network-packet-sniffer',
+    githubUrl: 'https://github.com/Rajavarman-GR/Network-Packet-Sniffer',
+    images: [
+      {
+        src: '/images/projects/network-sniffer/architecture.svg',
+        alt: 'Architecture diagram showing packet capture, processing, protocol decoding, investigation, GUI, and the separate optional 23-feature classifier path.',
+        caption: 'Application flow and optional local runtime-classifier path.',
+      },
+    ],
+    title: 'Network Packet Sniffer',
+    subtitle: 'Passive Packet Analysis and Investigation Workbench',
+    category: 'Network Security',
+    status: 'Developed',
+    description: 'A Python desktop application designed for authorized live packet capture and PCAP investigation, providing structured workspaces for traffic analysis.',
+    technologies: ['Python', 'Scapy', 'Tkinter', 'Scikit-learn', 'PCAP Analysis', 'GitHub Actions CI'],
+    features: [
+      'Authorized live packet capture and PCAP review.',
+      'Overview, Packets, Flows, Investigation and Statistics workspaces.',
+      'Plugin-based DNS, HTTP, TLS, FTP and ICMP decoders.',
+      'Beginner, Analyst and Raw decoder views.',
+      'Optional local 23-feature packet classifier.',
+      '158 tests passed in reported local validation; latest Python 3.11 GitHub Actions confirmation is pending.',
+    ],
+    caseStudy: {
+      overview: 'A Python desktop application for authorized live packet capture and PCAP investigation. It provides structured packet analysis, protocol decoding, retained-window traffic investigation and optional local AI predictions.',
+      architecture: [
+        'Scapy handles live packet capture and PCAP input.',
+        'A Tkinter interface provides Overview, Packets, Flows, Investigation and Statistics workspaces.',
+        'A plugin-based Decoder supports DNS, HTTP, TLS, FTP, ICMP and ICMPv6.',
+        'An optional runtime classifier uses a distinct 23-feature packet schema.',
+      ],
+      validation: [
+        '158 tests passed in the reported local working-tree validation under Python 3.14.4.',
+        'GitHub Actions is configured for Python 3.11; confirmation after the latest corrective changes is still pending.',
+      ],
+      scopeNote: 'This is an educational and defensive analysis workbench, not a production IDS/IPS. It does not provide TCP stream reassembly, session reconstruction or TLS decryption. Investigation is limited to the retained packet window.',
+    },
+  },
+  {
+    number: '02',
+    slug: 'sdwan-it-ot-security-lab',
+    githubUrl: 'https://github.com/Rajavarman-GR/sdwan-it-ot-security-lab',
+    images: [
+      {
+        src: '/images/projects/sdwan-lab/topology.svg',
+        alt: 'Simulated IT and OT zones connected through a branch router over primary and backup WAN links to headquarters, with path-health control and attack monitoring.',
+        caption: 'Lab topology, resilient WAN paths and monitoring components.',
+      },
+    ],
+    title: 'SD-WAN IT/OT Security Lab',
+    subtitle: 'Simulation and Detection of Network Attacks',
+    category: 'Industrial & Network Security',
+    status: 'Developed',
+    description: 'A single-VM simulated branch network environment with segmented IT/OT zones and a two-path SD-WAN connection to headquarters.',
+    technologies: ['Linux Namespaces', 'iptables', 'tc/netem', 'Python', 'Flask', 'Network Attack Detection'],
+    features: [
+      'Simulated branch network using Linux namespaces, veth pairs and bridges.',
+      'Segmented IT/OT network architecture.',
+      'Default-deny iptables security enforcement.',
+      'Automatic WAN failover and fail-back controller.',
+      'Link flood, ARP spoofing and rogue-gateway attack simulations.',
+      'Attack-specific detection mechanisms and automatic flood-source blocking.',
+      'Flask-based security alert dashboard.',
+    ],
+    caseStudy: {
+      overview: 'A self-contained Linux lab that simulates a branch network with segmented IT and OT zones, connected to headquarters through primary and backup WAN paths. It demonstrates network segmentation, path resilience and detection of simulated network attacks.',
+      architecture: [
+        'Seven Linux network namespaces represent endpoints, routers and servers.',
+        'Linux bridges and veth pairs connect the virtual network segments.',
+        'iptables enforces default-deny forwarding and prevents direct IT-to-OT communication.',
+        'A Python controller handles WAN1 failover to WAN2 and fail-back when the primary path recovers.',
+        'A Flask dashboard presents path status and security alerts.',
+      ],
+      validation: [
+        'The lab includes link-flooding, ARP-spoofing and rogue-gateway attack scenarios.',
+        'Each attack has a corresponding detector; the flood detector can automatically block the identified source.',
+        'Sample scenario outputs and logs are documented in the repository.',
+      ],
+      scopeNote: 'The environment is simulated on one Linux machine using network namespaces. It does not interact with real industrial hardware or external networks. ARP spoofing and rogue-gateway scenarios generate detection alerts rather than claiming automatic prevention.',
+    },
+  },
+]
