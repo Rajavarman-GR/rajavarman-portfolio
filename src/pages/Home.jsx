@@ -8,10 +8,10 @@ import {
   Terminal,
 } from 'lucide-react'
 import { projects } from '../data/projects'
-import CyberParticleField from '../components/effects/CyberParticleField'
+import SentinelGrid from '../components/effects/SentinelGrid'
+import DefenceStory from '../components/effects/DefenceStory'
 import Reveal from '../components/effects/Reveal'
 import Ticker from '../components/effects/Ticker'
-import SOCChallenge from '../components/interactions/SOCChallenge'
 
 const focusAreas = [
   {
@@ -33,7 +33,7 @@ const focusAreas = [
 
 export default function Home() {
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-x-clip">
       <div className="mx-auto max-w-7xl px-6">
         <section className="home-hero grid min-w-0 min-h-[78vh] items-center gap-10 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
           <div className="relative z-10 min-w-0">
@@ -59,14 +59,10 @@ export default function Home() {
               </div>
             </Reveal>
 
-            <Reveal delay={130} className="mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line pt-6">
+            <Reveal delay={130} className="mt-12 grid max-w-xl grid-cols-2 gap-4 border-t border-line pt-6">
               <div>
                 <p className="font-display text-3xl sm:text-4xl">2027</p>
                 <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">Expected graduation</p>
-              </div>
-              <div>
-                <p className="font-display text-3xl sm:text-4xl">7.29</p>
-                <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">CGPA / 10</p>
               </div>
               <div>
                 <p className="font-display text-3xl sm:text-4xl">01</p>
@@ -78,17 +74,13 @@ export default function Home() {
           <Reveal delay={160} className="cyber-visual-panel">
             <div className="cyber-visual-grid" />
             <div className="cyber-visual-header">
-              <span><span className="status-pulse" /> NETWORK INTELLIGENCE</span>
-              <span>MODEL / 3D-01</span>
+              <span><span className="status-pulse" /> IT/OT SENTINEL GRID</span>
+              <span>3D LAB MODEL</span>
             </div>
-            <CyberParticleField />
-            <div className="cyber-visual-center-label">
-              <span className="cyber-orbit-label">PACKET FLOW</span>
-              <span className="cyber-orbit-value">SIGNAL / ANALYSIS</span>
-            </div>
+            <SentinelGrid className="hero-canvas" />
             <div className="cyber-visual-footer">
-              <span>INTERACTIVE PARTICLE FIELD</span>
-              <span>MOVE POINTER TO DISTURB</span>
+              <span>SIMULATED NETWORK</span>
+              <span>MOVE POINTER TO ROTATE</span>
             </div>
             <span className="cyber-corner cyber-corner-tl" />
             <span className="cyber-corner cyber-corner-br" />
@@ -102,6 +94,11 @@ export default function Home() {
         </Reveal>
 
         <Ticker />
+      </div>
+
+      <DefenceStory />
+
+      <div className="mx-auto max-w-7xl px-6">
 
         <Reveal className="approach-strip">
           <div>
@@ -169,13 +166,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-
-        <Reveal className="challenge-intro">
-          <p className="eyebrow">A SMALL INTERACTIVE EXERCISE</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl">Think like an analyst.</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Try three short defensive-security scenarios. Identify the signal, review the evidence and see how an analyst might reason about it.</p>
-        </Reveal>
-        <SOCChallenge />
 
         <Reveal className="home-contact-cta">
           <div>

@@ -4,6 +4,7 @@ import CustomCursor from './components/effects/CustomCursor'
 import PageTransition from './components/effects/PageTransition'
 import RouteEffects from './components/effects/RouteEffects'
 import ScrollProgress from './components/effects/ScrollProgress'
+import QuizPopup from './components/interactions/QuizPopup'
 import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
@@ -20,6 +21,7 @@ export default function App() {
       <RouteEffects />
       <ScrollProgress />
       <CustomCursor />
+      <QuizPopup />
       <SiteLayout>
         <PageTransition>
           <Routes location={location}>
