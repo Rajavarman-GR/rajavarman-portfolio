@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup" aria-label="Rajavarman G.R. home">
+        <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup" aria-label="R. RAJAVARMAN G.R. CYBERSECURITY / ENGINEERING home">
           <span className="brand-monogram">R<span>.</span></span>
           <span className="brand-copy"><strong>RAJAVARMAN G.R.</strong><small>CYBERSECURITY / ENGINEERING</small></span>
         </Link>

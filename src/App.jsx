@@ -1,4 +1,7 @@
+import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
+import { initEnhancements } from './enhance'
+import './enhance.css'
 import SiteLayout from './components/layout/SiteLayout'
 import CustomCursor from './components/effects/CustomCursor'
 import PageTransition from './components/effects/PageTransition'
@@ -12,6 +15,8 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   const location = useLocation()
+
+  useEffect(() => initEnhancements(), [])
 
   return (
     <>

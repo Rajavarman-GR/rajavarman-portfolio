@@ -34,11 +34,11 @@ export default function Home() {
   return (
     <div className="overflow-hidden">
       <div className="mx-auto max-w-7xl px-6">
-        <section className="home-hero grid min-h-[78vh] items-center gap-10 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
-          <div className="relative z-10">
+        <section className="home-hero grid min-w-0 min-h-[78vh] items-center gap-10 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
+          <div className="relative z-10 min-w-0">
             <Reveal>
               <p className="eyebrow mb-7">SECURITY ENGINEERING / CYBER OPERATIONS</p>
-              <h1 className="home-title font-display text-5xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="home-title min-w-0 font-display text-5xl leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">
                 Engineering
                 <br />
                 <span className="italic text-accent">security.</span>
@@ -157,9 +157,10 @@ export default function Home() {
                 <h3 className="mt-9 font-display text-3xl sm:text-4xl">{project.title}</h3>
                 <p className="mt-2 text-sm italic text-accent">{project.subtitle}</p>
                 <p className="mt-5 text-sm leading-7 text-muted">{project.description}</p>
-                <div className="career-relevance-mini">
-                  <p className="eyebrow">CAREER RELEVANCE</p>
-                  <p className="mt-2 text-sm leading-6">{project.careerRelevance}</p>
+                <div className="project-summary-panel mt-6">
+                  <p className="eyebrow">PROJECT SUMMARY</p>
+                  <p className="mt-2 text-sm leading-6"><strong>Problem:</strong> {project.problem}</p>
+                  <p className="mt-2 text-sm leading-6"><strong>Result:</strong> {project.result}</p>
                 </div>
                 <div className="mt-7 flex flex-wrap items-center gap-5">
                   <Link to={`/projects/${project.slug}`} className="text-link">Explore case study <ArrowUpRight size={16} /></Link>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, BriefcaseBusiness, CheckCircle2, Code2 } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
 import Reveal from './effects/Reveal'
 
@@ -13,12 +13,11 @@ export default function ProjectCard({ project }) {
       <p className="mt-3 text-sm italic text-accent">{project.subtitle}</p>
       <p className="mt-6 text-sm leading-7 text-muted">{project.description}</p>
 
-      <div className="project-career-panel mt-8">
-        <div className="flex items-center gap-2 text-accent"><BriefcaseBusiness size={16} /><p className="eyebrow">CAREER RELEVANCE</p></div>
-        <p className="mt-3 text-sm leading-7">{project.careerRelevance}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.careerSignals?.map((signal) => <span className="career-signal" key={signal}>{signal}</span>)}
-        </div>
+      <div className="project-summary-panel mt-8">
+        <p className="eyebrow">PROJECT SUMMARY</p>
+        <p className="mt-3 text-sm leading-6"><strong>Problem:</strong> {project.problem}</p>
+        <p className="mt-2 text-sm leading-6"><strong>Work:</strong> {project.work}</p>
+        <p className="mt-2 text-sm leading-6"><strong>Result:</strong> {project.result}</p>
       </div>
 
       <div className="mt-9 border-t border-line pt-7">

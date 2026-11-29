@@ -59,7 +59,7 @@
   box-shadow: 0 12px 28px rgba(23, 27, 29, 0.18);
 }
 .button-primary:active,
-.button-secondary:active { transform: translateY(0) scale(0.985); }
+.button-secondary:active { transform: translateY(0); }
 .button-secondary {
   border: 1px solid #c9c6bd;
   background: transparent;
@@ -237,14 +237,13 @@
 .approach-meta { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; padding-bottom: 5px; color: var(--color-muted); font-family: ui-monospace, monospace; font-size: 9px; letter-spacing: 0.12em; }
 .section-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
 .focus-card { position: relative; min-height: 250px; border: 1px solid var(--color-line); background: rgba(255,255,255,0.26); padding: 26px; transition: border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease; }
-.focus-card:hover { transform: translateY(-5px); border-color: rgba(163,78,50,0.55); box-shadow: 0 14px 35px rgba(28,28,26,0.06); }
+.focus-card:hover { border-color: rgba(163,78,50,0.55); box-shadow: 0 14px 35px rgba(28,28,26,0.06); }
 .focus-card-number { position: absolute; top: 25px; right: 25px; color: #b8b4aa; font-family: ui-monospace, monospace; font-size: 10px; }
 .focus-card-icon { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(163,78,50,0.28); color: var(--color-accent); }
 .home-project-card { border: 1px solid var(--color-line); background: rgba(255,255,255,0.3); padding: clamp(24px, 3vw, 36px); transition: border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease; }
-.home-project-card:hover { transform: translateY(-5px); border-color: rgba(163,78,50,0.55); box-shadow: 0 16px 38px rgba(28,28,26,0.07); }
+.home-project-card:hover { border-color: rgba(163,78,50,0.55); box-shadow: 0 16px 38px rgba(28,28,26,0.07); }
 .home-project-topline { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .project-index-mark { color: rgba(163,78,50,0.22); font-family: var(--font-display); font-size: 38px; }
-.career-relevance-mini { margin-top: 24px; border-left: 2px solid var(--color-accent); background: rgba(163,78,50,0.055); padding: 14px 16px; }
 .home-contact-cta { margin: 0 0 84px; padding: clamp(30px, 5vw, 60px); background: radial-gradient(circle at 90% 15%, rgba(163,78,50,0.26), transparent 36%), #171b1d; }
 
 /* About page */
@@ -258,7 +257,7 @@
 .about-profile-meta span { color: var(--color-muted); }
 .about-profile-meta strong { font-weight: 650; text-align: right; }
 .about-focus-card { min-height: 230px; border: 1px solid var(--color-line); padding: 23px; transition: transform 220ms ease, border-color 220ms ease; }
-.about-focus-card:hover { transform: translateY(-4px); border-color: var(--color-accent); }
+.about-focus-card:hover { border-color: var(--color-accent); }
 .about-focus-number { color: #b8b4aa; font-family: ui-monospace, monospace; font-size: 10px; }
 .about-approach-card { padding: 32px 28px; }
 .about-leadership-panel { display: grid; grid-template-columns: 54px 1fr; gap: 22px; align-items: start; border: 1px solid var(--color-line); background: rgba(255,255,255,0.32); padding: clamp(24px, 4vw, 42px); }
@@ -266,10 +265,10 @@
 
 /* Project case-study additions */
 .project-card-premium { display: block; border: 1px solid var(--color-line); background: rgba(255,255,255,0.35); padding: clamp(24px, 3.5vw, 38px); transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
-.project-card-premium:hover { transform: translateY(-3px); border-color: rgba(163,78,50,0.6); box-shadow: 0 16px 42px rgba(28,28,26,0.06); }
+.project-card-premium:hover { border-color: rgba(163,78,50,0.6); box-shadow: 0 16px 42px rgba(28,28,26,0.06); }
 .project-status { border: 1px solid var(--color-line); padding: 6px 10px; color: var(--color-muted); font-size: 10px; }
-.project-career-panel, .project-impact-block { border: 1px solid rgba(163,78,50,0.22); background: rgba(163,78,50,0.055); padding: 22px; }
-.career-signal, .project-tech-tag { display: inline-flex; align-items: center; border: 1px solid var(--color-line); background: rgba(255,255,255,0.45); padding: 7px 10px; color: var(--color-muted); font-size: 10px; }
+.project-summary-panel { border: 1px solid rgba(163,78,50,0.22); background: rgba(163,78,50,0.055); padding: 22px; }
+.project-tech-tag { display: inline-flex; align-items: center; border: 1px solid var(--color-line); background: rgba(255,255,255,0.45); padding: 7px 10px; color: var(--color-muted); font-size: 10px; }
 
 /* Interactive SOC mini challenge */
 .challenge-intro { padding-top: 20px; }
@@ -300,6 +299,7 @@
 .site-footer { overflow: hidden; background: #171b1d; color: white; }
 .footer-main { padding-top: 58px; padding-bottom: 46px; }
 .footer-callout { display: flex; align-items: end; justify-content: space-between; gap: 32px; border-bottom: 1px solid rgba(255,255,255,0.13); padding-bottom: 44px; }
+.footer-callout-label { color: #f0c8b9; }
 .footer-contact-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 9px; border-bottom: 1px solid rgba(255,255,255,0.6); padding: 0 0 9px; color: white; font-size: 12px; transition: color 180ms ease, gap 180ms ease; }
 .footer-contact-link:hover { gap: 13px; color: #e4a184; }
 .footer-columns { display: grid; grid-template-columns: 1.4fr 0.7fr 0.7fr; gap: 40px; padding-top: 38px; }

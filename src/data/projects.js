@@ -15,8 +15,9 @@ export const projects = [
     category: 'Network Security',
     status: 'Developed',
     description: 'A Python desktop application designed for authorized live packet capture and PCAP investigation, providing structured workspaces for traffic analysis.',
-    careerRelevance: 'Builds practical foundations for SOC analysis and network defence by demonstrating packet capture, protocol interpretation, traffic investigation and evidence-led triage.',
-    careerSignals: ['Packet and protocol analysis', 'Traffic investigation', 'Evidence-based triage', 'Python security tooling'],
+    problem: 'Packet capture and PCAP investigation need a clear way to inspect protocols and traffic flows.',
+    work: 'Built a Python/Tkinter workbench with Scapy capture, PCAP review, protocol decoders and an optional local classifier.',
+    result: 'A structured desktop workflow for packet investigation, with 158 tests passing in local validation.',
     technologies: ['Python', 'Scapy', 'Tkinter', 'Scikit-learn', 'PCAP Analysis', 'GitHub Actions CI'],
     features: [
       'Authorized live packet capture and PCAP review.',
@@ -57,8 +58,9 @@ export const projects = [
     category: 'Industrial & Network Security',
     status: 'Developed',
     description: 'A single-VM simulated branch network environment with segmented IT/OT zones and a two-path SD-WAN connection to headquarters.',
-    careerRelevance: 'Demonstrates network-security engineering relevant to OT security and infrastructure defence: segmentation policy, resilient connectivity, attack simulation, detection logic and alert presentation.',
-    careerSignals: ['IT/OT segmentation', 'Firewall policy enforcement', 'WAN resilience and failover', 'Attack detection and alerting'],
+    problem: 'IT and OT networks need clear boundaries, resilient paths and visibility into simulated attacks.',
+    work: 'Built an isolated Linux lab with segmented namespaces, default-deny rules, dual-WAN control and attack detectors.',
+    result: 'A single-VM environment demonstrating IT/OT separation, failover, detection and alerting.',
     technologies: ['Linux Namespaces', 'iptables', 'tc/netem', 'Python', 'Flask', 'Network Attack Detection'],
     features: [
       'Simulated branch network using Linux namespaces, veth pairs and bridges.',

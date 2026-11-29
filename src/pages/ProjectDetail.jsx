@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, Code2 } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Code2 } from 'lucide-react'
 import { projects } from '../data/projects'
 import Reveal from '../components/effects/Reveal'
 
@@ -27,11 +27,14 @@ export default function ProjectDetail() {
         </div>
       </Reveal>
 
-      <Reveal className="project-impact-block mt-16">
-        <div className="flex items-center gap-2 text-accent"><BriefcaseBusiness size={18} /><p className="eyebrow">CAREER RELEVANCE</p></div>
-        <h2 className="mt-4 font-display text-3xl">What this project demonstrates.</h2>
-        <p className="mt-5 max-w-4xl leading-8 text-muted">{project.careerRelevance}</p>
-        <div className="mt-6 flex flex-wrap gap-2">{project.careerSignals?.map((signal) => <span key={signal} className="career-signal">{signal}</span>)}</div>
+      <Reveal className="project-summary-panel mt-16">
+        <p className="eyebrow">PROJECT SUMMARY</p>
+        <h2 className="mt-4 font-display text-3xl">Problem, work and result.</h2>
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <p className="leading-7 text-muted"><strong className="text-ink">Problem:</strong> {project.problem}</p>
+          <p className="leading-7 text-muted"><strong className="text-ink">Work:</strong> {project.work}</p>
+          <p className="leading-7 text-muted"><strong className="text-ink">Result:</strong> {project.result}</p>
+        </div>
       </Reveal>
 
       <Reveal className="mt-16 border-t border-line py-12">
