@@ -461,3 +461,7 @@
     font-size: 0.7rem;
   }
 }
+
+.world-quality{position:absolute;z-index:6;right:5vw;top:1rem;color:#cbd7ec;font:400 .8rem var(--font-mono)}
+.world-quality select{color:#eef3ff;background:#0c1428;border:1px solid #465470;border-radius:3px;padding:.4rem}
+@media(prefers-reduced-motion:reduce){.world-quality{display:none}}

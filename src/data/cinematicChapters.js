@@ -10,8 +10,8 @@ export const chapters = [
   {
     id: 'descent',
     label: 'Descent',
-    eye: [3, 5, 9],
-    target: [4, 3, -2],
+    eye: [3, 5.6, 9],
+    target: [4, 2.3, -2],
     fov: 52,
   },
   {

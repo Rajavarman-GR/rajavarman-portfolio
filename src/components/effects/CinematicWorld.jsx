@@ -1,10 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
+import { initialTier, sceneQuality } from '../../data/sceneQuality'
 import { chapters } from '../../data/cinematicChapters'
 
 export default function CinematicWorld() {
   const host = useRef(null),
     nav = useRef(null)
   const [active, setActive] = useState(0)
+  const [preference, setPreference] = useState(() => {
+    try {
+      const value = localStorage.getItem('world-quality')
+      return Object.hasOwn(sceneQuality, value) ? value : 'auto'
+    } catch {
+      return 'auto'
+    }
+  })
+  const [automatic, setAutomatic] = useState(initialTier)
+  const tier = preference === 'auto' ? automatic : preference
+  function selectQuality(event) {
+    const value = event.target.value
+    setPreference(value)
+    if (value === 'auto') setAutomatic(initialTier())
+    try {
+      localStorage.setItem('world-quality', value)
+    } catch {
+      /* Storage is optional. */
+    }
+  }
   useEffect(() => {
     const root = host.current.closest('.portfolio-home'),
       surface = host.current
@@ -24,7 +45,7 @@ export default function CinematicWorld() {
       const y = scrollY + innerHeight * 0.18
       let index = 0
       while (index < bounds.length - 1 && y >= bounds[index + 1]) index++
-      setActive(index)
+      if (surface.dataset.chapter !== chapters[index].id) setActive(index)
       const end =
         bounds[index + 1] ??
         root.getBoundingClientRect().bottom + scrollY - innerHeight * 0.45
@@ -54,7 +75,10 @@ export default function CinematicWorld() {
       try {
         const { mountWorld } = await import('./worldScene')
         if (disposed || token !== generation) return
-        destroy = mountWorld(surface, root)
+        destroy = mountWorld(surface, root, tier, () => {
+          if (preference === 'auto')
+            setAutomatic(tier === 'high' ? 'balanced' : 'performance')
+        })
       } catch {
         surface.dataset.ready = 'false'
       }
@@ -69,7 +93,10 @@ export default function CinematicWorld() {
       }
     })
     if (route && route.dataset.stage !== 'idle') {
-      arrival.observe(route, { attributes: true, attributeFilter: ['data-stage'] })
+      arrival.observe(route, {
+        attributes: true,
+        attributeFilter: ['data-stage'],
+      })
     } else {
       load()
     }
@@ -88,12 +115,21 @@ export default function CinematicWorld() {
       window.removeEventListener('resize', measure)
       motion.removeEventListener('change', load)
     }
-  }, [])
+  }, [tier, preference])
   return (
     <>
       <div ref={host} className="cinema-world" aria-hidden="true">
         <div className="world-still" />
       </div>
+      <label className="world-quality">
+        Visual quality{' '}
+        <select value={preference} onChange={selectQuality}>
+          <option value="auto">Auto ({tier})</option>
+          <option value="high">High</option>
+          <option value="balanced">Balanced</option>
+          <option value="performance">Performance</option>
+        </select>
+      </label>
       <nav className="chapter-rail" ref={nav} aria-label="Homepage chapters">
         {chapters.map((c, i) => (
           <a

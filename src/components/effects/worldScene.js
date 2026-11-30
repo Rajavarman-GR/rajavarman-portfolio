@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { sceneQuality } from '../../data/sceneQuality'
 import { chapters } from '../../data/cinematicChapters'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -102,31 +103,40 @@ float noise3(vec3 p){
 function geometry(points) {
   return new T.BufferGeometry().setFromPoints(points)
 }
-function ring(parent, radius, color, opacity, tilt = 0) {
-  const points = Array.from(
-    { length: 180 },
-    (_, i) =>
-      new T.Vector3(
-        Math.cos((i * tau) / 180) * radius,
-        Math.sin((i * tau) / 180) * radius,
-        0,
-      ),
-  )
-  const obj = new T.LineLoop(
-    geometry(points),
-    new T.LineBasicMaterial({ color, transparent: true, opacity }),
-  )
-  obj.rotation.x = tilt
-  parent.add(obj)
-  return obj
+// A single indexed line batch retains per-ring colour and alpha.
+function rings(parent, specifications, segments, material) {
+  const positions = [],
+    colors = [],
+    indices = []
+  for (const [radius, tint, alpha, tilt = 0] of specifications) {
+    const color = new T.Color(tint),
+      base = positions.length / 3
+    for (let i = 0; i < segments; i++) {
+      const angle = (tau * i) / segments,
+        y = Math.sin(angle) * radius
+      positions.push(
+        Math.cos(angle) * radius,
+        y * Math.cos(tilt),
+        y * Math.sin(tilt),
+      )
+      colors.push(color.r, color.g, color.b, alpha)
+      indices.push(base + i, base + ((i + 1) % segments))
+    }
+  }
+  const batch = new T.BufferGeometry()
+  batch.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
+  batch.setAttribute('color', new T.Float32BufferAttribute(colors, 4))
+  batch.setIndex(indices)
+  parent.add(new T.LineSegments(batch, material))
 }
 
-export function mountWorld(host, root) {
+export function mountWorld(host, root, tier, lowerTier) {
+  const preset = sceneQuality[tier]
   const canvas = document.createElement('canvas')
   const mobile = innerWidth < 760
   const context = canvas.getContext('webgl2', {
     alpha: true,
-    antialias: !mobile,
+    antialias: tier === 'high' && !mobile,
     powerPreference: 'low-power',
   })
   if (!context) return () => {}
@@ -134,9 +144,10 @@ export function mountWorld(host, root) {
     canvas,
     context,
     alpha: true,
-    antialias: !mobile,
+    antialias: tier === 'high' && !mobile,
   })
   host.append(canvas)
+  host.dataset.tier = tier
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(44, 1, 0.15, 150)
   scene.fog = new T.FogExp2(0x050914, 0.016)
@@ -148,14 +159,14 @@ export function mountWorld(host, root) {
   const planet = new T.Group()
   planet.position.set(6.6, 5, -1)
   scene.add(planet)
-  const atlas = createSurfaceAtlas(renderer, mobile ? 384 : 768)
+  const atlas = createSurfaceAtlas(renderer, preset.atlas)
   const skin = new T.ShaderMaterial({
     vertexShader: globeVertex,
     fragmentShader: globeFragment,
     uniforms: { breakup: { value: 0 }, atlas: { value: atlas.texture } },
   })
   const body = new T.Mesh(
-    new T.SphereGeometry(5.8, mobile ? 44 : 88, mobile ? 32 : 64),
+    new T.SphereGeometry(5.8, preset.sphere, Math.round(preset.sphere * 0.7)),
     skin,
   )
   planet.add(body)
@@ -199,15 +210,22 @@ export function mountWorld(host, root) {
   const orbit = new T.Group()
   orbit.rotation.z = -0.35
   planet.add(orbit)
-  for (const [radius, color, alpha, tilt] of [
-    [7.3, 0xa5b9fb, 0.64, 1.19],
-    [7.46, 0x668db8, 0.27, 1.19],
-    [6.25, 0x73def0, 0.43, -0.91],
-  ]) {
-    ring(orbit, radius, color, alpha, tilt)
-  }
+  const ringMaterial = new T.LineBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+  })
+  rings(
+    orbit,
+    [
+      [7.3, 0xa5b9fb, 0.64, 1.19],
+      [7.46, 0x668db8, 0.27, 1.19],
+      [6.25, 0x73def0, 0.43, -0.91],
+    ],
+    preset.sphere * 2,
+    ringMaterial,
+  )
   const stars = Array.from(
-    { length: mobile ? 290 : 950 },
+    { length: preset.stars },
     () =>
       new T.Vector3(
         (rand() - 0.5) * 135,
@@ -228,7 +246,7 @@ export function mountWorld(host, root) {
 
   const streakGeometry = geometry(
     stars
-      .slice(0, mobile ? 40 : 170)
+      .slice(0, preset.streaks)
       .flatMap((p) => [p, p.clone().add(new T.Vector3(0, 0.05, 0.9))]),
   )
   const streaks = new T.LineSegments(
@@ -239,7 +257,7 @@ export function mountWorld(host, root) {
 
   // One point buffer carries the globe's surface nodes into a research waveform
   // and then into the horizon. Its vertices are reused for every camera sample.
-  const count = mobile ? 190 : 520
+  const count = preset.nodes
   const origins = [],
     field = [],
     research = [],
@@ -286,8 +304,8 @@ export function mountWorld(host, root) {
   const terrain = new T.PlaneGeometry(
     85,
     105,
-    mobile ? 32 : 70,
-    mobile ? 42 : 95,
+    preset.terrain,
+    Math.round(preset.terrain * 1.3),
   )
   terrain.rotateX(-Math.PI / 2)
   const vertices = terrain.attributes.position
@@ -362,9 +380,16 @@ export function mountWorld(host, root) {
   const gate = new T.Group()
   gate.position.set(0, 1, -91)
   scene.add(gate)
-  ring(gate, 4, 0xb8c6ff, 0.96)
-  ring(gate, 4.15, 0x66dce3, 0.53)
-  ring(gate, 4.7, 0x526b98, 0.44)
+  rings(
+    gate,
+    [
+      [4, 0xb8c6ff, 0.96],
+      [4.15, 0x66dce3, 0.53],
+      [4.7, 0x526b98, 0.44],
+    ],
+    preset.sphere * 2,
+    ringMaterial,
+  )
   const road = []
   for (let i = 0; i < 38; i++) {
     const a = (i * tau) / 38
@@ -395,8 +420,10 @@ export function mountWorld(host, root) {
     offset = new T.Vector2(),
     projectedGlobe = new T.Vector3()
   const sample = { chapter: 0 }
-  let quality = Math.min(devicePixelRatio, mobile ? 1 : 1.5),
-    slowFrames = 0
+  let quality = Math.min(devicePixelRatio, preset.dpr),
+    slowFrames = 0,
+    samples = 0,
+    elapsedWindow = 0
   let tick = 0,
     visible = true,
     lost = false,
@@ -412,10 +439,30 @@ export function mountWorld(host, root) {
     const ambient = q < 1.8 && !mobile
     if (ambient || dirty) {
       const delta = now - last
-      if (ambient && delta > 36 && delta < 250) slowFrames++
-      if (slowFrames >= 8 && quality > 0.75) {
-        quality = Math.max(0.75, quality * 0.8)
-        renderer.setPixelRatio(quality)
+      // Count consecutive rendering samples only. Idle gaps and hidden-tab
+      // wakeups are not evidence of GPU pressure.
+      if (delta > 0 && delta < 180) {
+        samples++
+        elapsedWindow += delta
+        if (samples >= 48) {
+          const average = elapsedWindow / samples
+          slowFrames = average > 30 ? slowFrames + 1 : 0
+          if (slowFrames) {
+            const next = Math.max(0.65, quality * 0.82)
+            if (quality - next > 0.02) {
+              quality = next
+              renderer.setPixelRatio(quality)
+            } else if (slowFrames >= 2 && tier !== 'performance') {
+              lowerTier()
+              slowFrames = 0
+            }
+          }
+          samples = 0
+          elapsedWindow = 0
+        }
+      } else {
+        samples = 0
+        elapsedWindow = 0
         slowFrames = 0
       }
       const elapsed = Math.min(50, delta) * 0.001
@@ -448,21 +495,35 @@ export function mountWorld(host, root) {
         T.MathUtils.smoothstep(q, 0.3, 1.1) *
         (1 - T.MathUtils.smoothstep(q, 1.15, 1.95))
       streaks.visible = streaks.material.opacity > 0.01
-      planet.visible = q < 2.3
+      planet.visible = q < 2.12
+      body.visible = q < 2.05
       skin.uniforms.breakup.value = T.MathUtils.smoothstep(q, 1.12, 2.05)
       const landing = T.MathUtils.smoothstep(q, 0.85, 1.95)
-      ground.visible = landing > 0
+      ground.visible = landing > 0 && q < 5
       ground.material.opacity =
         0.39 * landing * (1 - T.MathUtils.smoothstep(q, 4, 5))
-      infrastructure.visible = q > 1.4 && q < 4.8
       gate.visible = q > 2
       beams.visible = q > 3.55
-      atmosphere.visible = q < 1.5
+      atmosphere.visible =
+        tier !== 'performance' && q < (tier === 'high' ? 1.5 : 1.2)
+      const emergence = T.MathUtils.smoothstep(q, 1.36, 2.18)
+      infrastructure.scale.y = Math.max(0.001, emergence)
+      infrastructure.position.y = -4 * (1 - emergence)
+      infrastructure.visible = emergence > 0.001 && q < 4.8
+      const scatter = T.MathUtils.smoothstep(q, 1, 2.12)
+      const signal = T.MathUtils.smoothstep(q, 3.15, 4.25)
+      const horizon = T.MathUtils.smoothstep(q, 4.25, 5)
+      const sin = Math.sin(planet.rotation.y),
+        cos = Math.cos(planet.rotation.y)
       surfaceLinks.material.opacity = 0.7 * (1 - skin.uniforms.breakup.value)
       for (let j = 0; j < count; j++) {
+        const origin = origins[j]
         point
-          .copy(origins[j])
-          .applyAxisAngle(up, planet.rotation.y)
+          .set(
+            origin.x * cos + origin.z * sin,
+            origin.y,
+            origin.z * cos - origin.x * sin,
+          )
           .add(planet.position)
         if (nearby && !mobile && q < 1.3) {
           projected.copy(point).project(camera)
@@ -476,21 +537,22 @@ export function mountWorld(host, root) {
             point.z += (0.2 - distance) * 2
           }
         }
-        point.lerp(field[j], T.MathUtils.smoothstep(q, 1, 2.12))
-        point.lerp(research[j], T.MathUtils.smoothstep(q, 3.15, 4.25))
-        point.lerp(end[j], T.MathUtils.smoothstep(q, 4.25, 5))
+        point.lerp(field[j], scatter)
+        point.lerp(research[j], signal)
+        point.lerp(end[j], horizon)
         attr.setXYZ(j, point.x, point.y, point.z)
       }
       attr.needsUpdate = true
       renderer.render(scene, camera)
+
       dirty = false
-      host.dataset.ready = 'true'
-      host.dataset.camera = q.toFixed(3)
+      if (host.dataset.ready !== 'true') host.dataset.ready = 'true'
+      if (host.dataset.camera !== q.toFixed(3))
+        host.dataset.camera = q.toFixed(3)
     }
     if (ambient) frame = requestAnimationFrame(render)
   }
-  const zero = new T.Vector2(),
-    up = new T.Vector3(0, 1, 0)
+  const zero = new T.Vector2()
   function invalidate() {
     dirty = true
     if (!frame && !lost && visible && !document.hidden)
