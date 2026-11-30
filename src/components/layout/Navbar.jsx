@@ -2,13 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-const navigation = [
-  { name: 'Home', path: '/' },
-  { name: 'About', path: '/about' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'Experience', path: '/experience' },
-  { name: 'Contact', path: '/contact' },
-]
+import { navigation } from '../../data/navigation'
 
 const linkStyle = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 
@@ -26,7 +20,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup">
-          <span className="brand-monogram">R<span>.</span></span>
+          <span className="brand-monogram">RG</span>
           <span className="brand-copy"><strong>Rajavarman G.R.</strong><small>Network and OT security</small></span>
         </Link>
 
