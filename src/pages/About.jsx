@@ -21,6 +21,8 @@ const approach = [
   { number: '01', title: 'Observe', text: 'Collect relevant signals and understand the environment before making assumptions.' },
   { number: '02', title: 'Investigate', text: 'Analyse packets, events and system behaviour to identify what may have happened.' },
   { number: '03', title: 'Engineer', text: 'Translate findings into practical improvements, controls and repeatable tests.' },
+  {number:'04',title:'Validate',text:'Check observed behaviour against the intended security policy.'},
+  {number:'05',title:'Improve',text:'Use what the evidence reveals to refine the next iteration.'},
 ]
 
 export default function About() {

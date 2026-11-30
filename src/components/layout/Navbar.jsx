@@ -2,17 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-const navigation = [
-  { name: 'Home', path: '/' },
-  { name: 'About', path: '/about' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'Experience', path: '/experience' },
-  { name: 'Contact', path: '/contact' },
-]
+import CommandPalette from '../interactions/CommandPalette'
+import { navigation } from '../../data/navigation'
 
 const linkStyle = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 
 export default function Navbar() {
+  const [scrolled,setScrolled]=useState(false)
+  useEffect(()=>{const update=()=>setScrolled(window.scrollY>16);update();window.addEventListener("scroll",update,{passive:true});return ()=>window.removeEventListener("scroll",update)},[])
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -23,10 +20,10 @@ export default function Navbar() {
   }, [menuOpen])
 
   return (
-    <header className="site-header">
+    <header className={scrolled?"site-header scrolled":"site-header"}>
       <div className="site-header-inner">
         <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup">
-          <span className="brand-monogram">R<span>.</span></span>
+          <span className="brand-monogram">RG</span>
           <span className="brand-copy"><strong>Rajavarman G.R.</strong><small>Network and OT security</small></span>
         </Link>
 
@@ -38,6 +35,7 @@ export default function Navbar() {
           Resume <ArrowUpRight size={15} />
         </a>
 
+        <CommandPalette />
         <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="mobile-menu-button">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>

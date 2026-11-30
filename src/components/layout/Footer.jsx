@@ -13,6 +13,6 @@ export default function Footer() {
         <div><p className="footer-label">Profiles</p><div className="mt-4 grid gap-3 text-sm text-white/65"><a className="footer-social" href="https://github.com/Rajavarman-GR" target="_blank" rel="noreferrer"><Code2 size={15} /> GitHub <ArrowUpRight size={12} /></a><a className="footer-social" href="https://www.linkedin.com/in/rajavarman-g-r/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={15} /> LinkedIn <ArrowUpRight size={12} /></a></div></div>
       </div>
     </div>
-    <div className="footer-bottom"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-6 py-5 text-xs text-white/70"><span>© {currentYear} Rajavarman G.R. All rights reserved.</span><span>Network, OT and security engineering</span></div></div>
+    <div className="footer-bottom"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-6 py-5 text-xs text-white/70"><span>© {currentYear} Rajavarman G.R. All rights reserved.</span><a href="/resume.pdf" download>Download resume</a><a href="#main">Back to top</a></div></div>
   </footer>
 }
