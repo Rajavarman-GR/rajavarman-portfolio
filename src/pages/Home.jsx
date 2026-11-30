@@ -74,13 +74,13 @@ export default function Home() {
           <Reveal delay={160} className="cyber-visual-panel">
             <div className="cyber-visual-grid" />
             <div className="cyber-visual-header">
-              <span><span className="status-pulse" /> IT/OT SENTINEL GRID</span>
-              <span>3D LAB MODEL</span>
+              <span><span className="status-pulse" /> IT/OT SENTINEL CORE</span>
+              <span>PARTICLE MODEL</span>
             </div>
             <SentinelGrid className="hero-canvas" />
             <div className="cyber-visual-footer">
-              <span>SIMULATED NETWORK</span>
-              <span>MOVE POINTER TO ROTATE</span>
+              <span>CONCEPT VISUAL</span>
+              <span>MOVE OR TAP TO SCATTER</span>
             </div>
             <span className="cyber-corner cyber-corner-tl" />
             <span className="cyber-corner cyber-corner-br" />

@@ -46,7 +46,7 @@ export default function DefenceStory() {
     <section ref={sectionRef} className="story" aria-label="IT/OT security lab walkthrough">
       <div className="story-pin">
         <div className="story-head">
-          <p className="story-kicker"><span className="status-pulse" /> IT/OT SENTINEL GRID / SD-WAN LAB</p>
+          <p className="story-kicker"><span className="status-pulse" /> IT/OT SENTINEL CORE / SD-WAN LAB</p>
           <span className="story-count">0{active + 1} / 04</span>
         </div>
         <SentinelGrid stageRef={progressRef} className="story-canvas" />

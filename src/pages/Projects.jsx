@@ -21,7 +21,7 @@ export default function Projects() {
         <Reveal className="flex flex-wrap items-center justify-between gap-5">
           <div className="flex flex-wrap gap-3" role="group" aria-label="Filter projects by category">
             {categories.map((category) => (
-              <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)} className={`border px-5 py-3 text-sm transition ${activeCategory === category ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent'}`}>
+              <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)} className={`border px-5 py-3 text-sm transition ${activeCategory === category ? 'border-accent bg-royal text-white' : 'border-line text-muted hover:border-accent hover:text-accent'}`}>
                 {category}
               </button>
             ))}

@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Rajavarman G.R. — Cybersecurity Portfolio</title>
   <desc id="desc">Security Engineering · Cyber Operations · Chennai, India</desc>
-  <rect width="1200" height="630" fill="#f7f6f2"/>
-  <path d="M0 0h18v630H0z" fill="#a34e32"/>
-  <circle cx="1040" cy="115" r="190" fill="#a34e32" opacity=".06"/>
-  <circle cx="1080" cy="560" r="250" fill="#1c1c1a" opacity=".035"/>
-  <text x="88" y="112" fill="#a34e32" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">SECURITY ENGINEERING / CYBER OPERATIONS</text>
-  <text x="82" y="272" fill="#1c1c1a" font-family="Georgia,serif" font-size="94" font-weight="700">Rajavarman G.R.</text>
-  <text x="88" y="354" fill="#a34e32" font-family="Georgia,serif" font-size="46" font-style="italic">Engineering security. Defending systems.</text>
-  <path d="M88 414h1024" stroke="#deddd6" stroke-width="2"/>
-  <text x="88" y="472" fill="#77766f" font-family="Arial,sans-serif" font-size="24">Network Security · OT Security · Threat Detection</text>
-  <text x="88" y="550" fill="#77766f" font-family="Arial,sans-serif" font-size="20">Chennai, Tamil Nadu, India</text>
-  <text x="1110" y="550" fill="#a34e32" font-family="Georgia,serif" font-size="42" font-weight="700" text-anchor="end">RG.</text>
+  <rect width="1200" height="630" fill="#04060e"/>
+  <path d="M0 0h18v630H0z" fill="#8aa4ff"/>
+  <circle cx="1040" cy="115" r="190" fill="#8aa4ff" opacity=".06"/>
+  <circle cx="1080" cy="560" r="250" fill="#f4f7ff" opacity=".035"/>
+  <text x="88" y="112" fill="#8aa4ff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">SECURITY ENGINEERING / CYBER OPERATIONS</text>
+  <text x="82" y="272" fill="#f4f7ff" font-family="Georgia,serif" font-size="94" font-weight="700">Rajavarman G.R.</text>
+  <text x="88" y="354" fill="#8aa4ff" font-family="Georgia,serif" font-size="46" font-style="italic">Engineering security. Defending systems.</text>
+  <path d="M88 414h1024" stroke="#1d2850" stroke-width="2"/>
+  <text x="88" y="472" fill="#9eabcb" font-family="Arial,sans-serif" font-size="24">Network Security · OT Security · Threat Detection</text>
+  <text x="88" y="550" fill="#9eabcb" font-family="Arial,sans-serif" font-size="20">Chennai, Tamil Nadu, India</text>
+  <text x="1110" y="550" fill="#8aa4ff" font-family="Georgia,serif" font-size="42" font-weight="700" text-anchor="end">RG.</text>
 </svg>
