@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
+import CommandPalette from '../interactions/CommandPalette'
 import { navigation } from '../../data/navigation'
 
 const linkStyle = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
@@ -32,6 +33,7 @@ export default function Navbar() {
           Resume <ArrowUpRight size={15} />
         </a>
 
+        <CommandPalette />
         <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="mobile-menu-button">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
