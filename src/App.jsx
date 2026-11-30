@@ -7,7 +7,7 @@ import RouteEffects from './components/effects/RouteEffects'
 import ScrollProgress from './components/effects/ScrollProgress'
 import QuizPopup from './components/interactions/QuizPopup'
 import WorldBackdrop from './components/effects/WorldBackdrop'
-const Home = lazy(() => import('./pages/Home'))
+import Home from './pages/Home'
 const About = lazy(() => import('./pages/About'))
 const Projects = lazy(() => import('./pages/Projects'))
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))

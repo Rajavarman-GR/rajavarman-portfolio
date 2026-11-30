@@ -18,7 +18,7 @@ function ScrollEncounter() {
     const node = ref.current
     if (!node) return undefined
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return undefined
+    if (reduced || window.matchMedia("(max-width:640px)").matches) return undefined
     let scheduled = false
     const update = () => {
       scheduled = false
