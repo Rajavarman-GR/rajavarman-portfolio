@@ -6,7 +6,7 @@ export default function NetworkSphere() {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    if (!ctx) return
+    if (!ctx || !('IntersectionObserver' in window)) return
     const count = innerWidth < 768 ? 45 : 96
     const nodes = Array.from({ length: count }, (_, i) => {
       const y = 1 - 2 * (i + .5) / count

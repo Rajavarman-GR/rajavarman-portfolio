@@ -24,6 +24,8 @@ export default function CustomCursor() {
         ringRef.current.style.transform = `translate3d(${x}, ${y}, 0) translate(-50%, -50%)`
       }
 
+      const target=event.target
+      root.dataset.cursor=target.closest?.('[draggable="true"]')?'drag':target.closest?.('.portfolio-signature-visual')?'preview':target.closest?.('img')?'image':target.closest?.('canvas')?'orbit':'default'
       const interactive = event.target?.closest?.('a, button, [role="button"], input, textarea, select, summary')
       root.classList.toggle('cursor-on-interactive', Boolean(interactive))
     }
@@ -38,6 +40,7 @@ export default function CustomCursor() {
     document.addEventListener('pointerleave', leave)
 
     return () => {
+      delete root.dataset.cursor
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', down)
       window.removeEventListener('pointerup', up)

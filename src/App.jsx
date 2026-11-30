@@ -15,6 +15,7 @@ const Experience = lazy(() => import('./pages/Experience'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
+const Insights = lazy(() => import('./pages/Insights'))
 const Notebook = lazy(() => import('./pages/Notebook'))
 export default function App() {
   const location = useLocation()
@@ -28,14 +29,15 @@ export default function App() {
       <QuizPopup /></>}
       <SiteLayout>
         <PageTransition>
-          <Suspense fallback={<p className="editorial" role="status">Loading page?</p>}><Routes location={location}>
+          <Suspense fallback={<p className="editorial" role="status">Loading page</p>}><Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/experience" element={<Experience />} />
             <Route path="/contact" element={<Contact />} />
-            {["/research","/community","/insights","/recruiter"].map(path => <Route key={path} path={path} element={<Notebook />} />)}
+            <Route path="/insights/:slug?" element={<Insights/>}/>
+            {["/research","/community","/recruiter"].map(path => <Route key={path} path={path} element={<Notebook />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes></Suspense>
         </PageTransition>

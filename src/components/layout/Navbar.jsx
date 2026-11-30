@@ -8,6 +8,8 @@ import { navigation } from '../../data/navigation'
 const linkStyle = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
 
 export default function Navbar() {
+  const [scrolled,setScrolled]=useState(false)
+  useEffect(()=>{const update=()=>setScrolled(window.scrollY>16);update();window.addEventListener("scroll",update,{passive:true});return ()=>window.removeEventListener("scroll",update)},[])
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -18,7 +20,7 @@ export default function Navbar() {
   }, [menuOpen])
 
   return (
-    <header className="site-header">
+    <header className={scrolled?"site-header scrolled":"site-header"}>
       <div className="site-header-inner">
         <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup">
           <span className="brand-monogram">RG</span>

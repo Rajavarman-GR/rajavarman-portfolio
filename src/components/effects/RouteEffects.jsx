@@ -2,15 +2,25 @@ import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router'
 import { projects } from '../../data/projects'
 
+function decodeURIComponentSafe(value){try{return decodeURIComponent(value)}catch{return value}}
+
 const titles = { '/': '', '/research':'Research & Lab', '/community':'Community', '/insights':'Insights', '/recruiter':'Professional profile', '/about': 'About', '/projects': 'Projects', '/experience': 'Experience', '/contact': 'Contact' }
 
 /** Starts each new page at the top and keeps the browser tab title in step. */
 export default function RouteEffects() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
   useLayoutEffect(() => {
+    if(hash){
+      const target=decodeURIComponentSafe(hash.slice(1))
+      const scroll=()=>{const node=document.getElementById(target);if(node){node.scrollIntoView();return true}return false}
+      if(scroll())return
+      const observer=new MutationObserver(()=>{if(scroll())observer.disconnect()})
+      observer.observe(document.body,{subtree:true,childList:true})
+      return ()=>observer.disconnect()
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname])
+  }, [pathname,hash])
 
   useEffect(() => {
     const path = pathname.replace(/(.)\/$/, '$1')

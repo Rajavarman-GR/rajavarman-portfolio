@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
+import LocalConsole from '../components/interactions/LocalConsole'
 import { projects } from '../data/projects'
 import { leadershipExperience, professionalExperience } from '../data/experience'
 import { certifications } from '../data/certifications'
@@ -10,7 +11,7 @@ function Research(){
   return <><p className="eyebrow">Research & Lab</p><h1>Inside the lab.</h1><p>Architecture, investigation questions and technical boundaries from my documented projects.</p><div className="controls">
     <label>Domain<select value={category} onChange={e=>setCategory(e.target.value)}>{['All',...projects.map(p=>p.category)].map(s=><option key={s}>{s}</option>)}</select></label>
     <label>Status<select value={status} onChange={e=>setStatus(e.target.value)}>{['All','Developed','Proposed','Experimental'].map(s=><option key={s}>{s}</option>)}</select></label></div>
-    {entries.map(p=><article key={p.slug} className="folio-panel"><small>{p.category} / {p.status}</small><h2>{p.title}</h2><p>{p.problem}</p><details><summary>Method and scope</summary><p>{p.work} {p.caseStudy.scopeNote}</p></details><Link to={'/projects/'+p.slug}>Inspect project evidence</Link></article>)}{!entries.length&&<p role="status">No documented entries match these filters.</p>}</>
+    {entries.map(p=><article key={p.slug} className="folio-panel"><small>{p.category} / {p.status}</small><h2>{p.title}</h2><p>{p.problem}</p><details><summary>Method and scope</summary><p>{p.work} {p.caseStudy.scopeNote}</p></details><Link to={'/projects/'+p.slug}>Inspect project evidence</Link></article>)}{!entries.length&&<p role="status">No documented entries match these filters.</p>}<LocalConsole/></>
 }
 function Community(){
  const club=leadershipExperience[0]
@@ -21,6 +22,6 @@ export function Recruiter(){
 }
 export default function Notebook(){
  const {pathname}=useLocation()
- const views={'/research':<Research/>,'/community':<Community/>,'/recruiter':<Recruiter/>,'/insights':<><p className="eyebrow">Technical journal</p><h1>Insights.</h1><p>No articles have been published yet. My project case studies document the engineering decisions and validation work available today.</p><Link to="/projects">Browse case studies</Link></>}
- return <div className="editorial">{views[pathname.replace(/\/$/,'')]}</div>
+ const views={'/research':<Research/>,'/community':<Community/>,'/recruiter':<Recruiter/>}
+ return <div className={pathname.startsWith("/recruiter")?"editorial recruiter-profile":"editorial"}>{views[pathname.replace(/\/$/,'')]}</div>
 }
