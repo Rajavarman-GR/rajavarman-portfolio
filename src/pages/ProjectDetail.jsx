@@ -56,7 +56,7 @@ export default function ProjectDetail() {
       )}
 
       <Reveal className="border-t border-line py-12">
-        <h2 className="mt-4 font-display text-3xl" id="architecture">System architecture</h2>
+        <h2 className="mt-4 font-display text-3xl">Engineering decisions</h2><p className="mt-4 leading-8 text-muted">{slug === "network-packet-sniffer" ? "Separating capture from protocol decoding lets each workspace inspect the same retained packet window. The optional classifier uses its own feature schema." : "Separate namespaces make each zone inspectable on one machine. The two WAN paths let the controller change routes independently of the default-deny policy between IT and OT."}</p><h2 className="mt-4 font-display text-3xl" id="architecture">System architecture</h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">{details.architecture.map((item, index) => <li key={item} className="border border-line p-5 leading-7 text-muted"><span className="mb-3 block text-sm text-accent">{String(index + 1).padStart(2, '0')}</span>{item}</li>)}</ul>
       </Reveal>
 
@@ -68,7 +68,7 @@ export default function ProjectDetail() {
       <Reveal className="border-t border-line py-12">
         <h2 className="mt-4 font-display text-3xl" id="validation">Testing and technical boundaries</h2>
         <ul className="mt-8 space-y-4">{details.validation.map((item) => <li key={item} className="leading-7 text-muted">{item}</li>)}</ul>
-        <p className="mt-8 border-l-2 border-accent pl-5 leading-7 text-muted">{details.scopeNote}</p>
+        <h3 className="mt-8 font-display text-2xl">Technical limitations</h3><p className="mt-8 border-l-2 border-accent pl-5 leading-7 text-muted">{details.scopeNote}</p>
       </Reveal>
 
       <Reveal className="mt-12 border-y border-line py-12">
