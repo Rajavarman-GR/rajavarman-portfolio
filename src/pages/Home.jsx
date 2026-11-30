@@ -75,12 +75,12 @@ export default function Home() {
             <div className="cyber-visual-grid" />
             <div className="cyber-visual-header">
               <span><span className="status-pulse" /> IT/OT SENTINEL CORE</span>
-              <span>PARTICLE MODEL</span>
+              <span>LIVE SCENARIOS</span>
             </div>
             <SentinelGrid className="hero-canvas" />
             <div className="cyber-visual-footer">
-              <span>CONCEPT VISUAL</span>
-              <span>MOVE OR TAP TO SCATTER</span>
+              <span>SIMULATED LAB</span>
+              <span>MOVE POINTER TO ROTATE</span>
             </div>
             <span className="cyber-corner cyber-corner-tl" />
             <span className="cyber-corner cyber-corner-br" />

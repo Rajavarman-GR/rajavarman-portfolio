@@ -5,6 +5,7 @@ import PageTransition from './components/effects/PageTransition'
 import RouteEffects from './components/effects/RouteEffects'
 import ScrollProgress from './components/effects/ScrollProgress'
 import QuizPopup from './components/interactions/QuizPopup'
+import WorldBackdrop from './components/effects/WorldBackdrop'
 import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <>
       <RouteEffects />
+      <WorldBackdrop />
       <ScrollProgress />
       <CustomCursor />
       <QuizPopup />

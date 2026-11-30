@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, RotateCcw } from 'lucide-react'
+import { labScenes } from '../../data/labScenes'
 import SentinelGrid from './SentinelGrid'
 
-const stages = [
-  { tag: 'SEGMENT', title: 'Separate IT from OT.', text: 'Default-deny firewall rules prevent direct IT-to-OT communication.' },
-  { tag: 'FAILOVER', title: 'Keep the branch connected.', text: 'When the primary WAN path fails, a controller moves traffic to the backup and fails back on recovery.' },
-  { tag: 'ATTACK', title: 'Simulate the threat.', text: 'Link flooding, ARP spoofing and rogue-gateway scenarios are run inside the isolated lab.' },
-  { tag: 'DETECT', title: 'Detect and respond.', text: 'Each scenario has a detector. Flood sources can be blocked automatically; ARP and rogue-gateway events raise alerts.' },
-]
+const total = labScenes.length
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Pinned section: scrolling moves the camera and advances the four lab stages. */
+/** Pinned section: scrolling moves through the lab scenes; each scene replays its own events. */
 export default function DefenceStory() {
   const sectionRef = useRef(null)
-  const progressRef = useRef(0)
+  const sceneRef = useRef({ index: 0, start: 0 })
   const [active, setActive] = useState(0)
+  const [clock, setClock] = useState(0)
+  const scene = labScenes[active]
+
+  const restart = () => { sceneRef.current.start = performance.now(); setClock(0) }
 
   useEffect(() => {
     const update = () => {
@@ -23,14 +24,25 @@ export default function DefenceStory() {
       const bounds = node.getBoundingClientRect()
       const travel = bounds.height - window.innerHeight
       const progress = travel > 0 ? Math.min(1, Math.max(0, -bounds.top / travel)) : 0
-      progressRef.current = progress
       node.style.setProperty('--story-progress', progress)
-      setActive(Math.min(3, Math.floor(progress * 4)))
+      const index = Math.min(total - 1, Math.floor(progress * total))
+      // Hold the clock until the section actually reaches the top of the screen.
+      if (index !== sceneRef.current.index || bounds.top > 0) {
+        sceneRef.current.index = index
+        sceneRef.current.start = performance.now()
+        setActive(index)
+        setClock(0)
+      }
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+    const timer = setInterval(() => {
+      const { index, start } = sceneRef.current
+      setClock(((performance.now() - start) / 1000) % labScenes[index].duration)
+    }, 200)
     return () => {
+      clearInterval(timer)
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
@@ -39,27 +51,42 @@ export default function DefenceStory() {
   const goTo = (index) => {
     const node = sectionRef.current
     const travel = node.offsetHeight - window.innerHeight
-    window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY + travel * ((index + 0.5) / 4) })
+    window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY + travel * ((index + 0.5) / total) })
   }
+  const skip = () => {
+    window.scrollTo({ top: sectionRef.current.getBoundingClientRect().bottom + window.scrollY })
+  }
+  const events = reducedMotion() ? scene.log : scene.log.filter((entry) => entry.at <= clock)
 
   return (
-    <section ref={sectionRef} className="story" aria-label="IT/OT security lab walkthrough">
+    <section ref={sectionRef} className="story" style={{ height: `${total * 85 + 100}vh` }} aria-label="IT/OT security lab walkthrough">
       <div className="story-pin">
+        <SentinelGrid sceneRef={sceneRef} className="story-canvas" />
         <div className="story-head">
           <p className="story-kicker"><span className="status-pulse" /> IT/OT SENTINEL CORE / SD-WAN LAB</p>
-          <span className="story-count">0{active + 1} / 04</span>
+          <div className="story-head-actions">
+            <span className="story-count">0{active + 1} / 0{total}</span>
+            <button type="button" onClick={restart}><RotateCcw size={12} /> Replay</button>
+            <button type="button" onClick={skip}>Skip <ArrowDown size={12} /></button>
+          </div>
         </div>
-        <SentinelGrid stageRef={progressRef} className="story-canvas" />
+        <div className="story-log">
+          <p>LAB EVENTS (CONDENSED)</p>
+          <ol>
+            {events.map((entry) => <li key={`${active}-${entry.text}`} className={`is-${entry.level.toLowerCase()}`}><b>{entry.level}</b> {entry.text}</li>)}
+          </ol>
+        </div>
         <div className="story-panel">
           <div key={active} className="story-copy">
-            <p className="story-tag">{stages[active].tag}</p>
-            <h2 className="font-display">{stages[active].title}</h2>
-            <p>{stages[active].text}</p>
+            <p className="story-tag">{scene.tag}</p>
+            <h2 className="font-display">{scene.title}</h2>
+            <p>{scene.text}</p>
+            <ul>{scene.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
           </div>
           <div className="story-controls">
             <div className="story-steps">
-              {stages.map((stage, index) => (
-                <button key={stage.tag} type="button" onClick={() => goTo(index)} aria-current={active === index ? 'step' : undefined}>{stage.tag}</button>
+              {labScenes.map((item, index) => (
+                <button key={item.tag} type="button" onClick={() => goTo(index)} aria-label={item.tag} aria-current={active === index ? 'step' : undefined}><span>{item.tag}</span></button>
               ))}
             </div>
             <Link to="/projects/sdwan-it-ot-security-lab" className="text-link">Open case study <ArrowUpRight size={15} /></Link>
