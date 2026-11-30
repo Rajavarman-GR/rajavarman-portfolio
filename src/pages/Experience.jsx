@@ -26,8 +26,8 @@ export default function Experience() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Reveal className="max-w-3xl">
-        <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">Experience &<br />leadership.</h1>
-        <p className="mt-8 max-w-2xl leading-8 text-muted">Professional exposure, student leadership and continued involvement in the cybersecurity community.</p>
+        <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">My professional journey.</h1>
+        <p className="mt-8 max-w-2xl leading-8 text-muted">B.Tech Computer Science and Engineering (Cybersecurity), expected 2027. Professional exposure, student leadership and continued involvement in the cybersecurity community.</p>
       </Reveal>
 
       <section className="mt-20">
