@@ -190,9 +190,9 @@ function Capture() {
     </>
   )
 }
-export default function ProjectDemo({ slug }) {
+export default function ProjectDemo({ slug, id = "demo" }) {
   return (
-    <section className="folio-panel lab-demo" id="demo">
+    <section className="folio-panel lab-demo" id={id}>
       <small>Educational simulation · Synthetic local data</small>
       <h2 className="font-display text-3xl my-4">
         {slug === 'network-packet-sniffer'
