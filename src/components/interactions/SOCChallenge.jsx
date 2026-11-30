@@ -79,7 +79,7 @@ export default function SOCChallenge() {
       {complete ? (
         <div className="soc-challenge-result">
           <ShieldCheck size={30} className="text-accent" />
-          <p className="eyebrow">EXERCISE COMPLETE</p>
+          <p className="eyebrow">Exercise complete</p>
           <h3 id="soc-challenge-title">{score} / {questions.length} signals identified.</h3>
           <p className="soc-challenge-copy">Good investigation starts with observing the signal, validating the evidence and then choosing a proportionate response.</p>
           <button type="button" className="button-primary mt-6" onClick={reset}>

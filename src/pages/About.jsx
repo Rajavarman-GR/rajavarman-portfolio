@@ -27,9 +27,8 @@ export default function About() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
       <Reveal className="about-hero">
-        <p className="eyebrow">ABOUT / BACKGROUND</p>
         <h1 className="mt-5 max-w-5xl font-display text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
-          Curious about how systems work. Driven to make them <span className="italic text-accent">more secure.</span>
+          Curious about how systems work. Driven to make them more secure.
         </h1>
         <p className="mt-8 max-w-2xl text-base leading-8 text-muted">
           I'm Rajavarman G.R., a Computer Science and Engineering student specialising in Cybersecurity at B.S. Abdur Rahman Crescent Institute of Science and Technology.
@@ -38,7 +37,6 @@ export default function About() {
 
       <section className="about-intro-grid mt-16">
         <Reveal>
-          <p className="eyebrow">THE PERSON BEHIND THE PROJECTS</p>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl">Learning by building, testing and investigating.</h2>
           <p className="mt-6 text-base leading-8 text-muted">
             My interests centre on security engineering, network security, OT security operations, threat detection and incident response. I enjoy taking concepts beyond theory by building tools, creating controlled lab environments and examining how systems behave under different conditions.
@@ -53,8 +51,7 @@ export default function About() {
 
         <Reveal delay={120} className="about-profile-card">
           <div className="about-profile-mark">RG<span>.</span></div>
-          <p className="eyebrow mt-7">CURRENT CHAPTER</p>
-          <h3 className="mt-3 font-display text-3xl">B.Tech / Cybersecurity</h3>
+          <h3 className="mt-3 font-display text-3xl">B.Tech in Cybersecurity</h3>
           <p className="mt-3 text-sm leading-7 text-muted">B.S. Abdur Rahman Crescent Institute of Science and Technology</p>
           <div className="about-profile-divider" />
           <div className="about-profile-meta"><span>Expected graduation</span><strong>2027</strong></div>
@@ -65,7 +62,6 @@ export default function About() {
 
       <section className="mt-24 border-y border-line py-14">
         <Reveal>
-          <p className="eyebrow">AREAS I KEEP EXPLORING</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Technical interests.</h2>
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,8 +69,7 @@ export default function About() {
             const Icon = area.icon
             return (
               <Reveal key={area.title} delay={index * 65} className="about-focus-card">
-                <span className="about-focus-number">0{index + 1}</span>
-                <Icon size={22} className="mt-7 text-accent" />
+                <Icon size={22} className="text-accent" />
                 <h3 className="mt-5 font-display text-2xl">{area.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted">{area.text}</p>
               </Reveal>
@@ -85,7 +80,6 @@ export default function About() {
 
       <section className="mt-20">
         <Reveal>
-          <p className="eyebrow">HOW I APPROACH A PROBLEM</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">A practical security mindset.</h2>
         </Reveal>
         <div className="mt-9 grid gap-0 border-y border-line md:grid-cols-3 md:divide-x md:divide-line">
@@ -102,7 +96,6 @@ export default function About() {
       <Reveal className="mt-20 about-leadership-panel">
         <div className="about-leadership-icon"><Workflow size={23} /></div>
         <div>
-          <p className="eyebrow">LEADERSHIP / COMMUNITY</p>
           <h2 className="mt-3 font-display text-3xl">Crescent Cybertronics Security Club</h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-muted">
             As President of CCSC, I contribute to student-led cybersecurity initiatives, technical events, knowledge-sharing activities and community engagement. The role has strengthened my interest in building collaborative spaces for practical security learning.
@@ -112,7 +105,6 @@ export default function About() {
 
       <section className="mt-20">
         <Reveal className="mb-8">
-          <p className="eyebrow">TOOLS / FOUNDATIONS</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Skills I work with.</h2>
         </Reveal>
         <SkillSection />
@@ -120,7 +112,6 @@ export default function About() {
 
       <section className="mt-20">
         <Reveal className="mb-8">
-          <p className="eyebrow">CONTINUOUS LEARNING</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Certifications & learning.</h2>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted"><BookOpen size={16} className="text-accent" /> Building a foundation through certifications and hands-on practice.</p>
         </Reveal>

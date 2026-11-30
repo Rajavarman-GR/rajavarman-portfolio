@@ -32,7 +32,7 @@ export default function QuizPopup() {
       <dialog ref={dialogRef} className="quiz-dialog" onClose={remember} aria-label="Think like an analyst quiz"
         onClick={(event) => { if (event.target === dialogRef.current) dialogRef.current.close() }}>
         <div className="quiz-dialog-bar">
-          <p>THINK LIKE AN ANALYST</p>
+          <p>Think like an analyst</p>
           <button type="button" onClick={() => dialogRef.current.close()} aria-label="Close quiz">Skip <X size={16} /></button>
         </div>
         <SOCChallenge />

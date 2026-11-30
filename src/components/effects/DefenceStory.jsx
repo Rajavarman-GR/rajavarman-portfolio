@@ -59,11 +59,11 @@ export default function DefenceStory() {
   const events = reducedMotion() ? scene.log : scene.log.filter((entry) => entry.at <= clock)
 
   return (
-    <section ref={sectionRef} className="story" style={{ height: `${total * 85 + 100}vh` }} aria-label="IT/OT security lab walkthrough">
+    <section ref={sectionRef} className="story" style={{ height: `${total * 70 + 100}vh` }} aria-label="IT/OT security lab walkthrough">
       <div className="story-pin">
         <SentinelGrid sceneRef={sceneRef} className="story-canvas" />
         <div className="story-head">
-          <p className="story-kicker"><span className="status-pulse" /> IT/OT SENTINEL CORE / SD-WAN LAB</p>
+          <p className="story-kicker"><span className="status-pulse" /> Interactive walkthrough of my SD-WAN lab</p>
           <div className="story-head-actions">
             <span className="story-count">0{active + 1} / 0{total}</span>
             <button type="button" onClick={restart}><RotateCcw size={12} /> Replay</button>
@@ -71,7 +71,7 @@ export default function DefenceStory() {
           </div>
         </div>
         <div className="story-log">
-          <p>LAB EVENTS (CONDENSED)</p>
+          <p>Lab events (condensed)</p>
           <ol>
             {events.map((entry) => <li key={`${active}-${entry.text}`} className={`is-${entry.level.toLowerCase()}`}><b>{entry.level}</b> {entry.text}</li>)}
           </ol>

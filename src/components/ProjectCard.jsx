@@ -6,7 +6,7 @@ export default function ProjectCard({ project }) {
   return (
     <Reveal as="article" className="group project-card-premium">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="eyebrow">{project.number} / {project.category}</span>
+        <span className="eyebrow">{project.category}</span>
         <span className="project-status">{project.status}</span>
       </div>
       <h2 className="mt-9 font-display text-3xl sm:text-4xl">{project.title}</h2>
@@ -14,15 +14,14 @@ export default function ProjectCard({ project }) {
       <p className="mt-6 text-sm leading-7 text-muted">{project.description}</p>
 
       <div className="project-summary-panel mt-8">
-        <p className="eyebrow">PROJECT SUMMARY</p>
         <p className="mt-3 text-sm leading-6"><strong>Problem:</strong> {project.problem}</p>
         <p className="mt-2 text-sm leading-6"><strong>Work:</strong> {project.work}</p>
         <p className="mt-2 text-sm leading-6"><strong>Result:</strong> {project.result}</p>
       </div>
 
       <div className="mt-9 border-t border-line pt-7">
-        <p className="eyebrow">KEY CONTRIBUTIONS</p>
-        <ul className="mt-5 space-y-3">
+        <h3 className="font-display text-xl">Key contributions</h3>
+        <ul className="mt-4 space-y-3">
           {project.features.map((feature) => (
             <li key={feature} className="flex gap-3 text-sm leading-6 text-muted">
               <CheckCircle2 size={16} className="mt-1 shrink-0 text-accent" />{feature}
@@ -32,8 +31,7 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="mt-9 border-t border-line pt-6">
-        <p className="eyebrow">TECHNOLOGY STACK</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" aria-label="Technology stack">
           {project.technologies.map((tech) => <span key={tech} className="project-tech-tag">{tech}</span>)}
         </div>
       </div>

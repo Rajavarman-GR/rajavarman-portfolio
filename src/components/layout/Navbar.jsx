@@ -27,7 +27,7 @@ export default function Navbar() {
       <div className="site-header-inner">
         <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup">
           <span className="brand-monogram">R<span>.</span></span>
-          <span className="brand-copy"><strong>RAJAVARMAN G.R.</strong><small>CYBERSECURITY / ENGINEERING</small></span>
+          <span className="brand-copy"><strong>Rajavarman G.R.</strong><small>Network and OT security</small></span>
         </Link>
 
         <nav aria-label="Main navigation" className="desktop-nav">
