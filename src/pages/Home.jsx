@@ -1,90 +1,112 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowUpRight, Download } from 'lucide-react'
-import { projects } from '../data/projects'
-import SentinelGrid from '../components/effects/SentinelGrid'
-import DefenceStory from '../components/effects/DefenceStory'
+import { ArrowDown, ArrowRight, ArrowUpRight, Download, Code2, BriefcaseBusiness, MoveUpRight } from 'lucide-react'
 import Reveal from '../components/effects/Reveal'
-import CapabilitySection from '../components/CapabilitySection'
+import { projects } from '../data/projects'
+import './portfolio-home.css'
 
-const credentials = [
-  ['Graduating', '2027, B.Tech CSE (Cybersecurity)'],
-  ['Certified', 'Fortinet NSE 3, OCI AI Foundations Associate'],
-  ['In progress', 'CompTIA Security+'],
-  ['Leading', 'President, Crescent Cybertronics Security Club'],
+const strengths = [
+  { index: '01', name: 'Defensive security', description: 'Turning network behavior into clear signals, evidence, and practical response.' },
+  { index: '02', name: 'Network engineering', description: 'Understanding how systems communicate, fail, recover, and stay resilient.' },
+  { index: '03', name: 'IT / OT security', description: 'Exploring the intersection of connected infrastructure, operations, and cyber risk.' },
 ]
 
-export default function Home() {
+function ScrollEncounter() {
+  const ref = useRef(null)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return undefined
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return undefined
+    let scheduled = false
+    const update = () => {
+      scheduled = false
+      const rect = node.getBoundingClientRect()
+      const distance = Math.max(1, rect.height - window.innerHeight)
+      setProgress(Math.min(1, Math.max(0, -rect.top / distance)))
+    }
+    const onScroll = () => {
+      if (!scheduled) {
+        scheduled = true
+        window.requestAnimationFrame(update)
+      }
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  const phase = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2
+  const messages = [
+    { marker: '01 / IDENTIFY', title: 'Curiosity is my starting point.', copy: 'I explore what is happening beneath the interface: packets, protocols, architecture and the patterns connecting them.' },
+    { marker: '02 / INVESTIGATE', title: 'Evidence drives the next move.', copy: 'I enjoy turning complex technical behavior into observations that can actually inform security decisions.' },
+    { marker: '03 / ENGINEER', title: 'Security should be built in.', copy: 'From controlled IT/OT environments to network analysis tooling, I learn by designing, testing and improving.' },
+  ]
+
   return (
-    <div className="overflow-x-clip">
-      <div className="mx-auto max-w-7xl px-6">
-        <section className="home-hero grid min-w-0 min-h-[78vh] items-center gap-10 py-16 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
-          <div className="hero-copy">
-            <h1 className="home-title">I build and defend networks where IT meets OT.</h1>
-            <p className="hero-lead">
-              I’m Rajavarman G.R., a cybersecurity-focused Computer Science student in Chennai. My work covers network segmentation, traffic analysis and attack detection.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/projects" className="button-primary">View projects</Link>
-              <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf" className="button-secondary"><Download size={16} /> Download resume</a>
-            </div>
-            <dl className="credential-list">
-              {credentials.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
-            </dl>
-          </div>
-
-          <Reveal delay={160} className="cyber-visual-panel">
-            <div className="cyber-visual-grid" />
-            <div className="cyber-visual-header">
-              <span><span className="status-pulse" /> IT/OT Sentinel Core</span>
-              <span>Lab model</span>
-            </div>
-            <SentinelGrid className="hero-canvas" />
-            <div className="cyber-visual-footer">
-              <span>Simulated network</span>
-              <span>Move pointer to rotate</span>
-            </div>
-            <span className="cyber-corner cyber-corner-tl" />
-            <span className="cyber-corner cyber-corner-br" />
-          </Reveal>
-        </section>
-
+    <section className="cosmos-encounter" ref={ref} aria-label="My security approach">
+      <div className="cosmos-encounter-sticky" style={{ '--journey-progress': progress }}>
+        <div className="cosmos-rift" aria-hidden="true"><div className="cosmos-rift-core" /><div className="cosmos-rift-ring" /><div className="cosmos-rift-ring cosmos-rift-ring-two" /></div>
+        <div className="cosmos-encounter-content" key={phase}>
+          <span className="cosmos-index">{messages[phase].marker}</span>
+          <h2 className="cosmos-glitch" data-text={messages[phase].title}>{messages[phase].title}</h2>
+          <p>{messages[phase].copy}</p>
+        </div>
+        <div className="cosmos-side-note">SCROLL TO EXPLORE THE SIGNAL <span>{Math.round(progress * 100).toString().padStart(2, '0')}%</span></div>
+        <div className="cosmos-journey-track"><span style={{ transform: `scaleX(${progress})` }} /></div>
       </div>
+    </section>
+  )
+}
 
-      <DefenceStory />
+export default function Home() {
+  const signature = [projects.find((p) => p.slug === 'sdwan-it-ot-security-lab'), projects.find((p) => p.slug === 'network-packet-sniffer')].filter(Boolean)
 
-      <div className="mx-auto max-w-7xl px-6">
-
-        <CapabilitySection />
-
-        <section className="border-t border-line py-20">
-          <Reveal className="section-heading-row">
-            <div>
-              <h2 className="section-title">Selected projects</h2>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">Projects that demonstrate how I approach network investigation, defensive architecture and practical detection engineering.</p>
-            </div>
-            <Link to="/projects" className="text-link">All projects <ArrowUpRight size={16} /></Link>
-          </Reveal>
-
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 100} className="home-project-card">
-                <div className="home-project-topline">
-                  <span className="eyebrow">{project.category}</span>
-                </div>
-                <h3 className="mt-9 font-display text-3xl sm:text-4xl">{project.title}</h3>
-                <p className="mt-2 text-sm italic text-accent">{project.subtitle}</p>
-                <p className="mt-5 text-sm leading-7 text-muted">{project.description}</p>
-                <p className="mt-4 text-sm leading-6 text-muted"><strong>Problem:</strong> {project.problem} <strong>Result:</strong> {project.result}</p>
-                <div className="mt-7 flex flex-wrap items-center gap-5">
-                  <Link to={`/projects/${project.slug}`} className="text-link">Explore case study <ArrowUpRight size={16} /></Link>
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-link text-muted">Source code <ArrowUpRight size={15} /></a>
-                </div>
-              </Reveal>
-            ))}
+  return (
+    <div className="portfolio-home">
+      <section className="portfolio-intro" aria-labelledby="portfolio-name">
+        <div className="portfolio-orbit portfolio-orbit-one" aria-hidden="true" /><div className="portfolio-orbit portfolio-orbit-two" aria-hidden="true" />
+        <div className="portfolio-intro-content">
+          <div className="portfolio-intro-eyebrow"><span className="portfolio-live-dot" /> CYBERSECURITY ENGINEERING / CHENNAI, INDIA</div>
+          <p className="portfolio-intro-label">Hello, I'm</p>
+          <h1 id="portfolio-name" className="portfolio-name">RAJAVARMAN<span> G.R.</span></h1>
+          <p className="portfolio-role">I investigate networks.<br /><em>I engineer for resilience.</em></p>
+          <p className="portfolio-summary">Cybersecurity student and community leader exploring defensive security, network engineering and IT/OT systems. I build practical tools, ask better questions and learn from what the evidence reveals.</p>
+          <div className="portfolio-intro-actions">
+            <Link className="button-primary" to="/about">Get to know me <ArrowUpRight size={16} /></Link>
+            <a className="button-secondary" href="/resume.pdf" download="Rajavarman_GR_Resume.pdf"><Download size={16} /> My résumé</a>
           </div>
-        </section>
+          <div className="portfolio-intro-socials"><a href="https://github.com/Rajavarman-GR" target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub</a><a href="https://www.linkedin.com/in/rajavarman-g-r/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LinkedIn</a><span>OPEN TO LEARNING & COLLABORATION</span></div>
+        </div>
+        <div className="portfolio-planet" aria-hidden="true"><span className="portfolio-planet-light" /></div>
+        <a className="portfolio-scroll-cue" href="#my-story"><span>SCROLL TO ENTER</span><ArrowDown size={16} /></a>
+        <span className="portfolio-coordinate" aria-hidden="true">13° N / 80° E&nbsp;&nbsp;·&nbsp;&nbsp;SIGNAL ACTIVE</span>
+      </section>
 
-      </div>
+      <div id="my-story"><ScrollEncounter /></div>
+
+      <section className="portfolio-about-strip portfolio-section-wrap" aria-labelledby="portfolio-perspective">
+        <Reveal className="portfolio-section-heading"><p className="portfolio-overline">BEYOND THE CODE / 001</p><h2 id="portfolio-perspective">A person first.<br /><span>A security mindset always.</span></h2></Reveal>
+        <Reveal delay={100} className="portfolio-about-copy"><p>I'm currently pursuing a B.Tech in Computer Science and Engineering with a specialization in Cybersecurity at B.S. Abdur Rahman Crescent Institute of Science and Technology, graduating in 2027.</p><p>As President of the Crescent Cybertronics Security Club, I help bring people together around cybersecurity learning, technical events and hands-on exploration.</p><Link to="/about" className="portfolio-inline-link">More about my journey <ArrowUpRight size={18} /></Link></Reveal>
+      </section>
+
+      <section className="portfolio-expertise portfolio-section-wrap" aria-labelledby="portfolio-focus">
+        <Reveal><p className="portfolio-overline">WHAT DRIVES ME / 002</p><h2 id="portfolio-focus" className="portfolio-section-title">Where I focus my energy<span>.</span></h2></Reveal>
+        <div className="portfolio-expertise-grid">{strengths.map((entry, index) => <Reveal delay={index * 90} className="portfolio-expertise-item" key={entry.index}><span>{entry.index} / FOCUS</span><h3>{entry.name}</h3><p>{entry.description}</p><ArrowUpRight size={18} aria-hidden="true" /></Reveal>)}</div>
+      </section>
+
+      <section className="portfolio-featured portfolio-section-wrap" aria-labelledby="portfolio-signature">
+        <Reveal className="portfolio-featured-heading"><div><p className="portfolio-overline">PROOF OF PRACTICE / 003</p><h2 id="portfolio-signature" className="portfolio-section-title">Signature work<span>.</span></h2><p>Two projects that reflect how I think, investigate and build — not the whole story, but an important part of it.</p></div><Link to="/projects" className="portfolio-inline-link">Explore all work <ArrowUpRight size={16} /></Link></Reveal>
+        <div className="portfolio-featured-list">{signature.map((project, index) => <Reveal className="portfolio-signature-card" key={project.slug} delay={index * 100}><div className="portfolio-signature-meta"><span>SIGNATURE PROJECT / 0{index + 1}</span><span>{project.category}</span></div><div className="portfolio-signature-inner"><div className="portfolio-signature-visual"><img src={project.images?.[0]?.src} alt={project.images?.[0]?.alt || project.title} loading="lazy" /></div><div className="portfolio-signature-copy"><span className="portfolio-signature-number">0{index + 1}</span><h3>{project.title}</h3><p className="portfolio-signature-subtitle">{project.subtitle}</p><p>{project.description}</p><p className="portfolio-signature-impact"><strong>Why it matters</strong>{project.result}</p><div className="portfolio-signature-links"><Link to={`/projects/${project.slug}`}>Read the case study <ArrowUpRight size={17} /></Link><a href={project.githubUrl} target="_blank" rel="noreferrer">View source <Code2 size={16} /></a></div></div></div></Reveal>)}</div>
+      </section>
+
+      <section className="portfolio-next-step portfolio-section-wrap"><Reveal><span className="portfolio-overline">THE NEXT CHAPTER / 004</span><h2>Still curious.<br /><em>Still building.</em></h2><p>I'm looking to grow through challenging security work, collaborative learning and meaningful technical conversations.</p><div><Link to="/experience" className="button-secondary">My experience <ArrowRight size={16} /></Link><Link to="/contact" className="button-primary">Let's connect <MoveUpRight size={16} /></Link></div></Reveal></section>
     </div>
   )
 }
