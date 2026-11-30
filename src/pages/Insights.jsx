@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import ProfessionalActivity from '../components/ProfessionalActivity'
 import { articles } from '../data/articles'
 
 function CodeSample({ code }) {
@@ -87,8 +88,10 @@ export default function Insights() {
   )
   return (
     <section className="editorial">
-      <p className="eyebrow">Technical journal</p>
-      <h1>Insights.</h1>
+      <p className="eyebrow">Insights</p>
+      <h1>Professional Activity &amp; Insights</h1>
+      <ProfessionalActivity />
+      <h2>Technical journal</h2>
       {articles.length > 0 ? (
         <>
           <div className="controls">

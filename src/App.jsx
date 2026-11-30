@@ -1,35 +1,55 @@
-import { lazy, Suspense } from 'react'
+import { lazy, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import SiteLayout from './components/layout/SiteLayout'
 import CustomCursor from './components/effects/CustomCursor'
 import PageTransition from './components/effects/PageTransition'
-import RouteEffects from './components/effects/RouteEffects'
 import ScrollProgress from './components/effects/ScrollProgress'
 import QuizPopup from './components/interactions/QuizPopup'
 import WorldBackdrop from './components/effects/WorldBackdrop'
 import Home from './pages/Home'
-const About = lazy(() => import('./pages/About'))
-const Projects = lazy(() => import('./pages/Projects'))
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
-const Experience = lazy(() => import('./pages/Experience'))
-const Contact = lazy(() => import('./pages/Contact'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-
-const Insights = lazy(() => import('./pages/Insights'))
-const Notebook = lazy(() => import('./pages/Notebook'))
+// Start the destination chunk while the outgoing columns are still closing.
+function page(load) {
+  let loaded
+  let pending
+  const warm = () => {
+    pending ??= load().then(module => { loaded = module.default; return module })
+    return pending
+  }
+  const LazyPage = lazy(warm)
+  function Screen() {
+    const Component = loaded ?? LazyPage
+    return <Component />
+  }
+  Screen.warm = warm
+  return Screen
+}
+const About = page(() => import('./pages/About'))
+const Projects = page(() => import('./pages/Projects'))
+const ProjectDetail = page(() => import('./pages/ProjectDetail'))
+const Experience = page(() => import('./pages/Experience'))
+const Contact = page(() => import('./pages/Contact'))
+const NotFound = page(() => import('./pages/NotFound'))
+const Insights = page(() => import('./pages/Insights'))
+const Notebook = page(() => import('./pages/Notebook'))
+const screens = { about: About, projects: Projects, experience: Experience, contact: Contact, insights: Insights, community: Notebook, research: Notebook, recruiter: Notebook }
 export default function App() {
   const location = useLocation()
+  useEffect(() => {
+    const [section, slug] = location.pathname.split('/').filter(Boolean)
+    if (!section) return
+    const screen = section === 'projects' && slug ? ProjectDetail : screens[section] ?? NotFound
+    screen.warm().catch(() => {})
+  }, [location.pathname])
 
   return (
     <>
-      <RouteEffects />
-      {location.pathname !== "/recruiter" && <><WorldBackdrop />
-      <ScrollProgress />
+      {location.pathname !== "/recruiter" && <>{location.pathname !== "/" && <WorldBackdrop />}
+      {location.pathname !== "/" && <ScrollProgress />}
       <CustomCursor />
       <QuizPopup /></>}
       <SiteLayout>
         <PageTransition>
-          <Suspense fallback={<p className="editorial" role="status">Loading page</p>}><Routes location={location}>
+          {displayLocation=><Routes location={displayLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
@@ -39,7 +59,7 @@ export default function App() {
             <Route path="/insights/:slug?" element={<Insights/>}/>
             {["/research","/community","/recruiter"].map(path => <Route key={path} path={path} element={<Notebook />} />)}
             <Route path="*" element={<NotFound />} />
-          </Routes></Suspense>
+          </Routes>}
         </PageTransition>
       </SiteLayout>
     </>

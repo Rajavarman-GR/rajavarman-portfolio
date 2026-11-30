@@ -1,10 +1,11 @@
+import { profile } from '../data/profile'
 import { useState } from "react"
 import { ArrowUpRight, BriefcaseBusiness, Code2, Mail, MapPin } from 'lucide-react'
 
 const contactLinks = [
-  { title: 'Email', value: 'rajavarmangr@gmail.com', href: 'mailto:rajavarmangr@gmail.com', icon: Mail },
-  { title: 'LinkedIn', value: 'Professional Profile', href: 'https://www.linkedin.com/in/rajavarman-g-r/', icon: BriefcaseBusiness },
-  { title: 'GitHub', value: 'Project Repositories', href: 'https://github.com/Rajavarman-GR', icon: Code2 },
+  { title: 'Email', value: profile.email, href: 'mailto:'+profile.email, icon: Mail },
+  { title: 'LinkedIn', value: 'Professional Profile', href: profile.linkedin, icon: BriefcaseBusiness },
+  { title: 'GitHub', value: 'Project Repositories', href: profile.github, icon: Code2 },
 ]
 
 export default function Contact() {

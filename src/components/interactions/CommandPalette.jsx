@@ -1,3 +1,4 @@
+import { profile } from '../../data/profile'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { navigation } from '../../data/navigation'
@@ -11,8 +12,8 @@ const commands = [
   })),
   { name: 'Recruiter mode', path: '/recruiter' },
   { name: 'Download résumé', path: '/resume.pdf' },
-  { name: 'GitHub', path: 'https://github.com/Rajavarman-GR' },
-  { name: 'LinkedIn', path: 'https://www.linkedin.com/in/rajavarman-g-r/' },
+  { name: 'GitHub', path: profile.github },
+  { name: 'LinkedIn', path: profile.linkedin },
 ]
 export default function CommandPalette() {
   const ref = useRef(null),

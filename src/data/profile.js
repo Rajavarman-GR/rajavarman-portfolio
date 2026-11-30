@@ -1,0 +1,15 @@
+export const profile = {
+  name: 'Rajavarman G.R.',
+  location: 'Chennai, Tamil Nadu, India',
+  degree: 'B.Tech Computer Science and Engineering',
+  specialisation: 'Cybersecurity',
+  institution: 'B.S. Abdur Rahman Crescent Institute of Science and Technology',
+  period: '2023–2027',
+  graduation: 2027,
+  academicStatus: 'Final-year undergraduate student',
+  role: 'President',
+  club: 'Crescent Cybertronics Security Club',
+  email: 'rajavarmangr@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/rajavarman-g-r/',
+  github: 'https://github.com/Rajavarman-GR',
+}

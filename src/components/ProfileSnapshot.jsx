@@ -1,3 +1,4 @@
+import { profile } from '../data/profile'
 import { Link } from 'react-router'
 import {
   professionalExperience,
@@ -13,10 +14,9 @@ export default function ProfileSnapshot() {
       <div className="folio-grid">
         <article className="folio-panel">
           <small>Education · Chennai</small>
-          <h3>B.Tech in Computer Science and Engineering</h3>
+          <h3>{profile.degree}</h3>
           <p>
-            Cybersecurity specialization at B.S. Abdur Rahman Crescent Institute
-            of Science and Technology. Expected graduation in 2027.
+            {profile.specialisation} · {profile.institution}. {profile.period}.
           </p>
           <Link to="/about">Academic background</Link>
         </article>

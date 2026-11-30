@@ -13,6 +13,8 @@ export default function CustomCursor() {
     const root = document.documentElement
     root.classList.add('has-custom-cursor')
 
+    let magnet=null
+    const resetMagnet=()=>{magnet?.style.removeProperty("--mag-x");magnet?.style.removeProperty("--mag-y");magnet=null}
     const move = (event) => {
       root.classList.add('cursor-visible')
       const x = `${event.clientX}px`
@@ -26,6 +28,13 @@ export default function CustomCursor() {
 
       const target=event.target
       root.dataset.cursor=target.closest?.('[draggable="true"]')?'drag':target.closest?.('.portfolio-signature-visual')?'preview':target.closest?.('img')?'image':target.closest?.('canvas')?'orbit':'default'
+      const button=target.closest?.('.portfolio-intro-actions a')
+      if(button!==magnet){resetMagnet();magnet=button}
+      if(button){
+        const box=button.getBoundingClientRect()
+        button.style.setProperty('--mag-x',((event.clientX-box.left)/box.width-.5)*5+'px')
+        button.style.setProperty('--mag-y',((event.clientY-box.top)/box.height-.5)*5+'px')
+      }
       const interactive = event.target?.closest?.('a, button, [role="button"], input, textarea, select, summary')
       root.classList.toggle('cursor-on-interactive', Boolean(interactive))
     }
@@ -40,6 +49,7 @@ export default function CustomCursor() {
     document.addEventListener('pointerleave', leave)
 
     return () => {
+      resetMagnet()
       delete root.dataset.cursor
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', down)

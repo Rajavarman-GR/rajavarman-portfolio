@@ -1,3 +1,4 @@
+import { profile } from './profile'
 export const professionalExperience = [
   {
     number: '01',
@@ -13,11 +14,11 @@ export const professionalExperience = [
 export const leadershipExperience = [
   {
     number: '01',
-    role: 'President',
-    organization: 'Crescent Cybertronics Security Club (CCSC)',
+    role: profile.role,
+    organization: profile.club,
     type: 'Leadership',
     period: 'Student Leadership',
-    description: 'Student leadership role focused on cybersecurity community initiatives, technical learning and club activities.',
+    description: 'As president, I help coordinate cybersecurity awareness initiatives, student-led technical education and engagement between industry and academia.',
     highlights: [
       'Cybersecurity community engagement',
       'Technical events and learning initiatives',

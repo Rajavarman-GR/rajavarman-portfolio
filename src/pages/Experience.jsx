@@ -1,3 +1,4 @@
+import { profile } from '../data/profile'
 import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from 'lucide-react'
 import { leadershipExperience, professionalExperience } from '../data/experience'
 import Reveal from '../components/effects/Reveal'
@@ -27,7 +28,7 @@ export default function Experience() {
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Reveal className="max-w-3xl">
         <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">My professional journey.</h1>
-        <p className="mt-8 max-w-2xl leading-8 text-muted">B.Tech Computer Science and Engineering (Cybersecurity), expected 2027. Professional exposure, student leadership and continued involvement in the cybersecurity community.</p>
+        <p className="mt-8 max-w-2xl leading-8 text-muted">{profile.degree} ({profile.specialisation}), {profile.period}. Professional exposure, student leadership and continued involvement in the cybersecurity community.</p>
       </Reveal>
 
       <section className="mt-20">
