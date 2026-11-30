@@ -53,7 +53,7 @@ export default function NetworkSphere() {
           ctx.stroke()
         }
       })
-      if (visible && !document.hidden && !motion.matches)
+      if (visible && !document.hidden && !motion.matches && count > 45)
         frame = requestAnimationFrame(draw)
     }
     function restart() {
