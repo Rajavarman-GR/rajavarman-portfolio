@@ -1,3 +1,5 @@
+import { profile } from '../data/profile'
+import { FeaturedActivities } from '../components/ProfessionalActivity'
 import SkillMap from "../components/interactions/SkillMap"
 import ProfileSnapshot from "../components/ProfileSnapshot"
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
@@ -76,12 +78,12 @@ export default function Home() {
           <p className="portfolio-intro-label">Hello, I'm</p>
           <h1 id="portfolio-name" className="portfolio-name">RAJAVARMAN<span> G.R.</span></h1>
           <p className="portfolio-role">I investigate networks.<br /><em>I engineer for resilience.</em></p>
-          <p className="portfolio-summary">Cybersecurity student and community leader exploring defensive security, network engineering and IT/OT systems. I build practical tools, ask better questions and learn from what the evidence reveals.</p>
+          <p className="portfolio-summary">Final-year cybersecurity undergraduate in Chennai. My work connects network defence, IT/OT security and hands-on research with student leadership at Crescent Cybertronics Security Club.</p>
           <div className="portfolio-intro-actions">
             <Link className="button-primary" to="/projects">Explore my work</Link><Link className="button-secondary" to="/about">About me <ArrowUpRight size={16} /></Link>
             <a className="button-secondary" href="/resume.pdf" download="Rajavarman_GR_Resume.pdf"><Download size={16} /> My résumé</a>
           </div>
-          <div className="portfolio-intro-socials"><a href="https://github.com/Rajavarman-GR" target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub</a><a href="https://www.linkedin.com/in/rajavarman-g-r/" target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LinkedIn</a><span>EXPECTED GRADUATION / 2027</span></div>
+          <div className="portfolio-intro-socials"><a href={profile.github} target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LinkedIn</a><span>EXPECTED GRADUATION / 2027</span></div>
         </div>
         <div className="portfolio-planet" aria-hidden="true"><Suspense fallback={null}><NetworkSphere /></Suspense><span className="portfolio-planet-light" /></div>
         <a className="portfolio-scroll-cue" href="#my-story"><span>SCROLL TO ENTER</span><ArrowDown size={16} /></a>
@@ -93,7 +95,7 @@ export default function Home() {
       <ProfileSnapshot />
       <section className="portfolio-about-strip portfolio-section-wrap" aria-labelledby="portfolio-perspective">
         <Reveal className="portfolio-section-heading"><p className="portfolio-overline">BEYOND THE CODE / 001</p><h2 id="portfolio-perspective">A person first.<br /><span>A security mindset always.</span></h2></Reveal>
-        <Reveal delay={100} className="portfolio-about-copy"><p>I'm currently pursuing a B.Tech in Computer Science and Engineering with a specialization in Cybersecurity at B.S. Abdur Rahman Crescent Institute of Science and Technology, graduating in 2027.</p><p>As President of the Crescent Cybertronics Security Club, I help bring people together around cybersecurity learning, technical events and hands-on exploration.</p><Link to="/about" className="portfolio-inline-link">More about my journey <ArrowUpRight size={18} /></Link></Reveal>
+        <Reveal delay={100} className="portfolio-about-copy"><p>I'm studying {profile.degree} with a specialisation in {profile.specialisation} at {profile.institution}. I expect to graduate in {profile.graduation}.</p><p>As President of the Crescent Cybertronics Security Club, I help bring people together around cybersecurity learning, technical events and hands-on exploration.</p><Link to="/about" className="portfolio-inline-link">More about my journey <ArrowUpRight size={18} /></Link></Reveal>
       </section>
 
       <section className="portfolio-expertise portfolio-section-wrap" aria-labelledby="portfolio-focus">
@@ -107,7 +109,8 @@ export default function Home() {
         <div className="portfolio-featured-list">{signature.map((project, index) => <Reveal className="portfolio-signature-card" key={project.slug} delay={index * 100}><div className="portfolio-signature-meta"><span>SIGNATURE PROJECT / 0{index + 1}</span><span>{project.category}</span></div><div className="portfolio-signature-inner"><Link to={`/projects/${project.slug}#demo`} aria-label={`Explore the ${project.title} demo`} className="portfolio-signature-visual"><img src={project.images?.[0]?.src} alt={project.images?.[0]?.alt || project.title} loading="lazy" /></Link><div className="portfolio-signature-copy"><span className="portfolio-signature-number">0{index + 1}</span><h3>{project.title}</h3><p className="portfolio-signature-subtitle">{project.subtitle}</p><p>{project.work}</p><p>{project.technologies.join(" / ")}</p><p className="portfolio-signature-impact"><strong>Why it matters</strong>{project.result}</p><div className="portfolio-signature-links"><Link to={`/projects/${project.slug}`}>Read the case study <ArrowUpRight size={17} /></Link><a href={project.githubUrl} target="_blank" rel="noreferrer">View source <Code2 size={16} /></a></div></div></div></Reveal>)}</div>
       </section>
 
-      <section className="portfolio-next-step portfolio-section-wrap"><Reveal><span className="portfolio-overline">THE NEXT CHAPTER / 004</span><h2>Let's build<br /><em>something secure.</em></h2><p>I'm looking to grow through challenging security work, collaborative learning and meaningful technical conversations.</p><div><a href="https://github.com/Rajavarman-GR">GitHub</a><a href="https://www.linkedin.com/in/rajavarman-g-r/">LinkedIn</a><a href="/resume.pdf" download>Download resume</a><Link to="/contact" className="button-primary">Let's connect <MoveUpRight size={16} /></Link></div></Reveal></section>
+      <FeaturedActivities />
+      <section className="portfolio-next-step portfolio-section-wrap"><Reveal><span className="portfolio-overline">THE NEXT CHAPTER / 004</span><h2>Let's build<br /><em>something secure.</em></h2><p>I'm looking to grow through challenging security work, collaborative learning and meaningful technical conversations.</p><div><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="/resume.pdf" download>Download resume</a><Link to="/contact" className="button-primary">Let's connect <MoveUpRight size={16} /></Link></div></Reveal></section>
     </div>
   )
 }

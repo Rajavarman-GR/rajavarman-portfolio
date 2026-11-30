@@ -1,5 +1,8 @@
+import { profile } from '../data/profile'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
+import { ActivityCard } from '../components/ProfessionalActivity'
+import { activities, communityEvents } from '../data/professionalActivity'
 import LocalConsole from '../components/interactions/LocalConsole'
 import { projects } from '../data/projects'
 import {
@@ -11,6 +14,10 @@ import { certifications } from '../data/certifications'
 function Research() {
   const [category, setCategory] = useState('All'),
     [status, setStatus] = useState('All')
+  const wireless = activities.find((item) => item.id === 'wi-fi-guardian')
+  const showWireless =
+    ['All', 'Wireless security'].includes(category) &&
+    ['All', 'Ongoing'].includes(status)
   const entries = projects.filter(
     (p) =>
       (category === 'All' || p.category === category) &&
@@ -31,7 +38,11 @@ function Research() {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           >
-            {['All', ...projects.map((p) => p.category)].map((s) => (
+            {[
+              'All',
+              'Wireless security',
+              ...projects.map((p) => p.category),
+            ].map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
@@ -39,12 +50,15 @@ function Research() {
         <label>
           Status
           <select value={status} onChange={(e) => setStatus(e.target.value)}>
-            {['All', 'Developed', 'Proposed', 'Experimental'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
+            {['All', 'Developed', 'Ongoing', 'Proposed', 'Experimental'].map(
+              (s) => (
+                <option key={s}>{s}</option>
+              ),
+            )}
           </select>
         </label>
       </div>
+      {showWireless && <ActivityCard item={wireless} />}
       {entries.map((p) => (
         <article key={p.slug} className="folio-panel">
           <small>
@@ -61,7 +75,7 @@ function Research() {
           <Link to={'/projects/' + p.slug}>Inspect project evidence</Link>
         </article>
       ))}
-      {!entries.length && (
+      {!entries.length && !showWireless && (
         <p role="status">No documented entries match these filters.</p>
       )}
       <LocalConsole />
@@ -77,13 +91,14 @@ function Community() {
       <h2>{club.organization}</h2>
       <p>{club.role} · Student leadership</p>
       <p>{club.description}</p>
-      <div className="folio-grid">
-        {club.highlights.map((h) => (
-          <article className="folio-panel" key={h}>
-            <h2>{h}</h2>
-          </article>
+      <h2>Club event timeline</h2>
+      <div className="activity-grid">
+        {communityEvents.map((item) => (
+          <ActivityCard key={item.id} item={item} />
         ))}
       </div>
+      <h2>Professional community participation</h2>
+      <ActivityCard item={activities.find((item) => item.id === 'aisecx')} />
       <Link to="/contact">Connect about a technical initiative</Link>
     </>
   )
@@ -92,15 +107,16 @@ export function Recruiter() {
   return (
     <>
       <p className="eyebrow">Professional profile</p>
-      <h1>Rajavarman G.R.</h1>
+      <h1>{profile.name}</h1>
       <p>
-        Cybersecurity engineering student in Chennai, focused on network defence
-        and resilient IT/OT infrastructure.
+        {profile.academicStatus} in {profile.location}, focused on defensive
+        security engineering, network defence and resilient IT/OT
+        infrastructure.
       </p>
       <h2>Education</h2>
       <p>
-        B.Tech Computer Science and Engineering, Cybersecurity · B.S. Abdur
-        Rahman Crescent Institute of Science and Technology · Expected 2027
+        {profile.degree} · {profile.specialisation} · {profile.institution} ·{' '}
+        {profile.period}. Expected graduation: {profile.graduation}.
       </p>
       <h2>Selected engineering work</h2>
       {projects.map((p) => (
@@ -123,7 +139,10 @@ export function Recruiter() {
         </p>
       ))}
       <div className="controls">
-        <a href="mailto:rajavarmangr@gmail.com">rajavarmangr@gmail.com</a>
+        <a href={'mailto:' + profile.email}>{profile.email}</a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">
+          LinkedIn profile ↗
+        </a>
         <a href="/resume.pdf" download>
           Download résumé
         </a>

@@ -1,3 +1,4 @@
+import { profile } from '../data/profile'
 import {
   Activity,
   BookOpen,
@@ -33,7 +34,7 @@ export default function About() {
           Curious about how systems work. Driven to make them more secure.
         </h1>
         <p className="mt-8 max-w-2xl text-base leading-8 text-muted">
-          I'm Rajavarman G.R., a Computer Science and Engineering student specialising in Cybersecurity at B.S. Abdur Rahman Crescent Institute of Science and Technology.
+          I'm {profile.name}, a final-year Computer Science and Engineering undergraduate specialising in {profile.specialisation} at {profile.institution}.
         </p>
       </Reveal>
 
@@ -53,12 +54,12 @@ export default function About() {
 
         <Reveal delay={120} className="about-profile-card">
           <div className="about-profile-mark">RG<span>.</span></div>
-          <h3 className="mt-3 font-display text-3xl">B.Tech in Cybersecurity</h3>
-          <p className="mt-3 text-sm leading-7 text-muted">B.S. Abdur Rahman Crescent Institute of Science and Technology</p>
+          <h3 className="mt-3 font-display text-3xl">{profile.degree} · {profile.specialisation}</h3>
+          <p className="mt-3 text-sm leading-7 text-muted">{profile.institution}</p>
           <div className="about-profile-divider" />
-          <div className="about-profile-meta"><span>Expected graduation</span><strong>2027</strong></div>
-          <div className="about-profile-meta"><span>Academic score</span><strong>7.29 / 10</strong></div>
-          <div className="about-profile-meta"><span>Location</span><strong>Chennai, India</strong></div>
+          <div className="about-profile-meta"><span>Expected graduation</span><strong>{profile.graduation}</strong></div>
+          <div className="about-profile-meta"><span>Academic duration</span><strong>{profile.period}</strong></div>
+          <div className="about-profile-meta"><span>Location</span><strong>{profile.location}</strong></div>
         </Reveal>
       </section>
 
