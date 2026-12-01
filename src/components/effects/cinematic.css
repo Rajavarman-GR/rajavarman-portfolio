@@ -4,7 +4,7 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse at 76% 37%, #131e39, #050914 66%);
+  background: radial-gradient(ellipse at 76% 37%, #262521, #0d0c0b 66%);
   contain: strict;
 }
 .cinema-world canvas,
@@ -18,13 +18,13 @@
   background:
     radial-gradient(
       circle at 76% 45%,
-      #283658 0%,
-      #18243d 16%,
-      #54638c 23%,
-      #050914 23.6%,
+      #403f38 0%,
+      #2b2a25 16%,
+      #5e7c56 23%,
+      #0d0c0b 23.6%,
       transparent 25%
     ),
-    radial-gradient(#b9cceb 1px, transparent 1px) 0 0/87px 73px;
+    radial-gradient(#bfd0bb 1px, transparent 1px) 0 0/87px 73px;
 }
 .cinema-world[data-ready='true'] .world-still {
   visibility: hidden;
@@ -35,20 +35,20 @@
     repeating-linear-gradient(
       27deg,
       transparent 0 68px,
-      #24334e 69px,
+      #393832 69px,
       transparent 70px
     ),
-    linear-gradient(#070d1d, #162440);
+    linear-gradient(#121210, #2b2a26);
 }
 .cinema-world[data-chapter='horizon'] .world-still {
   background:
     radial-gradient(
       circle at 55% 47%,
       transparent 13%,
-      #8ea9d7 13.3%,
+      #9eb798 13.3%,
       transparent 14%
     ),
-    #060b18;
+    #0f0f0d;
 }
 .portfolio-home {
   position: relative;
@@ -57,7 +57,7 @@
   overflow: clip;
 }
 .portfolio-home .portfolio-intro {
-  background: linear-gradient(90deg, #050914e5, transparent 62%);
+  background: linear-gradient(90deg, #0d0c0be5, transparent 62%);
   min-height: calc(100svh - 78px);
   padding: clamp(42px, 6vh, 80px) max(5vw, calc((100vw - 1350px) / 2)) 85px;
 }
@@ -95,7 +95,7 @@
 .cinema-skip {
   font-size: 0.85rem;
   align-self: center;
-  color: #c8d4ed;
+  color: #c8d6c4;
   text-decoration: underline;
   text-underline-offset: 0.23em;
 }
@@ -114,17 +114,17 @@
 }
 #descent {
   padding-top: 9vh;
-  background: linear-gradient(90deg, #050914c2, transparent 85%);
+  background: linear-gradient(90deg, #0d0c0bc2, transparent 85%);
 }
 #descent .folio-panel,
 .simulation-drawer {
-  background: #0b1426ee;
+  background: #191815ee;
 }
 #capabilities,
 #infrastructure,
 #evolution,
 #horizon {
-  background: linear-gradient(90deg, #050914c9, transparent 90%);
+  background: linear-gradient(90deg, #0d0c0bc9, transparent 90%);
 }
 #capabilities,
 .portfolio-home #evolution {
@@ -135,12 +135,12 @@
   min-height: 76svh;
   display: grid;
   align-items: center;
-  background: radial-gradient(ellipse, #050914bb, transparent 75%);
+  background: radial-gradient(ellipse, #0d0c0bbb, transparent 75%);
 }
 .simulation-drawer summary {
   cursor: pointer;
   padding: 1rem 1.4rem;
-  color: #c2dfff;
+  color: #cedbcb;
   border-top: var(--edge);
 }
 .research-brief {
@@ -161,7 +161,7 @@
   position: absolute;
   right: 1rem;
   bottom: 1rem;
-  background: #081022ee;
+  background: #151512ee;
   color: white;
   padding: 0.4rem 0.7rem;
   font-size: 0.85rem;
@@ -178,8 +178,8 @@
   display: grid;
   gap: 2px;
   font: 400 0.75rem var(--font-mono);
-  background: #050914d9;
-  border: 1px solid #38445b;
+  background: #0d0c0bd9;
+  border: 1px solid #4a4840;
   border-radius: 4px;
 }
 .chapter-rail:after {
@@ -189,25 +189,25 @@
   top: 0;
   height: 100%;
   width: 2px;
-  background: #91deeb;
+  background: #aac0a5;
   transform: scaleY(var(--progress));
   transform-origin: top;
 }
 .chapter-rail a {
   position: relative;
   padding: 0.48rem 0.55rem;
-  color: #a5b4d0;
+  color: #a7bea1;
 }
 .chapter-rail a[aria-current] {
   color: white;
-  background: #22304a;
+  background: #36352f;
 }
 .chapter-rail b {
   display: none;
   position: absolute;
   right: 100%;
   top: 0;
-  background: #14203a;
+  background: #272622;
   padding: 0.5rem;
 }
 .chapter-rail a:hover b,
@@ -225,16 +225,16 @@
 .route-curtain i {
   position: relative;
   flex: 1;
-  background: #101b31;
+  background: #21201c;
   transform: scaleY(0);
   transform-origin: top;
   will-change: transform;
 }
 .route-curtain i:nth-child(3n) {
-  background: #17223b;
+  background: #292824;
 }
 .route-curtain i:nth-child(3n + 1) {
-  background: #10192b;
+  background: #1e1d1a;
 }
 .route-curtain i:after {
   content: '';
@@ -242,7 +242,7 @@
   position: absolute;
   top: 100%;
   width: 100%;
-  background: repeating-conic-gradient(#8999c0 0 25%, transparent 0 50%) 0 0/8px
+  background: repeating-conic-gradient(#90ad89 0 25%, transparent 0 50%) 0 0/8px
     8px;
   mask-image: linear-gradient(black, transparent);
 }
@@ -251,7 +251,7 @@
   top: 48%;
   left: 7%;
   font: 500 clamp(28px, 6vw, 84px)/1 var(--font-display);
-  color: #e7edff;
+  color: #e2e9e0;
   letter-spacing: -0.035em;
   opacity: 0;
 }
@@ -339,8 +339,8 @@
   .portfolio-home .portfolio-intro {
     background: linear-gradient(
       0deg,
-      #050914f2 0%,
-      #050914bc 52%,
+      #0d0c0bf2 0%,
+      #0d0c0bbc 52%,
       transparent 92%
     );
     padding: 25vh 1rem 6rem;
@@ -389,8 +389,8 @@
 }
 
 .portfolio-home .portfolio-name span {
-  color: #c5d1ff;
-  text-shadow: 0 2px 22px #050914;
+  color: #d0dccd;
+  text-shadow: 0 2px 22px #0d0c0b;
 }
 @media (min-width: 761px) {
   .portfolio-home #capabilities .portfolio-expertise-grid {
@@ -398,14 +398,14 @@
     gap: 1px;
   }
   .portfolio-home #capabilities .portfolio-expertise-item {
-    background: #0b1223e8;
+    background: #171614e8;
   }
   .portfolio-home .portfolio-intro {
     background: linear-gradient(
       90deg,
-      #050914 1%,
-      #050914e6 30%,
-      #0509143d 57%,
+      #0d0c0b 1%,
+      #0d0c0be6 30%,
+      #0d0c0b3d 57%,
       transparent 80%
     );
   }
@@ -414,9 +414,9 @@
   .portfolio-home .portfolio-intro {
     background: linear-gradient(
       0deg,
-      #050914 0%,
-      #050914ed 40%,
-      #0509149c 66%,
+      #0d0c0b 0%,
+      #0d0c0bed 40%,
+      #0d0c0b9c 66%,
       transparent 86%
     );
   }
@@ -462,6 +462,6 @@
   }
 }
 
-.world-quality{position:absolute;z-index:6;right:5vw;top:1rem;color:#cbd7ec;font:400 .8rem var(--font-mono)}
-.world-quality select{color:#eef3ff;background:#0c1428;border:1px solid #465470;border-radius:3px;padding:.4rem}
+.world-quality{position:absolute;z-index:6;right:5vw;top:1rem;color:#c9d7c6;font:400 .8rem var(--font-mono)}
+.world-quality select{color:#e5ece4;background:#1a1917;border:1px solid #4c6546;border-radius:3px;padding:.4rem}
 @media(prefers-reduced-motion:reduce){.world-quality{display:none}}

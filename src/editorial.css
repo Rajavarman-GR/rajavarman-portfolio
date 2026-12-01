@@ -1,10 +1,10 @@
 :root {
-  --space: #050914;
-  --navy: #0c1428;
-  --surface: #172342;
-  --stellar: #a8baff;
-  --signal: #67e8f9;
-  --edge: 1px solid #334363;
+  --space: #0d0c0b;
+  --navy: #1a1917;
+  --surface: #2d2b27;
+  --stellar: #c1d1bd;
+  --signal: #9cb695;
+  --edge: 1px solid #4b4942;
   --gutter: clamp(1rem, 5vw, 5rem);
   --ease: 180ms ease;
 }
@@ -13,7 +13,7 @@
   top: -8rem;
   left: 1rem;
   background: white;
-  color: #050914;
+  color: #0d0c0b;
   padding: 1rem;
   z-index: 9999;
 }
@@ -28,7 +28,7 @@
   max-width: 74rem;
   margin: auto;
   padding: clamp(3rem, 8vw, 7rem) var(--gutter);
-  color: #f1f5f9;
+  color: #e4ebe2;
 }
 .editorial h1 {
   font: 600 clamp(3rem, 8vw, 7rem)/1 var(--font-display);
@@ -43,7 +43,7 @@
 .folio-grid p {
   max-width: 65ch;
   line-height: 1.7;
-  color: #bbc7db;
+  color: #b8cab3;
 }
 .folio-grid {
   display: grid;
@@ -75,7 +75,7 @@
 .controls select,
 .controls input,
 .palette input {
-  background: #101a31;
+  background: #21201c;
   color: #fff;
   border: var(--edge);
   padding: 0.65rem;
@@ -128,7 +128,7 @@
   border: var(--edge);
 }
 .palette::backdrop {
-  background: #020611c9;
+  background: #0a0908c9;
 }
 .palette label,
 .palette input,
@@ -221,10 +221,10 @@ body:has(.recruiter-profile) .page-transition {
 
 .site-header {
   transition: background var(--ease);
-  background: #050914e6;
+  background: #0d0c0be6;
 }
 .site-header.scrolled {
-  background: #050914;
+  background: #0d0c0b;
 }
 .has-custom-cursor p,
 .has-custom-cursor input {
@@ -247,16 +247,16 @@ body:has(.recruiter-profile) .page-transition {
   outline-offset: 4px;
 }
 .button-secondary {
-  color: #f1f5f9;
-  background: #172342;
+  color: #e4ebe2;
+  background: #2d2b27;
 }
 .button-primary:active,
 .button-secondary:active {
   transform: translateY(1px);
 }
 button:disabled {
-  color: #cbd5e1;
-  background: #334155;
+  color: #c3d3bf;
+  background: #44423b;
 }
 .controls input,
 .lab-demo select {

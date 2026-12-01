@@ -39,3 +39,4 @@ body .button-primary {background:var(--stellar);color:var(--space)}
  .portfolio-intro .portfolio-intro-content {width:100%}
  .portfolio-home .portfolio-expertise-item {display:block}
 }
+.signal-field text {white-space:pre}

@@ -6,13 +6,13 @@
   --font-body: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-paper: #04060e;
-  --color-ink: #f4f7ff;
-  --color-muted: #9eabcb;
-  --color-accent: #8aa4ff;
-  --color-line: #1d2850;
-  --color-royal: #2f4bd0;
-  --color-midnight: #0a1238;
+  --color-paper: #090908;
+  --color-ink: #e8eee7;
+  --color-muted: #a0b99a;
+  --color-accent: #b1c5ac;
+  --color-line: #373530;
+  --color-royal: #6b8d62;
+  --color-midnight: #21201d;
 }
 
 @layer base {
@@ -31,5 +31,5 @@
   body { margin: 0; min-width: 320px; min-height: 100vh; }
   a { color: inherit; text-decoration: none; }
   button, a { -webkit-tap-highlight-color: transparent; }
-  ::selection { background: #2f4bd0; color: white; }
+  ::selection { background: #6b8d62; color: white; }
 }

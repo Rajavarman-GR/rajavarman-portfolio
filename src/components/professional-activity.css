@@ -12,13 +12,13 @@
 }
 .activity-card,
 .activity-briefs article {
-  border-top: 1px solid #647697;
+  border-top: 1px solid #698b61;
   padding: 1.25rem 0;
   scroll-margin-top: 7rem;
 }
 .activity-featured {
   grid-column: span 2;
-  background: linear-gradient(120deg, #172342, #0c1428 85%);
+  background: linear-gradient(120deg, #2d2b27, #1a1917 85%);
   padding: clamp(1rem, 3vw, 2.25rem);
 }
 .activity-card h3,
@@ -41,14 +41,14 @@
 }
 .activity-card summary {
   width: fit-content;
-  color: #c3d3ff;
+  color: #cfdbcc;
   cursor: pointer;
   padding: 0.7rem 0;
 }
 .activity-card p,
 .activity-briefs p {
   line-height: 1.65;
-  color: #c0cce0;
+  color: #bdceb9;
 }
 .activity-card .activity-date {
   font-size: 0.9rem;
