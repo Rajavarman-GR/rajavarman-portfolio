@@ -1,4 +1,4 @@
-﻿import { memo, useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import { chapters, form } from './artworkPresets'
 
 const glyphs = ['·',':','+','∷','◇','╱','×','≡','░','▒','0','1']
@@ -33,7 +33,9 @@ function mount(canvas, preset, journey) {
     const count=Math.max(192,Math.min(innerWidth<700?560:1440,Math.round(width*height/145)))
     if(count!==particles.length){
       particles=Array.from({length:count},(_,i)=>({x:0,y:0,vx:0,vy:0,depth:.35+(i%13)/19,glyph:(i*7)%glyphs.length,ink:i%7===0?2:i%4}))
-      shapes=Array.from({length:11},(_,k)=>particles.map((_,i)=>form(k,i,count)))
+      shapes=[]
+      const presets=journey?new Set(chapters.map(([,k])=>k)):[preset]
+      for(const k of presets)shapes[k]=particles.map((_,i)=>form(k,i,count))
     }
     stops=journey?chapters.flatMap(([selector,k])=>{
       const node=document.querySelector(selector)
@@ -47,7 +49,7 @@ function mount(canvas, preset, journey) {
     const dt=Math.min(2,Math.max(.4,(now-last)/16.67));last=now
     const pos=scrollY+(journey?innerHeight*.22:0)
     let a=preset,b=preset,mix=0
-    if(stops.length){
+    if(stops.length && !reduced.matches){
       let k=0
       while(k+1<stops.length && stops[k+1][0]<=pos)k++
       const next=stops[Math.min(k+1,stops.length-1)]

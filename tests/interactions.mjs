@@ -4,9 +4,9 @@ await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable'
 const results={}
 await resize(1440,900);await go('/');await sleep(700)
 results.name=await evaluate('document.querySelector("main h1").innerText.replace(/\\s+/g," ").trim()')
-const paint=()=>evaluate('document.querySelector(".portfolio-intro [data-band]").getAttribute("transform")')
-await until('!!document.querySelector(".portfolio-intro [data-band]")?.getAttribute("transform")');const first=await paint()
-await evaluate('document.querySelector("#capabilities").scrollIntoView({behavior:"instant"})');await sleep(150)
+const paint=()=>evaluate('document.querySelector(".portfolio-intro canvas").toDataURL()')
+const first=await paint()
+await evaluate('scrollTo({top:240,behavior:"instant"})');await sleep(180)
 assert.notEqual(await paint(),first)
 await evaluate('scrollTo({top:0,behavior:"instant"})');await sleep(150);assert.equal(await paint(),first)
 results.reverseScroll=true

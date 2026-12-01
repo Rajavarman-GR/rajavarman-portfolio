@@ -1,3 +1,4 @@
+import SignalField from '../components/effects/SignalField'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import ProfessionalActivity from '../components/ProfessionalActivity'
@@ -89,7 +90,7 @@ export default function Insights() {
   return (
     <section className="editorial archive-journal">
       <p className="eyebrow">Insights</p>
-      <h1>Professional Activity &amp; Insights</h1>
+      <h1>Professional Activity &amp; Insights</h1><aside className="archive-vignette" aria-hidden="true"><SignalField variant={10} /></aside>
       <ProfessionalActivity />
       <h2>Technical journal</h2>
       {articles.length > 0 ? (

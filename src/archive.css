@@ -27,19 +27,13 @@ body :is(h1,h2,h3) {font-family:var(--font-display)}
 body :is(.button-primary,.button-secondary) {border-radius:0}
 body .button-primary {background:var(--stellar);color:var(--space)}
 ::selection {background:#a8c6a0;color:#171616}
-@supports (animation-timeline:view()) {
- @media(prefers-reduced-motion:no-preference) {
- .signal-field > g {transform-origin:center;animation:signal-turn linear both;animation-timeline:view()}
- @keyframes signal-turn {from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
- }
-}
 @media(max-width:760px){
  .portfolio-home .portfolio-intro {display:flex;flex-direction:column;padding:2rem 1.25rem 5rem}
  .portfolio-intro .signal-field {position:static;width:min(100%,24rem);height:13rem;transform:none}
  .portfolio-intro .portfolio-intro-content {width:100%}
  .portfolio-home .portfolio-expertise-item {display:block}
 }
-.signal-field text {white-space:pre}
+.signal-field {aspect-ratio:560/500}
 
 .archive-header {position:sticky;top:0;z-index:45;display:flex;align-items:center;gap:clamp(.8rem,2.4vw,3rem);padding:.55rem max(5vw,1rem);background:#171616;border-bottom:1px solid var(--color-line);font: .85rem var(--font-mono)}
 .archive-header .archive-brand {margin-right:auto;color:var(--stellar);font:italic 2.6rem Georgia,serif;letter-spacing:-.1em}
@@ -88,9 +82,6 @@ body .site-footer {background:var(--space);border-top:1px solid var(--color-line
 .archive-journal .activity-card {counter-increment:journal;position:relative;padding:2rem 0 2rem clamp(3rem,10vw,9rem);background:none;border:0;border-top:1px solid var(--color-line);border-radius:0}
 .archive-journal .activity-card::before {position:absolute;left:0;content:counter(journal,decimal-leading-zero);font:italic clamp(1.6rem,4vw,4rem) Georgia;color:var(--signal)}
 .archive-journal .activity-card h3 {font:clamp(1.8rem,3vw,3rem)/1.1 Georgia,serif}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
- .portfolio-intro>.signal-field {translate:var(--signal-x,0) var(--signal-y,0)}
-}
 .archive-menu>.signal-field {position:absolute;right:2vw;bottom:3vh;width:min(18vw,16rem);opacity:.28;pointer-events:none}
 .archive-menu>nav {position:relative}
 @media(max-width:760px){.archive-menu>.signal-field{display:none}}

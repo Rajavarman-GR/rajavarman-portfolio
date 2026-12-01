@@ -1,5 +1,5 @@
 import {assert,out,fs,send,evaluate,go,resize,shot,until,socket} from './browser.mjs'
-await resize(1280,800);await go('/');await send('Page.bringToFront');await until('document.fonts.status==="loaded" && !!document.querySelector("[data-band][transform]")')
+await resize(1280,800);await go('/');await send('Page.bringToFront');await until('document.fonts.status==="loaded" && !!document.querySelector(".portfolio-intro canvas")')
 await evaluate('Promise.all([...document.images].map(async i=>{i.loading="eager";await i.decode()}))')
 const {cssContentSize:c}=await send('Page.getLayoutMetrics')
 const {data}=await send('Page.captureScreenshot',{captureBeyondViewport:true,clip:{x:0,y:0,width:c.width,height:c.height,scale:.7}})
