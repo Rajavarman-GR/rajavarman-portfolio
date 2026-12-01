@@ -46,10 +46,11 @@ export default function ProjectDetail() {
       </Reveal>
 
       {project.images?.length > 0 && (
-        <Reveal className="border-t border-line py-12">\n          <h2 className="font-display text-3xl">System diagram</h2>
+        <Reveal className="border-t border-line py-12">
+          <h2 className="font-display text-3xl">System diagram</h2>
           {project.images.map((image) => (
             <figure key={image.src} className="mt-8">
-              <img src={image.src} alt={image.alt} loading="lazy" className="w-full border border-line bg-white" />
+              <img src={image.src} alt={image.alt} loading="lazy" className="engineering-diagram" />
               <figcaption className="mt-3 text-sm text-muted">{image.caption} <a href={image.src} target="_blank" rel="noreferrer">Open full-size diagram</a></figcaption>
             </figure>
           ))}

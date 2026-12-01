@@ -115,3 +115,7 @@ body .about-profile-mark {background:none;color:var(--stellar);-webkit-text-fill
 .portfolio-home .chapter-journey article {display:grid;grid-template-columns:minmax(6rem,1fr) minmax(0,2fr) minmax(0,1.4fr);align-items:baseline;border-top:1px solid var(--color-line);padding-block:1rem;margin:0;gap:1rem}
 .chapter-journey h2 {margin-bottom:1.5rem}
 @media(max-width:640px){.portfolio-home .chapter-journey article{grid-template-columns:1fr;gap:.3rem}.archive-environment canvas{width:60vw;opacity:.18}}
+.engineering-diagram {display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--color-line)}
+.portfolio-home .portfolio-signature-visual {background:var(--navy);padding:1.5rem;min-height:0}
+.portfolio-home .portfolio-signature-visual .signal-field {display:block;aspect-ratio:560/500;width:100%;height:auto;min-height:10rem}
+.architecture-link {text-decoration:underline;color:var(--signal)}
