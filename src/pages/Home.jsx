@@ -3,7 +3,7 @@ import { FeaturedActivities } from '../components/ProfessionalActivity'
 import SkillMap from "../components/interactions/SkillMap"
 import ProfileSnapshot from "../components/ProfileSnapshot"
 import DecodedName from '../components/effects/DecodedName'
-import CinematicWorld from '../components/effects/CinematicWorld'
+import SignalField from '../components/effects/SignalField'
 import ProjectDemo from '../components/interactions/ProjectDemo'
 import '../components/effects/cinematic.css'
 import { Link } from 'react-router'
@@ -18,18 +18,18 @@ export default function Home() {
 
   return (
     <div className="portfolio-home">
-      <CinematicWorld />
+
       <section id="identity" className="portfolio-intro" aria-labelledby="portfolio-name">
-        <div className="portfolio-orbit portfolio-orbit-one" aria-hidden="true" /><div className="portfolio-orbit portfolio-orbit-two" aria-hidden="true" />
+        <SignalField />
         <div className="portfolio-intro-content">
           <div className="portfolio-intro-eyebrow"><span className="portfolio-live-dot" /> CYBERSECURITY ENGINEERING &amp; NETWORK DEFENCE / CHENNAI, INDIA</div>
-          <p className="portfolio-intro-label">Hello, I'm</p>
+          <p className="portfolio-intro-label">CYBER / ARCHIVE</p>
           <DecodedName />
           <p className="portfolio-role">I investigate networks.<br /><em>I engineer for resilience.</em></p>
           <p className="portfolio-summary">Final-year cybersecurity undergraduate in Chennai. My work connects network defence, IT/OT security and hands-on research with student leadership at Crescent Cybertronics Security Club.</p>
           <div className="portfolio-intro-actions">
             <Link className="button-primary" to="/projects">Explore my work</Link><Link className="button-secondary" to="/about">About me <ArrowUpRight size={16} /></Link>
-            <a className="button-secondary" href="/resume.pdf" download="Rajavarman_GR_Resume.pdf"><Download size={16} /> My résumé</a><Link className="cinema-skip" to="/recruiter">Skip cinematic experience</Link>
+            <a className="button-secondary" href="/resume.pdf" download="Rajavarman_GR_Resume.pdf"><Download size={16} /> My résumé</a><Link className="cinema-skip" to="/recruiter">Recruiter view</Link>
           </div>
           <div className="portfolio-intro-socials"><a href={profile.github} target="_blank" rel="noreferrer"><Code2 size={16} /> GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer"><BriefcaseBusiness size={16} /> LinkedIn</a><span>EXPECTED GRADUATION / 2027</span></div>
         </div>
@@ -53,11 +53,11 @@ export default function Home() {
       <div className="portfolio-section-wrap"><article className="folio-panel"><small>Learning interests</small><h3>Security operations, incident response and wireless security</h3><p>Areas for further study include alert triage, incident documentation and the trust boundaries of public Wi-Fi. The linked lab work provides a starting point for exploring network evidence.</p><Link to="/research">Explore lab evidence</Link></article><SkillMap /></div>
       <section id="infrastructure" className="portfolio-featured portfolio-section-wrap" aria-labelledby="portfolio-signature">
         <Reveal className="portfolio-featured-heading"><div><p className="portfolio-overline">PROOF OF PRACTICE / 003</p><h2 id="portfolio-signature" className="portfolio-section-title">Signature work<span>.</span></h2><p>Two projects that reflect how I think, investigate and build — not the whole story, but an important part of it.</p></div><Link to="/projects" className="portfolio-inline-link">Explore all work <ArrowUpRight size={16} /></Link></Reveal>
-        <div className="portfolio-featured-list">{signature.map((project, index) => <Reveal className="portfolio-signature-card" key={project.slug} delay={index * 100}><div className="portfolio-signature-meta"><span>SIGNATURE PROJECT / 0{index + 1}</span><span>{project.category}</span></div><div className="portfolio-signature-inner"><Link to={`/projects/${project.slug}#demo`} aria-label={`Explore the ${project.title} demo`} className="portfolio-signature-visual"><img src={project.images?.[0]?.src} alt={project.images?.[0]?.alt || project.title} loading="lazy" /></Link><div className="portfolio-signature-copy"><span className="portfolio-signature-number">0{index + 1}</span><h3>{project.title}</h3><p className="portfolio-signature-subtitle">{project.subtitle}</p><p>{project.work}</p><p>{project.technologies.join(" / ")}</p><p className="portfolio-signature-impact"><strong>Why it matters</strong>{project.result}</p><div className="portfolio-signature-links"><Link to={`/projects/${project.slug}`}>Read the case study <ArrowUpRight size={17} /></Link><a href={project.githubUrl} target="_blank" rel="noreferrer">View source <Code2 size={16} /></a></div></div></div><details className="simulation-drawer"><summary>Open educational simulation · Synthetic data</summary><ProjectDemo slug={project.slug} id={"demo-"+project.slug}/></details></Reveal>)}</div>
+        <div className="portfolio-featured-list">{signature.map((project, index) => <Reveal className="portfolio-signature-card" key={project.slug} delay={index * 100}><div className="portfolio-signature-meta"><span>SIGNATURE PROJECT / 0{index + 1}</span><span>{project.category}</span></div><div className="portfolio-signature-inner"><Link to={`/projects/${project.slug}#demo`} aria-label={`Explore the ${project.title} demo`} className="portfolio-signature-visual"><SignalField variant={index + 1} /><img src={project.images?.[0]?.src} alt={project.images?.[0]?.alt || project.title} loading="lazy" /></Link><div className="portfolio-signature-copy"><span className="portfolio-signature-number">0{index + 1}</span><h3>{project.title}</h3><p className="portfolio-signature-subtitle">{project.subtitle}</p><p>{project.work}</p><p>{project.technologies.join(" / ")}</p><p className="portfolio-signature-impact"><strong>Why it matters</strong>{project.result}</p><div className="portfolio-signature-links"><Link to={`/projects/${project.slug}`}>Read the case study <ArrowUpRight size={17} /></Link><a href={project.githubUrl} target="_blank" rel="noreferrer">View source <Code2 size={16} /></a></div></div></div><details className="simulation-drawer"><summary>Open educational simulation · Synthetic data</summary><ProjectDemo slug={project.slug} id={"demo-"+project.slug}/></details></Reveal>)}</div>
       </section>
 
       <div id="evolution"><FeaturedActivities /><div className="portfolio-section-wrap research-brief"><p>Wireless research interests include Wi-Fi Guardian and Wi-Fi Sentinel.</p><Link to="/research">Explore wireless security research</Link><Link to="/experience">Professional journey</Link><Link to="/community">Club leadership and events</Link></div></div>
-      <section id="horizon" className="portfolio-next-step portfolio-section-wrap"><Reveal><span className="portfolio-overline">EVENT HORIZON</span><h2>Let's build<br /><em>something secure.</em></h2><p>I'm looking to grow through challenging security work, collaborative learning and meaningful technical conversations.</p><div><a href={"mailto:"+profile.email}>Email</a><a href="#identity">Back to top</a><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="/resume.pdf" download>Download resume</a><Link to="/contact" className="button-primary">Let's connect <MoveUpRight size={16} /></Link></div></Reveal></section>
+      <section id="horizon" className="portfolio-next-step portfolio-section-wrap"><Reveal><span className="portfolio-overline">CONTACT</span><h2>Let's build<br /><em>something secure.</em></h2><p>I'm looking to grow through challenging security work, collaborative learning and meaningful technical conversations.</p><div><a href={"mailto:"+profile.email}>Email</a><a href="#identity">Back to top</a><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="/resume.pdf" download>Download resume</a><Link to="/contact" className="button-primary">Let's connect <MoveUpRight size={16} /></Link></div></Reveal></section>
     </div>
   )
 }

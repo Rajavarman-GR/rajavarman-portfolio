@@ -5,7 +5,7 @@ import CustomCursor from './components/effects/CustomCursor'
 import PageTransition from './components/effects/PageTransition'
 import ScrollProgress from './components/effects/ScrollProgress'
 import QuizPopup from './components/interactions/QuizPopup'
-import WorldBackdrop from './components/effects/WorldBackdrop'
+
 import Home from './pages/Home'
 // Start the destination chunk while the outgoing columns are still closing.
 function page(load) {
@@ -43,10 +43,10 @@ export default function App() {
 
   return (
     <>
-      {location.pathname !== "/recruiter" && <>{location.pathname !== "/" && <WorldBackdrop />}
+      {location.pathname !== "/recruiter" && <>
       {location.pathname !== "/" && <ScrollProgress />}
       <CustomCursor />
-      <QuizPopup /></>}
+      {location.pathname === "/research" && <QuizPopup />}</>}
       <SiteLayout>
         <PageTransition>
           {displayLocation=><Routes location={displayLocation}>

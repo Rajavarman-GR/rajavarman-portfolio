@@ -1,0 +1,41 @@
+:root {
+  --space: #171616; --navy: #201f1c; --surface: #302f29;
+  --stellar: #a8c6a0; --signal: #dccda0;
+  --color-paper: var(--space); --color-ink: #ebe8dc; --color-muted: #b9b6a9;
+  --color-accent: var(--stellar); --color-line: #525348;
+  --color-royal: #52664c; --color-midnight: var(--navy);
+  --font-display: Georgia, serif;
+}
+html body, #root {background:var(--space);color:var(--color-ink)}
+body .portfolio-home,body .portfolio-intro,body .portfolio-next-step {background:var(--space)}
+.portfolio-home .portfolio-intro::after,.portfolio-home .portfolio-intro::before {display:none}
+.portfolio-home .portfolio-intro {padding-block:clamp(5rem,10vh,8rem);min-height:86svh}
+.portfolio-intro .signal-field {position:absolute;width:55%;right:-3%;top:50%;transform:translateY(-50%)}
+.signal-field {pointer-events:none;display:block}
+.portfolio-intro .portfolio-intro-content {width:58%}
+.portfolio-intro .portfolio-name,.portfolio-intro .portfolio-name strong,.portfolio-intro .portfolio-name span {font:normal clamp(2.9rem,6.6vw,8rem)/.94 Georgia,serif;letter-spacing:-.065em;color:var(--stellar);background:none;-webkit-text-fill-color:currentColor}
+.portfolio-intro .portfolio-intro-label,.portfolio-overline {color:var(--signal);font: .75rem var(--font-mono);letter-spacing:.16em}
+.portfolio-intro .portfolio-role em,.portfolio-home h2 span,.portfolio-home h2 em {color:var(--stellar)}
+.portfolio-home .portfolio-expertise-grid {display:block}
+.portfolio-home .portfolio-expertise-item {display:grid;grid-template-columns:1fr 2fr 2fr;gap:1rem;border:0;border-top:1px solid var(--color-line);border-radius:0;background:none;padding:1.5rem 0;min-height:0}
+.portfolio-expertise-item>span:first-child {display:none}
+.portfolio-home .portfolio-signature-card,.folio-panel {border-radius:0;background:var(--navy)}
+.portfolio-signature-visual {position:relative;background:var(--navy)}
+.portfolio-signature-visual .signal-field {width:100%;height:100%}
+.portfolio-signature-visual img {position:absolute;bottom:5%;right:5%;max-width:35%;max-height:35%;object-fit:contain}
+body :is(h1,h2,h3) {font-family:var(--font-display)}
+body :is(.button-primary,.button-secondary) {border-radius:0}
+body .button-primary {background:var(--stellar);color:var(--space)}
+::selection {background:#a8c6a0;color:#171616}
+@supports (animation-timeline:view()) {
+ @media(prefers-reduced-motion:no-preference) {
+ .signal-field g {transform-origin:center;animation:signal-turn linear both;animation-timeline:view()}
+ @keyframes signal-turn {from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+ }
+}
+@media(max-width:760px){
+ .portfolio-home .portfolio-intro {display:flex;flex-direction:column;padding:2rem 1.25rem 5rem}
+ .portfolio-intro .signal-field {position:static;width:min(100%,24rem);height:13rem;transform:none}
+ .portfolio-intro .portfolio-intro-content {width:100%}
+ .portfolio-home .portfolio-expertise-item {display:block}
+}
