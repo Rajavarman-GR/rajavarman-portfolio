@@ -10,8 +10,21 @@ function position(chapter, i) {
     case 3: return [.1+.8*t, .24+Math.floor(t*4)%2*.42+band*.025]
     case 4: return [.08+.84*t, .15+band*.13+Math.sin(a*4)*.045]
     case 5: return [.08+.84*t, .5+(i%15===0?.3:band*.014)]
-    default: return [.08+.84*t,.52+.22*Math.sin(a*3)*(1-t)-.19*t]
+    default: return signaturePoint(i)
   }
+}
+// Trace two letter outlines using the same glyph index as the network formations.
+const signature = [
+  [.16,.82],[.16,.2],[.34,.2],[.40,.28],[.40,.42],[.34,.50],[.16,.50],[.42,.82],
+  [.76,.28],[.70,.20],[.54,.20],[.48,.30],[.48,.70],[.55,.81],[.73,.81],[.78,.74],[.78,.54],[.64,.54],
+]
+function signaturePoint(i) {
+  const left = i < 80
+  const points = left ? signature.slice(0,8) : signature.slice(8)
+  const progress = (left ? i/79 : (i-80)/99) * (points.length-1)
+  const index = Math.min(points.length-2,Math.floor(progress))
+  const [x,y] = points[index], [u,v] = points[index+1]
+  return [x+(u-x)*(progress-index), y+(v-y)*(progress-index)]
 }
 const forms = Array.from({length:7},(_,c)=>Array.from({length:180},(_,i)=>position(c,i)))
 export default function ChapterSignal() {
@@ -25,6 +38,7 @@ export default function ChapterSignal() {
     let frame=0
     function draw(){
       frame=0
+      if(document.hidden || canvas.getBoundingClientRect().bottom < 0) return
       const stops=nodes.map(n=>n?.getBoundingClientRect().top ?? Infinity)
       const line=innerHeight*.4
       let c=0
