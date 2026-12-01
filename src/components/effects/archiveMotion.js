@@ -29,6 +29,13 @@ export function animateRoute(scope, path) {
           timeline.fromTo(band,{x:depth*13,y:-8},{x:-depth*15,y:10,ease:'none'},0)
         })
       })
+      if (path === '/contact' || path === '/about') {
+        const signal = scope.querySelector('.signal-field > g')
+        if (signal) gsap.to(signal, {
+          opacity: .78, duration: 3.5, repeat: -1, yoyo: true, ease: 'sine.inOut',
+          scrollTrigger: {trigger:signal.ownerSVGElement, toggleActions:'play pause resume pause'},
+        })
+      }
       const selectors = path === '/' ? ['.portfolio-overline','.portfolio-signature-number','.chapter-journey small'] : routeLayers[path] || ['.case-nav','.route-error-code']
       scope.querySelectorAll(selectors.join(',')).forEach((label,i) => {
         gsap.fromTo(label,{x:i%2?8:-8},{x:0,ease:'none',scrollTrigger:{trigger:label,start:'top bottom',end:'top 56%',scrub:true}})
