@@ -6,6 +6,14 @@ const titles = { '/': '', '/research':'Research & Lab', '/community':'Community'
 /** Update public metadata when the displayed route commits. */
 export default function RouteEffects({pathname}) {
   useEffect(() => {
+    let active = true
+    let dispose
+    const scope = document.querySelector('.route-surface')
+    if (scope && pathname !== '/recruiter' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('./archiveMotion').then(({animateRoute}) => {
+        if (active) dispose = animateRoute(scope, pathname)
+      }).catch(() => { /* Static content remains available if motion cannot load. */ })
+    }
     const path = pathname.replace(/(.)\/$/, '$1')
     const project = projects.find((item) => path === `/projects/${item.slug}`)
     const page = project?.title ?? titles[path] ?? 'Page not found'
@@ -17,6 +25,7 @@ export default function RouteEffects({pathname}) {
     for(const [selector,value] of [['name="description"',description],['property="og:description"',description],['property="og:url"',url],['property="og:title"',document.title],['name="twitter:title"',document.title],['name="twitter:description"',description]]){
       document.querySelector('meta['+selector+']').content=value
     }
+    return () => {active=false;dispose?.()}
   }, [pathname])
 
   return null

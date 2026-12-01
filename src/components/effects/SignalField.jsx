@@ -24,7 +24,7 @@ function SignalField({ variant = 0 }) {
     }).join('')
     return <text key={row} x="0" y={row * 7 + 7}>{glyphs}</text>
   })
-  return <svg className="signal-field" aria-hidden="true" viewBox="0 0 560 500"><defs><linearGradient id={field} x2="1" y2=".7"><stop stopColor="#72876a"/><stop offset=".47" stopColor="#dfd29f"/><stop offset="1" stopColor="#a47848"/></linearGradient></defs><g fill={`url(#${field})`} fontFamily="monospace" fontSize="8.3" xmlSpace="preserve">{rows}</g></svg>
+  return <svg className="signal-field" aria-hidden="true" viewBox="0 0 560 500"><defs><linearGradient id={field} x2="1" y2=".7"><stop stopColor="#72876a"/><stop offset=".47" stopColor="#dfd29f"/><stop offset="1" stopColor="#a47848"/></linearGradient></defs><g fill={`url(#${field})`} fontFamily="monospace" fontSize="8.3" xmlSpace="preserve">{Array.from({length:7},(_,i)=><g key={i} data-band={i}>{rows.slice(i*10,i*10+10)}</g>)}</g></svg>
 }
 
 
