@@ -1,5 +1,6 @@
-﻿import { useRef } from 'react'
+import { useRef } from 'react'
 import { Link, NavLink } from 'react-router'
+import SignalField from '../effects/SignalField'
 import CommandPalette from '../interactions/CommandPalette'
 import { navigation } from '../../data/navigation'
 
@@ -16,7 +17,7 @@ export default function Navbar() {
     <button aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu ≡</button>
     <dialog ref={menu} aria-label="Page index" className="archive-menu">
       <button autoFocus onClick={() => menu.current.close()}>Close ×</button>
-      <nav aria-label="Page index">{index.map((item,i) => <NavLink key={item.path} to={item.path} onClick={() => menu.current.close()}><small>0{i+1}</small>{item.name}</NavLink>)}</nav>
+      <SignalField variant={1} /><nav aria-label="Page index">{index.map((item,i) => <NavLink key={item.path} to={item.path} onClick={() => menu.current.close()}><small>0{i+1}</small>{item.name}</NavLink>)}</nav>
     </dialog>
   </header>
 }

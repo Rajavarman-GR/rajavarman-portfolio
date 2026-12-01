@@ -1,6 +1,6 @@
-import { useId } from 'react'
+import { useId, memo } from 'react'
 
-export default function SignalField({ variant = 0 }) {
+function SignalField({ variant = 0 }) {
   const field = useId()
   const rows = Array.from({ length: 70 }, (_, row) => {
     const glyphs = Array.from({ length: 112 }, (_, col) => {
@@ -27,3 +27,5 @@ export default function SignalField({ variant = 0 }) {
   return <svg className="signal-field" aria-hidden="true" viewBox="0 0 560 500"><defs><linearGradient id={field} x2="1" y2=".7"><stop stopColor="#72876a"/><stop offset=".47" stopColor="#dfd29f"/><stop offset="1" stopColor="#a47848"/></linearGradient></defs><g fill={`url(#${field})`} fontFamily="monospace" fontSize="8.3" xmlSpace="preserve">{rows}</g></svg>
 }
 
+
+export default memo(SignalField)

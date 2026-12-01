@@ -97,3 +97,9 @@ body .site-footer {background:var(--space);border-top:1px solid var(--color-line
  @keyframes archive-mask {from{clip-path:inset(0 95% 0 0)}to{clip-path:inset(0)}}
  }
 }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .portfolio-intro>.signal-field {translate:var(--signal-x,0) var(--signal-y,0)}
+}
+.archive-menu>.signal-field {position:absolute;right:2vw;bottom:3vh;width:min(18vw,16rem);opacity:.28;pointer-events:none}
+.archive-menu>nav {position:relative}
+@media(max-width:760px){.archive-menu>.signal-field{display:none}}
