@@ -45,5 +45,5 @@ export default function ChapterSignal() {
     media.addEventListener('change',update)
     return ()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update);media.removeEventListener('change',update)}
   },[])
-  return <div className="chapter-rail" aria-hidden="true"><canvas ref={ref} width="320" height="120"/></div>
+  return <div className="archive-environment" aria-hidden="true"><canvas ref={ref} width="320" height="120"/></div>
 }

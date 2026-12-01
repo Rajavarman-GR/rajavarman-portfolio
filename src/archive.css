@@ -53,8 +53,6 @@ body .button-primary {background:var(--stellar);color:var(--space)}
 .archive-menu nav a {display:flex;align-items:baseline;gap:1em;border-bottom:1px solid var(--color-line);font:clamp(1.5rem,5.7vh,4rem)/1.3 Georgia,serif}
 .archive-menu small,.timeline-marker {font:.75rem var(--font-mono);color:var(--signal)}
 @keyframes archive-open {from{clip-path:inset(0 0 85%)}to{clip-path:inset(0)}}
-.chapter-rail {position:sticky;top:80px;height:0;z-index:4;display:flex;justify-content:flex-end;pointer-events:none}
-.chapter-rail canvas {width:clamp(80px,13vw,180px);height:auto;align-self:flex-start;background:var(--space);border-bottom:1px solid var(--color-line)}
 .chapter-journey {padding-block:4rem;border-block:1px solid var(--color-line)}
 .chapter-journey h2,.archive-project h2 {font:clamp(2.6rem,5vw,5rem)/1 Georgia,serif;color:var(--stellar)}
 .chapter-journey article {margin:2rem 0}
@@ -79,7 +77,6 @@ body .site-footer {background:var(--space);border-top:1px solid var(--color-line
 @media(max-width:760px){
  .archive-header>nav {display:none}
  .archive-header {gap:.65rem}
- .chapter-rail {top:65px}
  .archive-project {padding:1.5rem 0}
  .archive-project>.signal-field {position:static;width:100%;height:9rem}
  .route-surface div:has(>.signal-field):has(>h1),.route-surface section:has(>.signal-field):has(>h1){padding-right:0}
@@ -104,3 +101,17 @@ body .site-footer {background:var(--space);border-top:1px solid var(--color-line
 .archive-menu>nav {position:relative}
 @media(max-width:760px){.archive-menu>.signal-field{display:none}}
 body .route-curtain i::after {top:auto;bottom:0;left:0;height:2em;padding-left:.4em;white-space:nowrap;background:transparent;mask-image:none}
+.archive-environment {position:sticky;top:18vh;height:0;pointer-events:none;z-index:0;display:flex;justify-content:flex-end}
+.archive-environment canvas {width:min(40vw,650px);height:clamp(12rem,32vh,30rem);opacity:.35}
+.portfolio-home .portfolio-intro {isolation:isolate}
+.portfolio-home #snapshot .folio-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:start;gap:clamp(1rem,3vw,3rem)}
+#snapshot .folio-grid .folio-panel {grid-column:auto;min-height:0;padding:1.25rem 0;background:none;border:0;border-top:1px solid var(--color-line)}
+#snapshot .folio-panel h3 {font:clamp(1.4rem,2.4vw,2.4rem)/1.12 Georgia,serif}
+main :is(article,section,aside,figure,nav,div,li) {min-width:0}
+main :is(h1,h2,h3,h4,p,a,button,label),footer a {overflow-wrap:anywhere}
+main :is(h1,h2,h3) {text-wrap:balance}
+.route-surface :is(.archive-journal,.archive-community,.archive-research) h1,.about-hero h1 {font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.04}
+body .about-profile-mark {background:none;color:var(--stellar);-webkit-text-fill-color:var(--stellar)}
+.portfolio-home .chapter-journey article {display:grid;grid-template-columns:minmax(6rem,1fr) minmax(0,2fr) minmax(0,1.4fr);align-items:baseline;border-top:1px solid var(--color-line);padding-block:1rem;margin:0;gap:1rem}
+.chapter-journey h2 {margin-bottom:1.5rem}
+@media(max-width:640px){.portfolio-home .chapter-journey article{grid-template-columns:1fr;gap:.3rem}.archive-environment canvas{width:60vw;opacity:.18}}
