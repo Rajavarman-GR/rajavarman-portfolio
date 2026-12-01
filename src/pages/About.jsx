@@ -1,3 +1,4 @@
+import SignalField from '../components/effects/SignalField'
 import { profile } from '../data/profile'
 import {
   Activity,
@@ -29,7 +30,7 @@ const approach = [
 export default function About() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-      <Reveal className="about-hero">
+      <Reveal className="about-hero"><SignalField variant={0} />
         <h1 className="mt-5 max-w-5xl font-display text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">
           Curious about how systems work. Driven to make them more secure.
         </h1>

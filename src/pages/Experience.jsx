@@ -6,7 +6,7 @@ import Reveal from '../components/effects/Reveal'
 function ExperienceCard({ item }) {
   return (
     <article className="experience-row grid gap-5 border-b border-line py-8 ">
-      <div>
+      <small className="timeline-marker">{item.type}</small><div>
         <div className="flex flex-wrap items-center gap-3">
           <h3 className="font-display text-2xl md:text-3xl">{item.role}</h3>
           <span className="border border-line px-3 py-1 text-xs text-muted">{item.type}</span>
@@ -31,6 +31,7 @@ export default function Experience() {
         <p className="mt-8 max-w-2xl leading-8 text-muted">{profile.degree} ({profile.specialisation}), {profile.period}. Professional exposure, student leadership and continued involvement in the cybersecurity community.</p>
       </Reveal>
 
+      <section className="chapter-journey"><small>Education</small><h2>{profile.period}</h2><h3>{profile.degree}</h3><p>{profile.institution}</p></section>
       <section className="mt-20">
         <Reveal className="mb-5 flex items-center gap-3"><BriefcaseBusiness size={20} className="text-accent" /><h2 className="font-display text-3xl">Professional experience</h2></Reveal>
         {professionalExperience.map((item, index) => <Reveal key={item.number || item.organization} delay={index * 80}><ExperienceCard item={item} /></Reveal>)}

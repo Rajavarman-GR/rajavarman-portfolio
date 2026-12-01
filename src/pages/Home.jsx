@@ -1,3 +1,5 @@
+import ChapterSignal from '../components/effects/ChapterSignal'
+import { professionalExperience } from '../data/experience'
 import { profile } from '../data/profile'
 import { FeaturedActivities } from '../components/ProfessionalActivity'
 import SkillMap from "../components/interactions/SkillMap"
@@ -19,7 +21,7 @@ export default function Home() {
   return (
     <div className="portfolio-home">
 
-      <section id="identity" className="portfolio-intro" aria-labelledby="portfolio-name">
+      <ChapterSignal /><section id="identity" className="portfolio-intro" aria-labelledby="portfolio-name">
         <SignalField />
         <div className="portfolio-intro-content">
           <div className="portfolio-intro-eyebrow"><span className="portfolio-live-dot" /> CYBERSECURITY ENGINEERING &amp; NETWORK DEFENCE / CHENNAI, INDIA</div>
@@ -56,7 +58,7 @@ export default function Home() {
         <div className="portfolio-featured-list">{signature.map((project, index) => <Reveal className="portfolio-signature-card" key={project.slug} delay={index * 100}><div className="portfolio-signature-meta"><span>SIGNATURE PROJECT / 0{index + 1}</span><span>{project.category}</span></div><div className="portfolio-signature-inner"><Link to={`/projects/${project.slug}#demo`} aria-label={`Explore the ${project.title} demo`} className="portfolio-signature-visual"><SignalField variant={index + 1} /><img src={project.images?.[0]?.src} alt={project.images?.[0]?.alt || project.title} loading="lazy" /></Link><div className="portfolio-signature-copy"><span className="portfolio-signature-number">0{index + 1}</span><h3>{project.title}</h3><p className="portfolio-signature-subtitle">{project.subtitle}</p><p>{project.work}</p><p>{project.technologies.join(" / ")}</p><p className="portfolio-signature-impact"><strong>Why it matters</strong>{project.result}</p><div className="portfolio-signature-links"><Link to={`/projects/${project.slug}`}>Read the case study <ArrowUpRight size={17} /></Link><a href={project.githubUrl} target="_blank" rel="noreferrer">View source <Code2 size={16} /></a></div></div></div><details className="simulation-drawer"><summary>Open educational simulation · Synthetic data</summary><ProjectDemo slug={project.slug} id={"demo-"+project.slug}/></details></Reveal>)}</div>
       </section>
 
-      <div id="evolution"><FeaturedActivities /><div className="portfolio-section-wrap research-brief"><p>Wireless research interests include Wi-Fi Guardian and Wi-Fi Sentinel.</p><Link to="/research">Explore wireless security research</Link><Link to="/experience">Professional journey</Link><Link to="/community">Club leadership and events</Link></div></div>
+      <div id="evolution"><section className="portfolio-section-wrap chapter-journey"><h2>Professional journey</h2>{professionalExperience.map(item=><article key={item.organization}><small>{item.type}</small><h3>{item.role}</h3><p>{item.organization}</p></article>)}<Link to="/experience">View journey</Link></section><FeaturedActivities /><div className="portfolio-section-wrap research-brief"><p>Wireless research interests include Wi-Fi Guardian and Wi-Fi Sentinel.</p><Link to="/research">Explore wireless security research</Link><Link to="/experience">Professional journey</Link><Link to="/community">Club leadership and events</Link></div></div>
       <section id="horizon" className="portfolio-next-step portfolio-section-wrap"><Reveal><span className="portfolio-overline">CONTACT</span><h2>Let's build<br /><em>something secure.</em></h2><p>I'm looking to grow through challenging security work, collaborative learning and meaningful technical conversations.</p><div><a href={"mailto:"+profile.email}>Email</a><a href="#identity">Back to top</a><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="/resume.pdf" download>Download resume</a><Link to="/contact" className="button-primary">Let's connect <MoveUpRight size={16} /></Link></div></Reveal></section>
     </div>
   )

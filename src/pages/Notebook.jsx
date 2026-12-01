@@ -58,7 +58,7 @@ function Research() {
           </select>
         </label>
       </div>
-      {showWireless && <ActivityCard item={wireless} />}
+      {showWireless && <><ActivityCard item={wireless} /><article className="folio-panel"><small>Wireless security / Research interest</small><h2>Wi-Fi Sentinel</h2><p>Exploration of wireless network security and detection engineering.</p></article></>}
       {entries.map((p) => (
         <article key={p.slug} className="folio-panel">
           <small>
@@ -163,7 +163,7 @@ export default function Notebook() {
       className={
         pathname.startsWith('/recruiter')
           ? 'editorial recruiter-profile'
-          : 'editorial'
+          : 'editorial archive-' + pathname.slice(1)
       }
     >
       {views[pathname.replace(/\/$/, '')]}

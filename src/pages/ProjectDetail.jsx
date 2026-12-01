@@ -1,3 +1,4 @@
+import SignalField from '../components/effects/SignalField'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowUpRight, Code2 } from 'lucide-react'
 import { projects } from '../data/projects'
@@ -17,7 +18,7 @@ export default function ProjectDetail() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Link to="/projects" className="mb-12 inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><ArrowLeft size={16} /> All projects</Link>
-      <Reveal className="max-w-4xl">
+      <Reveal className="max-w-4xl"><SignalField variant={project.slug.includes("sdwan") ? 1 : 2} />
         <p className="eyebrow">{project.category}</p>
         <h1 className="mt-5 font-display text-4xl leading-tight md:text-6xl">{project.title}</h1>
         <p className="mt-4 text-lg text-muted">{project.subtitle}</p>

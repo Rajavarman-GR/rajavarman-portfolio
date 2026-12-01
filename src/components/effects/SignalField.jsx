@@ -1,4 +1,4 @@
-﻿import { useId } from 'react'
+import { useId } from 'react'
 
 export default function SignalField({ variant = 0 }) {
   const field = useId()
@@ -6,6 +6,17 @@ export default function SignalField({ variant = 0 }) {
     const glyphs = Array.from({ length: 112 }, (_, col) => {
       const x = (col - 56) / 49
       const y = (row - 35) / 32
+      if (variant === 1) {
+        const trunk = Math.abs(y) < .035 && Math.abs(x) < .81
+        const spur = Math.abs(Math.abs(x) - .62) < .025 && Math.abs(y) < .58
+        const node = Math.hypot(Math.abs(x) - .62, Math.abs(y) - .58)
+        if (node < .15) return node > .10 ? '#' : '+'
+        return trunk || spur ? '+' : ' '
+      }
+      if (variant === 2) {
+        const lane = (row + Math.round(5 * Math.sin(x * 4))) % 10
+        return lane < 3 && (col + row) % 18 < 13 ? ':+#'[lane] || ' ' : ' '
+      }
       const wave = Math.sin(x * 4 + variant) * .34
       const radius = Math.hypot(x, (y - wave) * 1.35)
       const light = Math.cos(radius * 39 + x * 5)

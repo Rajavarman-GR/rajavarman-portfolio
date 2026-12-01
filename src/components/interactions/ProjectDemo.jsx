@@ -42,13 +42,13 @@ function Topology() {
         }
       >
         <g fill="none" strokeWidth="3">
-          <path stroke="#8395bd" d="M70 45 L160 108 L70 167" />
+          <path stroke="var(--signal)" d="M70 45 L160 108 L70 167" />
           <path
-            stroke={backup ? '#64748b' : '#67e8f9'}
+            stroke={backup ? 'var(--color-muted)' : 'var(--stellar)'}
             d="M164 108 L270 56 H368 L460 108"
           />
           <path
-            stroke={backup ? '#67e8f9' : '#64748b'}
+            stroke={backup ? 'var(--stellar)' : 'var(--color-muted)'}
             d="M164 108 L270 160 H368 L460 108"
           />
         </g>
@@ -79,7 +79,7 @@ function Topology() {
               width="116"
               height="31"
               rx="6"
-              fill="#172342"
+              fill="var(--surface)"
             />
             <text
               x={x}

@@ -1,53 +1,22 @@
-import { useEffect, useState } from 'react'
+﻿import { useRef } from 'react'
 import { Link, NavLink } from 'react-router'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-
 import CommandPalette from '../interactions/CommandPalette'
 import { navigation } from '../../data/navigation'
 
-const linkStyle = ({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`
+const index = [...navigation, { name: 'Recruiter Mode', path: '/recruiter' }]
 
 export default function Navbar() {
-  const [scrolled,setScrolled]=useState(false)
-  useEffect(()=>{const update=()=>setScrolled(window.scrollY>16);update();window.addEventListener("scroll",update,{passive:true});return ()=>window.removeEventListener("scroll",update)},[])
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    if (!menuOpen) return undefined
-    const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuOpen])
-
-  return (
-    <header className={scrolled?"site-header scrolled":"site-header"}>
-      <div className="site-header-inner">
-        <Link to="/" onClick={() => setMenuOpen(false)} className="brand-lockup">
-          <span className="brand-monogram">RG</span>
-          <span className="brand-copy"><strong>Rajavarman G.R.</strong><small>Network and OT security</small></span>
-        </Link>
-
-        <nav aria-label="Main navigation" className="desktop-nav">
-          {navigation.map((item) => <NavLink key={item.path} to={item.path} end={item.path === '/'} className={linkStyle}>{item.name}</NavLink>)}
-        </nav>
-
-        <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf" className="nav-resume">
-          Resume <ArrowUpRight size={15} />
-        </a>
-
-        <CommandPalette />
-        <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="mobile-menu-button">
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {menuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav">
-          {navigation.map((item) => <NavLink key={item.path} to={item.path} end={item.path === '/'} onClick={() => setMenuOpen(false)} className={linkStyle}>{item.name}</NavLink>)}
-          <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf" className="nav-resume nav-resume-mobile">Download resume <ArrowUpRight size={15} /></a>
-        </nav>
-      )}
-      <div className="header-accent-line" />
-    </header>
-  )
+  const menu = useRef(null)
+  return <header className="archive-header">
+    <Link to="/" className="archive-brand" aria-label="Rajavarman G.R. home">RG.</Link>
+    <nav aria-label="Primary">{navigation.filter(item => ['/projects','/about','/contact'].includes(item.path)).map(item =>
+      <NavLink key={item.path} to={item.path}>{item.name}</NavLink>)}</nav>
+    <a href="/resume.pdf" download>Résumé ↗</a>
+    <CommandPalette />
+    <button aria-haspopup="dialog" onClick={() => menu.current.showModal()}>Menu ≡</button>
+    <dialog ref={menu} aria-label="Page index" className="archive-menu">
+      <button autoFocus onClick={() => menu.current.close()}>Close ×</button>
+      <nav aria-label="Page index">{index.map((item,i) => <NavLink key={item.path} to={item.path} onClick={() => menu.current.close()}><small>0{i+1}</small>{item.name}</NavLink>)}</nav>
+    </dialog>
+  </header>
 }

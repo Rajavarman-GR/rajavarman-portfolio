@@ -7,7 +7,7 @@ import { projects } from '../data/projects'
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All')
   const categories = ['All', ...new Set(projects.map((project) => project.category))]
-  const filteredProjects = activeCategory === 'All' ? projects : projects.filter((project) => project.category === activeCategory)
+  const filteredProjects = activeCategory === 'All' ? [...projects].sort((a,b) => Number(b.slug.includes('sdwan')) - Number(a.slug.includes('sdwan'))) : projects.filter((project) => project.category === activeCategory)
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">

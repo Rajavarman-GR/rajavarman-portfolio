@@ -27,7 +27,8 @@ export default function CustomCursor() {
       }
 
       const target=event.target
-      root.dataset.cursor=target.closest?.('[draggable="true"]')?'drag':target.closest?.('.portfolio-signature-visual')?'preview':target.closest?.('img')?'image':target.closest?.('canvas')?'orbit':'default'
+      root.dataset.cursor=target.closest?.('[draggable="true"]')?'drag':target.closest?.('.portfolio-signature-visual')?'View':target.closest?.('img')?'Inspect':target.closest?.('canvas')?'Explore':target.closest?.('a[href*="insights"]')?'Read':'default'
+      if(ringRef.current) ringRef.current.textContent=root.dataset.cursor==='default'?'':root.dataset.cursor
       const button=target.closest?.('.portfolio-intro-actions a')
       if(button!==magnet){resetMagnet();magnet=button}
       if(button){

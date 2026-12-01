@@ -27,7 +27,7 @@ export default function Insights() {
   const article = articles.find((item) => item.slug === slug)
   if (slug && !article)
     return (
-      <section className="editorial">
+      <section className="editorial archive-journal">
         <h1>Article unavailable</h1>
         <Link to="/insights">Back to insights</Link>
       </section>
@@ -87,7 +87,7 @@ export default function Insights() {
       (a.title + ' ' + a.summary).toLowerCase().includes(query.toLowerCase()),
   )
   return (
-    <section className="editorial">
+    <section className="editorial archive-journal">
       <p className="eyebrow">Insights</p>
       <h1>Professional Activity &amp; Insights</h1>
       <ProfessionalActivity />
