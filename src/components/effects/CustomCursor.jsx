@@ -8,14 +8,17 @@ export default function CustomCursor() {
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (!finePointer.matches || reducedMotion.matches) return undefined
+    
 
     const root = document.documentElement
-    root.classList.add('has-custom-cursor')
+    const enabled=()=>finePointer.matches && !reducedMotion.matches
+    const preference=()=>{root.classList.toggle('has-custom-cursor',enabled());leave()}
+
 
     let magnet=null
     const resetMagnet=()=>{magnet?.style.removeProperty("--mag-x");magnet?.style.removeProperty("--mag-y");magnet=null}
     const move = (event) => {
+      if(!enabled() || event.pointerType==='touch') return
       root.classList.add('cursor-visible')
       const x = `${event.clientX}px`
       const y = `${event.clientY}px`
@@ -29,12 +32,6 @@ export default function CustomCursor() {
       const target=event.target
       root.dataset.cursor=target.closest?.('[draggable="true"]')?'drag':target.closest?.('.portfolio-signature-visual')?'View':target.closest?.('img')?'Inspect':target.closest?.('canvas')?'Explore':target.closest?.('a[href*="insights"]')?'Read':'default'
       if(ringRef.current) ringRef.current.textContent=root.dataset.cursor==='default'?'':root.dataset.cursor
-      const hero=target.closest?.('.portfolio-intro')
-      if(hero) {
-        const rect=hero.getBoundingClientRect()
-        hero.style.setProperty('--signal-x', ((event.clientX-rect.left)/rect.width-.5)*12+'px')
-        hero.style.setProperty('--signal-y', ((event.clientY-rect.top)/rect.height-.5)*8+'px')
-      }
       const button=target.closest?.('.portfolio-intro-actions a')
       if(button!==magnet){resetMagnet();magnet=button}
       if(button){
@@ -46,10 +43,15 @@ export default function CustomCursor() {
       root.classList.toggle('cursor-on-interactive', Boolean(interactive))
     }
 
-    const leave = () => root.classList.remove('cursor-on-interactive', 'cursor-visible')
-    const down = () => root.classList.add('cursor-pressed')
+    const leave = () => {resetMagnet();root.classList.remove('cursor-on-interactive', 'cursor-visible','cursor-pressed')}
+    const down = () => enabled() && root.classList.add('cursor-pressed')
     const up = () => root.classList.remove('cursor-pressed')
 
+    preference()
+    finePointer.addEventListener('change',preference)
+    reducedMotion.addEventListener('change',preference)
+    window.addEventListener('blur',leave)
+    window.addEventListener('pointercancel',leave)
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('pointerdown', down)
     window.addEventListener('pointerup', up)
@@ -57,6 +59,10 @@ export default function CustomCursor() {
 
     return () => {
       resetMagnet()
+      finePointer.removeEventListener('change',preference)
+      reducedMotion.removeEventListener('change',preference)
+      window.removeEventListener('blur',leave)
+      window.removeEventListener('pointercancel',leave)
       delete root.dataset.cursor
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', down)

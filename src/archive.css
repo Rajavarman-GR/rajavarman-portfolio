@@ -71,7 +71,7 @@ body .button-primary {background:var(--stellar);color:var(--space)}
 .experience-row {grid-template-columns:minmax(5rem,1fr) 4fr}
 body .route-curtain i {background:repeating-linear-gradient(0deg,#292b25 0 2px,#252622 2px 4px);border-color:var(--stellar);overflow:hidden}
 .route-curtain i::after {content:'·  +  :  ∷  ·  +';color:var(--stellar);position:absolute;bottom:1rem;font:1rem monospace}
-body .custom-cursor-ring {border-radius:0;color:var(--signal);font:10px monospace;display:grid;place-items:center}
+body .custom-cursor-ring {border-radius:50%;color:var(--signal);font:10px monospace;display:grid;place-items:center}
 body .site-footer {background:var(--space);border-top:1px solid var(--color-line)}
 .site-footer .footer-callout h2 {font:clamp(2.8rem,6vw,6rem)/1 Georgia;color:var(--stellar)}
 @media(max-width:760px){

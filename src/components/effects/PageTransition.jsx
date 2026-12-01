@@ -1,8 +1,18 @@
-import { Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { Component, Suspense, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigationType } from 'react-router'
 import { navigation } from '../../data/navigation'
 import { projects } from '../../data/projects'
 import RouteEffects from './RouteEffects'
+
+class RouteBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    return this.state.failed
+      ? <section className="editorial"><h1>Page could not load</h1><a href={this.props.url}>Reload this page</a></section>
+      : this.props.children
+  }
+}
 
 function Arrival({ location, ready }) {
   useLayoutEffect(() => ready(location), [location, ready])
@@ -89,6 +99,8 @@ export default function PageTransition({ children }) {
       return
     }
     changeStage('cover')
+    // Reveal the accessible loading state if a destination import stalls.
+    timers.current.push(setTimeout(() => { if (stage.current === 'cover') changeStage('idle') }, 1400))
     timers.current.push(setTimeout(commit, innerWidth < 700 ? 215 : 330))
   }, [next])
   const ready = useCallback(
@@ -132,7 +144,7 @@ export default function PageTransition({ children }) {
             </p>
           }
         >
-          {children(shown)}
+          <RouteBoundary key={shown.key} url={shown.pathname + shown.search + shown.hash}>{children(shown)}</RouteBoundary>
           <RouteEffects pathname={shown.pathname} />
           <Arrival location={shown} ready={ready} />
         </Suspense>

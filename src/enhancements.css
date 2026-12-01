@@ -100,8 +100,8 @@
   opacity: 0;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(79,116,255, 0.75);
-  background: rgba(79,116,255, 0.025);
+  border: 1px solid var(--stellar);
+  background: transparent;
   transition: transform 95ms ease-out, width 180ms ease, height 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 .custom-cursor-dot { width: 5px; height: 5px; background: var(--color-accent); opacity: 0; }
@@ -115,7 +115,7 @@
 .has-custom-cursor input,
 .has-custom-cursor textarea,
 .has-custom-cursor select { cursor: text; }
-.has-custom-cursor.cursor-on-interactive .custom-cursor-ring { width: 52px; height: 52px; border-color: var(--accent-bright); background: rgba(79,116,255, 0.08); }
+.has-custom-cursor.cursor-on-interactive .custom-cursor-ring { width: 52px; height: 52px; border-color: var(--stellar); background: transparent; }
 .has-custom-cursor.cursor-pressed .custom-cursor-ring { width: 24px; height: 24px; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .custom-cursor-layer { display: none; }

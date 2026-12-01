@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { articles } from '../../data/articles'
 import { projects } from '../../data/projects'
 
 const titles = { '/': '', '/research':'Research & Lab', '/community':'Community', '/insights':'Insights', '/recruiter':'Professional profile', '/about': 'About', '/projects': 'Projects', '/experience': 'Experience', '/contact': 'Contact' }
@@ -16,14 +17,15 @@ export default function RouteEffects({pathname}) {
     }
     const path = pathname.replace(/(.)\/$/, '$1')
     const project = projects.find((item) => path === `/projects/${item.slug}`)
-    const page = project?.title ?? titles[path] ?? 'Page not found'
+    const article = articles.find(item => path === `/insights/${item.slug}`)
+    const page = article?.title ?? project?.title ?? titles[path] ?? 'Page not found'
     document.title = `${page ? `${page} | ` : ''}Rajavarman G.R.${page ? '' : ' | Cybersecurity Portfolio'}`
     const url = 'https://rajavarman-portfolio.vercel.app' + (path || '/')
     const descriptions = {'/about':'Education, technical capabilities and certifications.', '/experience':'Professional experience and student leadership.', '/research':'Explore documented cybersecurity lab methods and findings.', '/community':'Leadership with Crescent Cybertronics Security Club.', '/insights':'Curated professional activities, industrial cybersecurity learning, academic research and community events.', '/recruiter':'Printable professional summary, education and selected work.', '/projects':'Selected network defence and IT/OT engineering case studies.', '/contact':'Professional contact information in Chennai, India.'}
-    const description=project?.description ?? descriptions[path] ?? 'Rajavarman G.R., cybersecurity engineering student focused on network defence.'
-    document.querySelector('link[rel="canonical"]').href=url
+    const description=article?.summary ?? project?.description ?? descriptions[path] ?? 'Rajavarman G.R., cybersecurity engineering student focused on network defence.'
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
     for(const [selector,value] of [['name="description"',description],['property="og:description"',description],['property="og:url"',url],['property="og:title"',document.title],['name="twitter:title"',document.title],['name="twitter:description"',description]]){
-      document.querySelector('meta['+selector+']').content=value
+      document.querySelector('meta['+selector+']')?.setAttribute('content', value)
     }
     return () => {active=false;dispose?.()}
   }, [pathname])
