@@ -2,7 +2,7 @@ export const navigation = [
   ['Home', '/'],
   ['About', '/about'],
   ['Selected Work', '/projects'],
-  ['Journey', '/experience'],
+  ['Experience', '/experience'],
   ['Research & Lab', '/research'],
   ['Community', '/community'],
   ['Insights', '/insights'],

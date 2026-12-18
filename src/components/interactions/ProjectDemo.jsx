@@ -22,6 +22,7 @@ function Topology() {
       <label>
         Scenario{' '}
         <select
+          name="scenario"
           value={index}
           onChange={(e) => setIndex(Number(e.target.value))}
         >
@@ -131,13 +132,19 @@ function Capture() {
           Search capture
           <input
             type="search"
+            name="packet-search"
+            autoComplete="off"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
         <label>
           Protocol
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+          <select
+            name="protocol-filter"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          >
             {['All', ...packets.map((p) => p.protocol)].map((s) => (
               <option key={s}>{s}</option>
             ))}

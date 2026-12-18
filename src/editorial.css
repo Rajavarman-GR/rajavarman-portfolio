@@ -1,10 +1,10 @@
 :root {
-  --space: #0d0c0b;
-  --navy: #1a1917;
-  --surface: #2d2b27;
-  --stellar: #c1d1bd;
-  --signal: #9cb695;
-  --edge: 1px solid #4b4942;
+  --space: #111210;
+  --navy: #181918;
+  --surface: #222420;
+  --stellar: #B7CDB0;
+  --signal: #C7BC8B;
+  --edge: 1px solid #454740;
   --gutter: clamp(1rem, 5vw, 5rem);
   --ease: 180ms ease;
 }
@@ -28,7 +28,7 @@
   max-width: 74rem;
   margin: auto;
   padding: clamp(3rem, 8vw, 7rem) var(--gutter);
-  color: #e4ebe2;
+  color: var(--color-ink);
 }
 .editorial h1 {
   font: 600 clamp(3rem, 8vw, 7rem)/1 var(--font-display);
@@ -43,7 +43,7 @@
 .folio-grid p {
   max-width: 65ch;
   line-height: 1.7;
-  color: #b8cab3;
+  color: var(--color-muted);
 }
 .folio-grid {
   display: grid;
@@ -58,9 +58,15 @@
 }
 .editorial a,
 .folio-panel a {
-  color: var(--stellar);
+  color: var(--color-ink);
   text-decoration: underline;
+  text-decoration-color: var(--color-line);
   text-underline-offset: 0.25em;
+}
+.editorial a:hover,
+.folio-panel a:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
 }
 .controls {
   display: flex;
@@ -75,27 +81,11 @@
 .controls select,
 .controls input,
 .palette input {
-  background: #21201c;
-  color: #fff;
+  background: var(--color-paper);
+  color: var(--color-ink);
   border: var(--edge);
   padding: 0.65rem;
   max-width: 100%;
-}
-@media (min-width: 768px) and (max-width: 1150px) {
-  .site-header .desktop-nav,
-  .site-header-inner > .nav-resume {
-    display: none;
-  }
-  .site-header .mobile-menu-button {
-    display: inline-flex;
-  }
-  .site-header .mobile-nav {
-    display: grid;
-  }
-}
-.mobile-nav {
-  max-height: 80svh;
-  overflow: auto;
 }
 @media print {
   header,
@@ -122,13 +112,14 @@
   width: min(32rem, 92vw);
   max-height: 76vh;
   overflow: auto;
-  background: var(--navy);
-  color: white;
+  background: var(--color-surface);
+  color: var(--color-ink);
   padding: 1.5rem;
-  border: var(--edge);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 .palette::backdrop {
-  background: #0a0908c9;
+  background: rgba(10, 11, 9, 0.72);
 }
 .palette label,
 .palette input,
@@ -154,8 +145,8 @@
   min-width: 44px;
 }
 .lab-demo select {
-  background: var(--navy);
-  color: white;
+  background: var(--color-paper);
+  color: var(--color-ink);
   border: var(--edge);
   padding: 0.6rem;
   max-width: 100%;
@@ -210,22 +201,12 @@
 .portfolio-signature-visual:hover img {
   transform: scale(1.025);
 }
-body:has(.recruiter-profile) .page-transition {
-  animation: none;
-}
 @media (prefers-reduced-motion: reduce) {
   .portfolio-signature-visual:hover img {
     transform: none;
   }
 }
 
-.site-header {
-  transition: background var(--ease);
-  background: #0d0c0be6;
-}
-.site-header.scrolled {
-  background: #0d0c0b;
-}
 .has-custom-cursor p,
 .has-custom-cursor input {
   cursor: text;
@@ -247,16 +228,16 @@ body:has(.recruiter-profile) .page-transition {
   outline-offset: 4px;
 }
 .button-secondary {
-  color: #e4ebe2;
-  background: #2d2b27;
+  color: var(--color-ink);
+  background: transparent;
 }
 .button-primary:active,
 .button-secondary:active {
   transform: translateY(1px);
 }
 button:disabled {
-  color: #c3d3bf;
-  background: #44423b;
+  color: var(--color-muted);
+  background: var(--navy);
 }
 .controls input,
 .lab-demo select {

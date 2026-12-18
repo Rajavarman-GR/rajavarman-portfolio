@@ -6,6 +6,8 @@ export const projects = [
     images: [
       {
         src: '/images/projects/network-sniffer/architecture.svg',
+        width: 1200,
+        height: 560,
         alt: 'Architecture diagram showing packet capture, processing, protocol decoding, investigation, GUI, and the separate optional 23-feature classifier path.',
         caption: 'Application flow and optional local runtime-classifier path.',
       },
@@ -39,6 +41,7 @@ export const projects = [
         '158 tests passed in the reported local working-tree validation under Python 3.14.4.',
         'GitHub Actions is configured for Python 3.11; confirmation after the latest corrective changes is still pending.',
       ],
+      roleRelevance: 'For SOC and network security roles, this work demonstrates packet capture and PCAP triage, protocol-level investigation, evidence retention, and a clear boundary between educational classification and production detection.',
       scopeNote: 'This is an educational and defensive analysis workbench, not a production IDS/IPS. It does not provide TCP stream reassembly, session reconstruction or TLS decryption. Investigation is limited to the retained packet window.',
     },
   },
@@ -49,6 +52,8 @@ export const projects = [
     images: [
       {
         src: '/images/projects/sdwan-lab/topology.svg',
+        width: 1200,
+        height: 650,
         alt: 'Simulated IT and OT zones connected through a branch router over primary and backup WAN links to headquarters, with path-health control and attack monitoring.',
         caption: 'Lab topology, resilient WAN paths and monitoring components.',
       },
@@ -85,6 +90,7 @@ export const projects = [
         'Each attack has a corresponding detector; the flood detector can automatically block the identified source.',
         'Sample scenario outputs and logs are documented in the repository.',
       ],
+      roleRelevance: 'For network and OT security roles, this work demonstrates segmentation policy design, path failover, controlled attack simulation, and telemetry-led detection in a local lab. It does not interact with real industrial equipment.',
       scopeNote: 'The environment is simulated on one Linux machine using network namespaces. It does not interact with real industrial hardware or external networks. ARP spoofing and rogue-gateway scenarios generate detection alerts rather than claiming automatic prevention.',
     },
   },

@@ -1,4 +1,3 @@
-import SignalField from '../components/effects/SignalField'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, ArrowUpRight, Code2 } from 'lucide-react'
 import { projects } from '../data/projects'
@@ -18,7 +17,7 @@ export default function ProjectDetail() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Link to="/projects" className="mb-12 inline-flex items-center gap-2 text-sm text-muted hover:text-accent"><ArrowLeft size={16} /> All projects</Link>
-      <Reveal className="max-w-4xl"><SignalField variant={project.slug.includes("sdwan") ? 1 : 2} />
+      <Reveal className="max-w-4xl">
         <p className="eyebrow">{project.category}</p>
         <h1 className="mt-5 font-display text-4xl leading-tight md:text-6xl">{project.title}</h1>
         <p className="mt-4 text-lg text-muted">{project.subtitle}</p>
@@ -35,7 +34,7 @@ export default function ProjectDetail() {
         <h2 className="mt-4 font-display text-3xl">Problem, work and result.</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           <p className="leading-7 text-muted"><strong className="text-ink">Problem:</strong> {project.problem}</p>
-          <p className="leading-7 text-muted"><strong className="text-ink">Work:</strong> {project.work}</p>
+          <p className="leading-7 text-muted"><strong className="text-ink">My contribution:</strong> {project.work}</p>
           <p className="leading-7 text-muted"><strong className="text-ink">Result:</strong> {project.result}</p>
         </div>
       </Reveal>
@@ -50,7 +49,14 @@ export default function ProjectDetail() {
           <h2 className="font-display text-3xl">System diagram</h2>
           {project.images.map((image) => (
             <figure key={image.src} className="mt-8">
-              <img src={image.src} alt={image.alt} loading="lazy" className="engineering-diagram" />
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                className="engineering-diagram"
+              />
               <figcaption className="mt-3 text-sm text-muted">{image.caption} <a href={image.src} target="_blank" rel="noreferrer">Open full-size diagram</a></figcaption>
             </figure>
           ))}
@@ -65,6 +71,11 @@ export default function ProjectDetail() {
       <Reveal className="border-t border-line py-12">
         <h2 className="mt-4 font-display text-3xl">Key implementation areas</h2>
         <ul className="mt-8 space-y-4">{project.features.map((feature, index) => <li key={feature} className="flex gap-4 border-b border-line pb-4"><span className="text-sm text-accent">{String(index + 1).padStart(2, '0')}</span><span className="leading-7 text-muted">{feature}</span></li>)}</ul>
+      </Reveal>
+
+      <Reveal className="border-t border-line py-12">
+        <h2 className="mt-4 font-display text-3xl">Relevance to security roles</h2>
+        <p className="mt-5 max-w-4xl leading-8 text-muted">{details.roleRelevance}</p>
       </Reveal>
 
       <Reveal className="border-t border-line py-12">

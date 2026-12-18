@@ -29,10 +29,8 @@ export default function CustomCursor() {
         ringRef.current.style.transform = `translate3d(${x}, ${y}, 0) translate(-50%, -50%)`
       }
 
-      const target=event.target
-      root.dataset.cursor=target.closest?.('[draggable="true"]')?'drag':target.closest?.('.portfolio-signature-visual')?'View':target.closest?.('img')?'Inspect':target.closest?.('canvas')?'Explore':target.closest?.('a[href*="insights"]')?'Read':'default'
-      if(ringRef.current) ringRef.current.textContent=root.dataset.cursor==='default'?'':root.dataset.cursor
-      const button=target.closest?.('.portfolio-intro-actions a')
+      const target = event.target
+      const button = target.closest?.('.portfolio-intro-actions a')
       if(button!==magnet){resetMagnet();magnet=button}
       if(button){
         const box=button.getBoundingClientRect()
