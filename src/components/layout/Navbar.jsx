@@ -4,6 +4,12 @@ import CommandPalette from '../interactions/CommandPalette'
 import { navigation } from '../../data/navigation'
 
 const index = [...navigation, { name: 'Recruiter Mode', path: '/recruiter' }]
+const sectionNavigation = [
+  { name: 'Work', path: '/#work' },
+  { name: 'About', path: '/#about' },
+  { name: 'Experience', path: '/#experience' },
+  { name: 'Contact', path: '/#contact' },
+]
 
 export default function Navbar() {
   const menu = useRef(null)
@@ -14,11 +20,13 @@ export default function Navbar() {
         RG.
       </Link>
       <nav aria-label="Primary">
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/projects">Selected Work</NavLink>
-        <NavLink to="/experience">Experience</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
+        {sectionNavigation.map((item) => (
+          <Link key={item.path} to={item.path}>
+            {item.name}
+          </Link>
+        ))}
       </nav>
+      <span className="archive-location" aria-label="Location">Chennai / IN</span>
       <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf">
         Résumé ↗
       </a>
@@ -26,7 +34,17 @@ export default function Navbar() {
       <button type="button" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}>
         Menu ≡
       </button>
-      <dialog ref={menu} aria-label="Page index" className="archive-menu">
+      <dialog
+        ref={menu}
+        aria-label="Page index"
+        className="archive-menu"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            event.currentTarget.close()
+          }
+        }}
+      >
         <button type="button" autoFocus onClick={() => menu.current?.close()}>
           Close ×
         </button>

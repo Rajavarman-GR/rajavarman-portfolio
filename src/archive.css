@@ -47,7 +47,6 @@ body .portfolio-intro {
   color: var(--signal);
 }
 
-.portfolio-home .portfolio-signature-card,
 .folio-panel {
   border-radius: 0;
   background: var(--navy);
@@ -108,6 +107,14 @@ body .button-primary:hover {
 .archive-header > nav {
   display: flex;
   gap: 1.75rem;
+}
+
+.archive-header .archive-location {
+  color: #b6c1b2;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .archive-header button,
@@ -318,6 +325,13 @@ body .site-footer {
   .experience-row {
     grid-template-columns: 1fr;
     gap: 0.5rem;
+  }
+}
+
+@media (max-width: 880px) {
+  .archive-header > nav,
+  .archive-header .archive-location {
+    display: none;
   }
 }
 

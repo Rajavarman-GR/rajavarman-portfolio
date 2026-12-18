@@ -2,9 +2,9 @@
   <title id="title">SD-WAN IT/OT security lab topology</title>
   <desc id="desc">Simulated IT and OT zones connect through a segmented branch router over primary WAN1 and backup WAN2 links to headquarters. A path-health controller manages failover, and detectors monitor simulated attacks.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a34e32"/></marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4e6f53"/></marker>
     <style>
-      .bg{fill:#f7f6f2}.box{fill:#fff;stroke:#deddd6;stroke-width:2}.zone{fill:#f1e8e3;stroke:#a34e32;stroke-width:2}.title{font:600 22px 'DM Sans',Arial,sans-serif;fill:#1c1c1a}.sub{font:16px 'DM Sans',Arial,sans-serif;fill:#77766f}.label{font:600 14px 'DM Sans',Arial,sans-serif;fill:#a34e32;letter-spacing:2px}.line{fill:none;stroke:#a34e32;stroke-width:4;marker-end:url(#arrow)}.secondary{fill:none;stroke:#77766f;stroke-width:4;stroke-dasharray:9 7;marker-end:url(#arrow)}
+      .bg{fill:#f3f0e7}.box{fill:#fcfbf7;stroke:#d9ddd3;stroke-width:2}.zone{fill:#e5ece2;stroke:#4e6f53;stroke-width:2}.title{font:600 22px 'DM Sans',Arial,sans-serif;fill:#1c271f}.sub{font:16px 'DM Sans',Arial,sans-serif;fill:#687369}.label{font:600 14px 'DM Sans',Arial,sans-serif;fill:#4e6f53;letter-spacing:2px}.line{fill:none;stroke:#4e6f53;stroke-width:4;marker-end:url(#arrow)}.secondary{fill:none;stroke:#768574;stroke-width:4;stroke-dasharray:9 7;marker-end:url(#arrow)}
     </style>
   </defs>
   <rect class="bg" width="1200" height="650" rx="18"/>

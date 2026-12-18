@@ -1,45 +1,15 @@
-.cinema-skip {
-  font-size: 0.85rem;
-  align-self: center;
-  color: var(--color-muted);
-  text-decoration: underline;
-  text-underline-offset: 0.23em;
-}
-.cinema-skip:hover {
-  color: var(--color-accent);
-}
-#capabilities,
-#infrastructure,
-#evolution {
+#work,
+#about,
+#experience,
+#contact {
   position: relative;
-}
-.simulation-drawer {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
-}
-.simulation-drawer summary {
-  cursor: pointer;
-  padding: 0.9rem 1.25rem;
-  color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
 }
 .portfolio-signature-visual {
   position: relative;
   perspective: 850px;
 }
-.portfolio-signature-visual:after {
-  content: 'Explore simulation';
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  background: #151512ee;
-  color: white;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.85rem;
-}
 .portfolio-signature-visual:hover img {
-  transform: rotateY(-3deg) rotateX(2deg) scale(1.025);
+  transform: scale(1.015);
 }
 .route-curtain {
   position: fixed;
@@ -136,9 +106,6 @@
   .portfolio-home .portfolio-role {
     font-size: 1.8rem;
   }
-  .portfolio-home .portfolio-intro-socials {
-    gap: 12px;
-  }
   [data-stage='cover'] .route-curtain i {
     animation-duration: 155ms;
     animation-delay: calc(var(--i) * 5ms);
@@ -190,10 +157,5 @@
   to {
     opacity: 0;
     clip-path: inset(0 0 0 100%);
-  }
-}
-@media (min-width: 761px) {
-  .portfolio-home .portfolio-intro-socials > span {
-    font-size: 0.7rem;
   }
 }
