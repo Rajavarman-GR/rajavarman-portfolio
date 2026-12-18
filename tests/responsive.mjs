@@ -13,7 +13,7 @@ for(const path of ['/','/about','/projects','/projects/sdwan-it-ot-security-lab'
  }
 }
 await resize(1440,900);await go('/');await sleep(600)
-for(const selector of ['#descent','#capabilities','.portfolio-featured-list','#evolution','footer']){
+for(const selector of ['#work','#about','#experience','#contact','footer']){
  await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({behavior:"instant"})');await sleep(450); await shot(selector.replace(/[^a-z-]/g,''))
 }
 await evaluate('window.scrollTo({top:0,behavior:"instant"});document.querySelector("[aria-haspopup=dialog]").click()')

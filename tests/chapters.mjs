@@ -1,10 +1,10 @@
 import {assert,out,fs,send,evaluate,go,resize,shot,until,socket} from './browser.mjs'
-await resize(1280,800);await go('/');await send('Page.bringToFront');await until('document.fonts.status==="loaded" && !!document.querySelector(".portfolio-intro canvas")')
+await resize(1280,800);await go('/');await send('Page.bringToFront');await until('document.fonts.status==="loaded" && !!document.querySelector(".living-art canvas")')
 await evaluate('Promise.all([...document.images].map(async i=>{i.loading="eager";await i.decode()}))')
 const {cssContentSize:c}=await send('Page.getLayoutMetrics')
 const {data}=await send('Page.captureScreenshot',{captureBeyondViewport:true,clip:{x:0,y:0,width:c.width,height:c.height,scale:.7}})
 await fs.writeFile(out+'/homepage-full.png',Buffer.from(data,'base64'))
-for(const id of ['identity','descent','capabilities','infrastructure','evolution','horizon']){
+for(const id of ['home','work','about','experience','contact']){
  await evaluate('document.getElementById('+JSON.stringify(id)+').scrollIntoView({behavior:"instant"})')
  await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
  const visible=await evaluate('Array.from(document.querySelectorAll("main h1,main h2,main h3,main p")).some(e=>{const r=e.getBoundingClientRect();return r.bottom>80 && r.top<innerHeight && e.checkVisibility({opacityProperty:true})})')

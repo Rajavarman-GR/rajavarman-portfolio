@@ -2,9 +2,9 @@
   <title id="title">Network Packet Sniffer architecture</title>
   <desc id="desc">Packet capture flows through processing, protocol decoding, investigation and the Tkinter interface. An optional 23-feature runtime classifier branches from packet processing.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4e6f53"/></marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#42628c"/></marker>
     <style>
-      .bg{fill:#f3f0e7}.box{fill:#fcfbf7;stroke:#d9ddd3;stroke-width:2}.accent{fill:#4e6f53}.title{font:600 23px 'DM Sans',Arial,sans-serif;fill:#1c271f}.sub{font:16px 'DM Sans',Arial,sans-serif;fill:#687369}.label{font:600 14px 'DM Sans',Arial,sans-serif;fill:#4e6f53;letter-spacing:2px}.line{fill:none;stroke:#4e6f53;stroke-width:3;marker-end:url(#arrow)}.optional{fill:none;stroke:#4e6f53;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}
+      .bg{fill:#e8edf4}.box{fill:#f8fafc;stroke:#c4ceda;stroke-width:2}.accent{fill:#42628c}.title{font:600 23px 'DM Sans',Arial,sans-serif;fill:#101923}.sub{font:16px 'DM Sans',Arial,sans-serif;fill:#526170}.label{font:600 14px 'DM Sans',Arial,sans-serif;fill:#355a83;letter-spacing:2px}.line{fill:none;stroke:#42628c;stroke-width:3;marker-end:url(#arrow)}.optional{fill:none;stroke:#42628c;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}
     </style>
   </defs>
   <rect class="bg" width="1200" height="560" rx="18"/>
