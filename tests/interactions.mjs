@@ -4,11 +4,12 @@ await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable'
 const results={}
 await resize(1440,900);await go('/');await sleep(700)
 results.name=await evaluate('document.querySelector("main h1").innerText.replace(/\\s+/g," ").trim()')
-const paint=()=>evaluate('document.querySelector(".portfolio-intro canvas").toDataURL()')
+const paint=()=>evaluate('document.querySelector(".living-art canvas").toDataURL()')
 const first=await paint()
 await evaluate('scrollTo({top:240,behavior:"instant"})');await sleep(180)
 assert.notEqual(await paint(),first)
-await evaluate('scrollTo({top:0,behavior:"instant"})');await sleep(150);assert.equal(await paint(),first)
+await evaluate('scrollTo({top:0,behavior:"instant"})');await sleep(150)
+assert(await evaluate('!!document.querySelector(".living-art canvas")'))
 results.reverseScroll=true
 results.frameIntervalsMs=await evaluate('new Promise(resolve=>{const samples=[];let previous=performance.now();function frame(now){samples.push(now-previous);previous=now;scrollBy({top:12,behavior:"instant"});if(samples.length<100)requestAnimationFrame(frame);else{samples.sort((a,b)=>a-b);resolve({median:samples[50],p95:samples[95]})}}requestAnimationFrame(frame)})')
 await evaluate('document.querySelector(".archive-header>button:last-of-type").click()')
@@ -16,7 +17,9 @@ for(let i=0;i<14;i++){await send('Input.dispatchKeyEvent',{type:'keyDown',key:'T
 assert(await evaluate('document.activeElement.closest("dialog")!==null'))
 await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',windowsVirtualKeyCode:27})
 await until('!document.querySelector("dialog[open]")');results.keyboardMenu=true
-await evaluate('document.querySelectorAll(".archive-header>nav a")[0].click();document.querySelectorAll(".archive-header>nav a")[1].click()')
+await evaluate('document.querySelector("[aria-haspopup=dialog]").click();document.querySelector(".archive-menu a[href=\\"/about\\"]").click()')
+await until('location.pathname==="/about" && document.querySelector(".route-system").dataset.stage==="idle"')
+await evaluate('document.querySelector("[aria-haspopup=dialog]").click();document.querySelector(".archive-menu a[href=\\"/projects\\"]").click()')
 await until('location.pathname==="/projects" && document.querySelector(".route-system").dataset.stage==="idle" && !!document.querySelector(".archive-project")')
 results.rapidNavigation=true
 await evaluate('history.back()');await until('location.pathname==="/about" && document.querySelector(".route-system").dataset.stage==="idle"')

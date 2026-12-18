@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Code2, Download } from 'lucide-react'
 import { Link } from 'react-router'
-import SignalField from '../components/effects/SignalField'
+import LivingNetwork from '../components/effects/LivingNetwork'
 import ProjectDemo from '../components/interactions/ProjectDemo'
 import { leadershipExperience, professionalExperience } from '../data/experience'
 import { profile } from '../data/profile'
@@ -60,18 +60,14 @@ export default function Home() {
               <span>FIG. 01</span>
               <span>NETWORK / FORM</span>
             </div>
-            <SignalField
-              variant={0}
-              interactive
-              className="concept-network-canvas"
-            />
+            <LivingNetwork reducedMotion={reducedMotion} />
             <figcaption className="concept-figure-caption">
               {reducedMotion ? (
-                <span>Static view / reduced motion</span>
+                <span>Static field / reduced motion</span>
               ) : (
                 <>
-                  <span>Move to disturb</span>
-                  <span>Click to disperse</span>
+                  <span>Move to reshape</span>
+                  <span>Click to separate</span>
                 </>
               )}
             </figcaption>
