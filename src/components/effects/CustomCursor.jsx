@@ -8,8 +8,6 @@ export default function CustomCursor() {
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    
-
     const root = document.documentElement
     const enabled=()=>finePointer.matches && !reducedMotion.matches
     const preference=()=>{root.classList.toggle('has-custom-cursor',enabled());leave()}
