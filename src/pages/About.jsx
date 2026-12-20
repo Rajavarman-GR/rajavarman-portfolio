@@ -29,7 +29,7 @@ export default function About() {
       <Reveal className="about-hero border-b border-line pb-12">
         <p className="portfolio-overline">About</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.06] sm:text-6xl">
-          Understanding how systems behave before trying to defend them.
+          Cybersecurity engineering student in Chennai.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-8 text-muted">
           I'm {profile.name}, a final-year {profile.degree} undergraduate specialising in{' '}
@@ -43,15 +43,14 @@ export default function About() {
             Learning through labs, packet traces, and failure modes.
           </h2>
           <p className="mt-6 text-base leading-8 text-muted">
-            My work focuses on security engineering, network security, OT and ICS security,
-            threat detection, and incident response. Rather than treating security concepts as
-            abstract checklists, I build small tools and isolated lab topologies to observe how
-            packets, routing policies, and controls behave under stress.
+            Areas of study include security engineering, network security, OT and ICS security,
+            threat detection, and incident response. I build small tools and isolated lab
+            topologies to examine packet flows, routing policies, and controls.
           </p>
           <p className="mt-5 text-base leading-8 text-muted">
-            Through a Python packet-analysis workbench and a simulated IT/OT-segmented SD-WAN
-            environment, I have worked on protocol decoding, default-deny zone enforcement,
-            controlled attack simulation, and evidence-first triage.
+            Projects include a Python packet-analysis workbench and a simulated IT/OT SD-WAN
+            environment. They cover protocol decoding, default-deny zone enforcement,
+            controlled attack simulation, and evidence-focused triage.
           </p>
         </Reveal>
 

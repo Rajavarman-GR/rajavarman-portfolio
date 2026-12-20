@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
 import ProjectDemo from '../components/interactions/ProjectDemo'
@@ -11,24 +12,89 @@ const featuredProjects = projects.filter(({ slug }) =>
   ['network-packet-sniffer', 'sdwan-it-ot-security-lab'].includes(slug),
 )
 
+const researchAreas = [
+  'Network Security',
+  'OT/ICS Security',
+  'SOC / Blue Team',
+  'Threat Detection',
+  'Incident Response',
+  'Threat Intelligence',
+  'AI / LLM Security',
+  'Wi-Fi Security',
+  'Cryptography',
+  'Reverse Engineering',
+  'Digital Forensics',
+  'CTF Research',
+]
+
+function disturbParticles(event) {
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+  window.dispatchEvent(new CustomEvent('portfolio:particle-disturbance', {
+    detail: { x: left + width / 2, y: top + height / 2 },
+  }))
+}
+
+function ProjectDiagram({ project }) {
+  const dialog = useRef(null)
+  const image = project.images[0]
+  const open = () => dialog.current?.showModal()
+
+  return (
+    <>
+      <button
+        className="portfolio-signature-visual"
+        type="button"
+        onClick={open}
+        aria-label={`Open full-size architecture diagram for ${project.title}`}
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+      <dialog className="diagram-lightbox" ref={dialog} aria-label={`${project.title} diagram`}>
+        <button
+          className="diagram-lightbox-close"
+          type="button"
+          onClick={() => dialog.current?.close()}
+          aria-label="Close diagram"
+        >
+          Close
+        </button>
+        <img src={image.src} alt={image.alt} width={image.width} height={image.height} />
+      </dialog>
+      <figcaption>
+        <span>{image.caption}</span>
+        <button type="button" onClick={open}>
+          Open diagram <ArrowUpRight size={13} />
+        </button>
+      </figcaption>
+    </>
+  )
+}
+
 export default function Home() {
   const internship = professionalExperience[0]
   const leadership = leadershipExperience[0]
 
   return (
     <div className="portfolio-home concept-home network-v2">
-      <section id="home" className="network-opening" aria-labelledby="portfolio-name"><div className="opening-identity"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity Engineering</p><p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a></p></div><p className="opening-location">Chennai, India<br />Network Security / OT Security<br />Security Engineering</p><a className="opening-prompt" href="#work">Scroll to explore the network ↓</a></section><section className="world-chapter topology-chapter"><h2>Networks are relationships.</h2><p>IT. OT. Headquarters. Every connection has a boundary.</p></section><section className="world-chapter landscape-chapter"><h2>I investigate networks.<br />I engineer for resilience.</h2></section>
+      <section id="home" className="network-opening" aria-labelledby="portfolio-name"><div className="opening-identity"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity Engineering</p><p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a></p></div><p className="opening-location">Chennai, India<br />Network Security / OT Security<br />Security Engineering</p><div className="opening-actions"><a className="opening-prompt" href="#work">Current projects ↓</a><a className="opening-explore" href="#research">Scroll to explore ↓</a></div></section><section className="world-chapter topology-chapter"><h2>IT and OT segmentation</h2><p>Separate trust zones. Controlled paths to headquarters.</p></section><section className="world-chapter landscape-chapter"><h2>Packet analysis<br />Network defence</h2></section>
       <section
         id="work"
         className="concept-work"
-        aria-labelledby="selected-work-title"
+        aria-labelledby="current-projects-title"
       >
         <div className="concept-container">
           <header className="concept-section-heading">
             <div>
-              <h2 id="selected-work-title">Selected work</h2>
+              <h2 id="current-projects-title">Current projects</h2>
             </div>
-            <p className="concept-section-note">Tools for seeing.<br />Systems for resilience.</p>
+            <p className="concept-section-note">Simulation, packet analysis, and network defence.</p>
           </header>
 
           <div className="concept-project-list">
@@ -58,32 +124,11 @@ export default function Home() {
 
                 <div className="concept-project-visual">
                   <figure className="concept-project-figure">
-                    <a
-                      className="portfolio-signature-visual"
-                      href={project.images[0].src}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open full-size architecture diagram for ${project.title}`}
-                    >
-                      <img
-                        src={project.images[0].src}
-                        alt={project.images[0].alt}
-                        width={project.images[0].width}
-                        height={project.images[0].height}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                    <figcaption>
-                      <span>{project.images[0].caption}</span>
-                      <a href={project.images[0].src} target="_blank" rel="noreferrer">
-                        Open diagram <ArrowUpRight size={13} />
-                      </a>
-                    </figcaption>
+                    <ProjectDiagram project={project} />
                   </figure>
 
                   <details className="concept-project-demo" open={index === 1}>
-                    <summary>Explore interactive simulation</summary>
+                    <summary>Open simulation (synthetic data)</summary>
                     <ProjectDemo slug={project.slug} id={`demo-${project.slug}`} headingLevel={4} />
                   </details>
                 </div>
@@ -96,6 +141,50 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="research" className="concept-research" aria-labelledby="research-title">
+        <div className="concept-container">
+          <header className="concept-section-heading">
+            <h2 id="research-title">Research areas</h2>
+          </header>
+          <ul className="research-area-index">
+            {researchAreas.map((area) => (
+              <li key={area}>
+                <Link
+                  to="/research"
+                  onPointerEnter={disturbParticles}
+                  onFocus={disturbParticles}
+                >
+                  {area}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="research-area-note">
+            Areas of interest and study — not all are completed projects.
+          </p>
+        </div>
+      </section>
+
+      <section id="focus" className="concept-focus" aria-labelledby="focus-title">
+        <div className="concept-container">
+          <h2 id="focus-title">Focus areas</h2>
+          <ul className="focus-area-list">
+            <li>
+              <h3>Network &amp; OT segmentation</h3>
+              <p>SD-WAN lab</p>
+            </li>
+            <li>
+              <h3>Packet analysis &amp; protocol investigation</h3>
+              <p>Packet Sniffer</p>
+            </li>
+            <li>
+              <h3>Detection &amp; monitoring</h3>
+              <p>Attack detectors in the lab</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section
         id="about"
         className="concept-about"
@@ -104,7 +193,7 @@ export default function Home() {
         <div className="concept-container concept-about-grid">
           <div>
             <p className="portfolio-overline">About</p>
-            <h2 id="about-title">Curiosity is a defensive instinct.</h2>
+            <h2 id="about-title">Cybersecurity student in Chennai.</h2>
           </div>
           <div className="concept-about-copy">
             <p>
@@ -112,9 +201,9 @@ export default function Home() {
               {profile.specialisation} at {profile.institution}.
             </p>
             <p>
-              I build small tools and isolated labs to understand how packet flows,
-              segmentation policies, and controls behave under stress. My work centres on
-              network defence, security engineering, and IT/OT security.
+              I build small tools and isolated labs to study packet flows, segmentation
+              policies, and network controls. My work centres on network defence,
+              security engineering, and IT/OT security.
             </p>
             <Link className="concept-text-link" to="/about">
               More about my work <ArrowUpRight size={15} />
@@ -132,7 +221,7 @@ export default function Home() {
           <header className="concept-section-heading">
             <div>
               <p className="portfolio-overline">Experience</p>
-              <h2 id="experience-title">Learning by building.</h2>
+              <h2 id="experience-title">Experience and education.</h2>
             </div>
             <Link className="concept-text-link" to="/experience">
               Full timeline <ArrowUpRight size={15} />
@@ -167,12 +256,12 @@ export default function Home() {
         <div className="concept-container concept-contact-grid">
           <div>
             <p className="portfolio-overline">Contact</p>
-            <h2 id="contact-title">Let's connect.</h2>
+            <h2 id="contact-title">Get in touch.</h2>
           </div>
           <div className="concept-contact-copy">
             <p>
-              Open to professional conversations and opportunities across cybersecurity,
-              security engineering, and network or OT security.
+              For professional inquiries about cybersecurity, security engineering,
+              network security, or OT security, email me.
             </p>
             <a className="concept-email-link" href={`mailto:${profile.email}`}>
               {profile.email} <ArrowUpRight size={16} />

@@ -26,7 +26,7 @@ function Research() {
   )
   return (
     <>
-      <p className="eyebrow">Research & Lab</p>
+      <p className="eyebrow">Research areas</p>
       <h1>Inside the lab.</h1><aside className="archive-vignette" aria-hidden="true"><SignalField variant={7} /></aside>
       <p>
         Architecture, investigation questions and technical boundaries from my

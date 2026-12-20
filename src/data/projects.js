@@ -7,7 +7,7 @@ export const projects = [
       {
         src: '/images/projects/network-sniffer/architecture.svg',
         width: 1200,
-        height: 560,
+        height: 650,
         alt: 'Architecture diagram showing packet capture, processing, protocol decoding, investigation, GUI, and the separate optional 23-feature classifier path.',
         caption: 'Application flow and optional local runtime-classifier path.',
       },

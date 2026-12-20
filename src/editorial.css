@@ -1,10 +1,16 @@
 :root {
-  --space: #111210;
-  --navy: #181918;
-  --surface: #222420;
-  --stellar: #B7CDB0;
-  --signal: #C7BC8B;
-  --edge: 1px solid #454740;
+  --bg: #08090A;
+  --ink: #EAEAE6;
+  --muted: #A5A7A3;
+  --sage: #B7CDB0;
+  --gold: #C7BC8B;
+  --line: #454740;
+  --space: var(--bg);
+  --navy: #141916;
+  --surface: #141916;
+  --stellar: var(--sage);
+  --signal: var(--gold);
+  --edge: 1px solid var(--line);
   --gutter: clamp(1rem, 5vw, 5rem);
   --ease: 180ms ease;
 }
@@ -12,8 +18,8 @@
   position: fixed;
   top: -8rem;
   left: 1rem;
-  background: white;
-  color: #0d0c0b;
+  background: var(--surface);
+  color: var(--ink);
   padding: 1rem;
   z-index: 9999;
 }
@@ -119,7 +125,7 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 .palette::backdrop {
-  background: rgba(10, 11, 9, 0.72);
+  background: rgb(0 0 0 / 72%);
 }
 .palette label,
 .palette input,

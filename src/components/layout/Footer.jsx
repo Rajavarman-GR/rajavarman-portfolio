@@ -14,7 +14,7 @@ export default function Footer() {
               Rajavarman G.R<span>.</span>
             </Link>
             <p className="mt-2 max-w-xs text-sm leading-6 text-muted">
-              Security engineering, network defence and IT/OT resilience.
+              Network security, OT security, and packet analysis.
             </p>
             <p className="mt-3 text-xs text-muted">{profile.location}</p>
             <a
@@ -30,7 +30,7 @@ export default function Footer() {
               <Link to="/projects">Projects</Link>
               <Link to="/about">About</Link>
               <Link to="/experience">Experience</Link>
-              <Link to="/research">Lab Notebook</Link>
+              <Link to="/research">Research areas</Link>
               <Link to="/contact">Contact</Link>
               <Link to="/recruiter">Recruiter View</Link>
             </div>

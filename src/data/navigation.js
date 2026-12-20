@@ -1,9 +1,9 @@
 export const navigation = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Selected Work', '/projects'],
+  ['Current projects', '/projects'],
   ['Experience', '/experience'],
-  ['Research & Lab', '/research'],
+  ['Research areas', '/research'],
   ['Community', '/community'],
   ['Insights', '/insights'],
   ['Contact', '/contact'],

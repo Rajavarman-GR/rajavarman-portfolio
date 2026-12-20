@@ -10,7 +10,7 @@ export default function ProjectDetail() {
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return <article className={`network-case ${slug === 'network-packet-sniffer' ? 'case-capture' : 'case-resilience'}`}>
     <header className="case-opening">
-      <Link className="case-back" to="/#work">← Selected work</Link>
+      <Link className="case-back" to="/#work">← Current projects</Link>
       <p className="case-category">{project.category}</p>
       <h1>{project.title}</h1>
       <div className="case-introduction">

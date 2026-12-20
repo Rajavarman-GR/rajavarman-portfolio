@@ -28,8 +28,8 @@ export default function Experience() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Reveal className="max-w-3xl"><aside className="archive-vignette" aria-hidden="true"><SignalField variant={5} /></aside>
-        <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">My professional journey.</h1>
-        <p className="mt-8 max-w-2xl leading-8 text-muted">{profile.degree} ({profile.specialisation}), {profile.period}. Professional exposure, student leadership and continued involvement in the cybersecurity community.</p>
+        <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">Experience</h1>
+        <p className="mt-8 max-w-2xl leading-8 text-muted">Final-year {profile.degree} student specialising in {profile.specialisation}; expected graduation {profile.graduation}.</p>
       </Reveal>
 
       <section className="chapter-journey"><small>Education</small><h2>{profile.period}</h2><h3>{profile.degree}</h3><p>{profile.institution}</p></section>
@@ -45,7 +45,7 @@ export default function Experience() {
 
       <Reveal className="mt-20 border-y border-line py-12">
         <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div><h2 className="font-display text-3xl">Want to know more?</h2><p className="mt-3 text-muted">Explore my resume for a summary of my education, skills and experience.</p></div>
+          <div><h2 className="font-display text-3xl">Résumé</h2><p className="mt-3 text-muted">Education, skills, and experience summary.</p></div>
           <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf" className="button-primary w-fit">Download resume <ArrowUpRight size={17} /></a>
         </div>
       </Reveal>
