@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Code2, Download } from 'lucide-react'
+import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
 import LivingNetwork from '../components/effects/LivingNetwork'
 import ProjectDemo from '../components/interactions/ProjectDemo'
@@ -28,55 +28,18 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="portfolio-home concept-home">
-      <section id="home" className="concept-hero" aria-labelledby="portfolio-name">
-        <div className="concept-hero-grid">
-          <div className="concept-hero-copy">
-            <p className="concept-hero-kicker">Independent portfolio / Chennai, India</p>
-            <h1 id="portfolio-name" className="concept-name">
-              <span>Rajavarman</span>
-              <span>G.R.</span>
-            </h1>
-            <p className="portfolio-role">Cybersecurity engineering student.</p>
-            <p className="concept-hero-summary">
-              Exploring the systems beneath the surface through network defence and IT/OT
-              security.
-            </p>
-            <p className="concept-specialisms">
-              Security engineering / Network security / OT security
-            </p>
-            <div className="portfolio-intro-actions concept-hero-actions">
-              <Link className="concept-primary-link" to="/#work">
-                Explore selected work <ArrowDownRight size={17} />
-              </Link>
-              <a className="concept-resume-link" href="/resume.pdf" download="Rajavarman_GR_Resume.pdf">
-                <Download size={15} /> Résumé
-              </a>
-            </div>
-          </div>
-
-          <figure className="concept-network-figure">
-            <div className="concept-figure-label">
-              <span>FIG. 01</span>
-              <span>NETWORK / FORM</span>
-            </div>
-            <LivingNetwork reducedMotion={reducedMotion} />
-            <figcaption className="concept-figure-caption">
-              {reducedMotion ? (
-                <span>Static field / reduced motion</span>
-              ) : (
-                <>
-                  <span>Move to reshape</span>
-                  <span>Click to separate</span>
-                </>
-              )}
-            </figcaption>
-          </figure>
+    <div className="portfolio-home concept-home network-v2">
+      <section id="home" className="network-opening" aria-labelledby="portfolio-name">
+        <div className="opening-identity">
+          <Link to="/about">Rajavarman G.R. <span aria-hidden="true">↗</span></Link>
+          <p>Cybersecurity engineering student</p>
         </div>
-
-        <div className="concept-hero-footer">
-          <span>Defensive security / Networks / IT–OT</span>
-          <a href="#work">Scroll to explore ↓</a>
+        <p className="opening-location">Chennai, India<br /><span>Network defence & IT/OT security</span></p>
+        <LivingNetwork reducedMotion={reducedMotion} />
+        <h1 id="portfolio-name" className="opening-name"><span>Rajavarman</span><span>G.R.</span></h1>
+        <div className="opening-bottom">
+          <a className="opening-work" href="#work">Selected work <span aria-hidden="true">↓</span></a>
+          <p>Understanding what connects us.<br />Protecting what keeps us running.</p>
         </div>
       </section>
 
@@ -88,10 +51,9 @@ export default function Home() {
         <div className="concept-container">
           <header className="concept-section-heading">
             <div>
-              <p className="portfolio-overline">01 / Project index</p>
-              <h2 id="selected-work-title">Selected work<span>.</span></h2>
+              <h2 id="selected-work-title">Selected work</h2>
             </div>
-            <p className="concept-section-note">Two systems<br />built to understand</p>
+            <p className="concept-section-note">Tools for seeing.<br />Systems for resilience.</p>
           </header>
 
           <div className="concept-project-list">
@@ -102,11 +64,10 @@ export default function Home() {
               >
                 <div className="concept-project-copy">
                   <p className="concept-project-kicker">
-                    {String(index + 1).padStart(2, '0')} / {project.category}
+                    {project.category}
                   </p>
                   <h3>{project.title}</h3>
                   <p className="concept-project-summary">{project.description}</p>
-                  <p className="concept-project-detail">{project.work}</p>
                   <p className="concept-project-stack">
                     {project.technologies.slice(0, 5).join(' / ')}
                   </p>
@@ -122,10 +83,6 @@ export default function Home() {
 
                 <div className="concept-project-visual">
                   <figure className="concept-project-figure">
-                    <div className="concept-project-frame-label">
-                      <span>{project.title}</span>
-                      <span>Architecture</span>
-                    </div>
                     <a
                       className="portfolio-signature-visual"
                       href={project.images[0].src}
@@ -150,9 +107,9 @@ export default function Home() {
                     </figcaption>
                   </figure>
 
-                  <details className="concept-project-demo">
+                  <details className="concept-project-demo" open={index === 1}>
                     <summary>Explore interactive simulation</summary>
-                    <ProjectDemo slug={project.slug} id={`demo-${project.slug}`} />
+                    <ProjectDemo slug={project.slug} id={`demo-${project.slug}`} headingLevel={4} />
                   </details>
                 </div>
               </article>
@@ -171,7 +128,7 @@ export default function Home() {
       >
         <div className="concept-container concept-about-grid">
           <div>
-            <p className="portfolio-overline">02 / About</p>
+            <p className="portfolio-overline">About</p>
             <h2 id="about-title">Curiosity is a defensive instinct.</h2>
           </div>
           <div className="concept-about-copy">
@@ -199,7 +156,7 @@ export default function Home() {
         <div className="concept-container">
           <header className="concept-section-heading">
             <div>
-              <p className="portfolio-overline">03 / Experience</p>
+              <p className="portfolio-overline">Experience</p>
               <h2 id="experience-title">Learning by building.</h2>
             </div>
             <Link className="concept-text-link" to="/experience">
@@ -234,7 +191,7 @@ export default function Home() {
       >
         <div className="concept-container concept-contact-grid">
           <div>
-            <p className="portfolio-overline">04 / Contact</p>
+            <p className="portfolio-overline">Contact</p>
             <h2 id="contact-title">Let's connect.</h2>
           </div>
           <div className="concept-contact-copy">

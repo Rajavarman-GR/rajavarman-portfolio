@@ -7,7 +7,6 @@ const index = [...navigation, { name: 'Recruiter Mode', path: '/recruiter' }]
 const sectionNavigation = [
   { name: 'Work', path: '/#work' },
   { name: 'About', path: '/#about' },
-  { name: 'Experience', path: '/#experience' },
   { name: 'Contact', path: '/#contact' },
 ]
 
@@ -17,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="archive-header">
       <Link to="/" className="archive-brand" aria-label="Rajavarman G.R. home">
-        RG.
+        R / G
       </Link>
       <nav aria-label="Primary">
         {sectionNavigation.map((item) => (
@@ -26,7 +25,6 @@ export default function Navbar() {
           </Link>
         ))}
       </nav>
-      <span className="archive-location" aria-label="Location">Chennai / IN</span>
       <a href="/resume.pdf" download="Rajavarman_GR_Resume.pdf">
         Résumé ↗
       </a>

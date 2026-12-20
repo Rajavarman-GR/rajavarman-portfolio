@@ -10,7 +10,7 @@ export default function RouteEffects({pathname}) {
     let active = true
     let dispose
     const scope = document.querySelector('.route-surface')
-    if (scope && pathname !== '/recruiter' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (scope && pathname !== '/' && pathname !== '/recruiter' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       import('./archiveMotion').then(({animateRoute}) => {
         if (active) dispose = animateRoute(scope, pathname)
       }).catch(() => { /* Static content remains available if motion cannot load. */ })

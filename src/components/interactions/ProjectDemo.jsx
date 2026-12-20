@@ -197,15 +197,16 @@ function Capture() {
     </>
   )
 }
-export default function ProjectDemo({ slug, id = "demo" }) {
+export default function ProjectDemo({ slug, id = "demo", headingLevel = 2 }) {
+  const Heading = `h${headingLevel}`
   return (
     <section className="folio-panel lab-demo" id={id}>
       <small>Educational simulation · Synthetic local data</small>
-      <h2 className="font-display text-3xl my-4">
+      <Heading className="demo-title font-display text-3xl my-4">
         {slug === 'network-packet-sniffer'
           ? 'Packet inspection workbench'
           : 'Explore the branch topology'}
-      </h2>
+      </Heading>
       {slug === 'network-packet-sniffer' ? <Capture /> : <Topology />}
     </section>
   )

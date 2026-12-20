@@ -19,3 +19,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>,
 )
 import './archive.css'
+import './pages/network-v2.css'

@@ -15,7 +15,7 @@ export default function LivingNetwork({ reducedMotion = false }) {
     let visible = true, disposed = false
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
     const strands = 42, steps = 112
-    const points = Array.from({ length: strands }, () => new Array(steps))
+    const points = Array.from({ length: strands }, () => Array.from({ length: steps }, () => new Float32Array(4)))
     function draw(now) {
       frame = 0
       if (disposed) return
@@ -27,7 +27,7 @@ export default function LivingNetwork({ reducedMotion = false }) {
       pointer.x += (pointer.tx - pointer.x) * .045
       pointer.y += (pointer.ty - pointer.y) * .045
       ctx.clearRect(0, 0, width, height)
-      const scale = Math.min(width * .6, height * .58)
+      const scale = Math.min(width * .33, height * .49)
       const yaw = -.35 + pointer.x * .25 + Math.sin(time * .12) * .12
       const pitch = -.32 + pointer.y * .18
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch)
@@ -47,7 +47,11 @@ export default function LivingNetwork({ reducedMotion = false }) {
           const rx = x * cy + z * sy, rz = -x * sy + z * cy
           const ry = y * cp - rz * sp, depth = y * sp + rz * cp
           const perspective = 3.4 / (3.4 - depth)
-          points[s][j] = [width * .53 + rx * scale * perspective, height * .51 + ry * scale * perspective, depth, perspective]
+          const point = points[s][j]
+          point[0] = width * .5 + rx * scale * perspective
+          point[1] = height * .48 + ry * scale * perspective
+          point[2] = depth
+          point[3] = perspective
         }
       }
       for (let s = 0; s < strands; s++) {
