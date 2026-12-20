@@ -1,16 +1,24 @@
 :root {
-  --space: #111210;
-  --navy: #181918;
-  --surface: #222420;
-  --stellar: #B7CDB0;
-  --signal: #C7BC8B;
-  --color-paper: var(--space);
-  --color-ink: #E5E5DB;
-  --color-muted: #A7AAA1;
-  --color-accent: var(--stellar);
-  --color-line: #454740;
-  --color-royal: #B7CDB0;
-  --color-midnight: var(--navy);
+  --bg: #08090A;
+  --ink: #EAEAE6;
+  --muted: #A5A7A3;
+  --sage: #B7CDB0;
+  --gold: #C7BC8B;
+  --line: #454740;
+  --space: var(--bg);
+  --navy: #141916;
+  --surface: #141916;
+  --stellar: var(--sage);
+  --signal: var(--gold);
+  --color-paper: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--muted);
+  --color-accent: var(--sage);
+  --color-line: var(--line);
+  --color-royal: var(--sage);
+  --color-midnight: var(--surface);
   --font-display: Georgia, "Times New Roman", serif;
 }
 
@@ -67,14 +75,14 @@ body .button-primary {
 }
 
 body .button-primary:hover {
-  background: #E5E5DB;
-  border-color: #E5E5DB;
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--space);
 }
 
 ::selection {
-  background: #B7CDB0;
-  color: #111210;
+  background: var(--sage);
+  color: var(--bg);
 }
 
 /* Header & Navigation (~68px tall on desktop) */
@@ -87,7 +95,7 @@ body .button-primary:hover {
   min-height: 68px;
   gap: clamp(0.8rem, 2.2vw, 2.25rem);
   padding: 0.4rem max(5vw, 1.25rem);
-  background: #181918;
+  background: var(--surface);
   border-bottom: 1px solid var(--color-line);
   font: 0.82rem var(--font-mono);
   color: var(--color-ink);
@@ -110,7 +118,7 @@ body .button-primary:hover {
 }
 
 .archive-header .archive-location {
-  color: #b6c1b2;
+  color: var(--muted);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -124,6 +132,7 @@ body .button-primary:hover {
 }
 
 .archive-header [aria-current="page"],
+.archive-header [aria-current="location"],
 .archive-header a:hover {
   color: var(--signal);
   text-decoration: underline;

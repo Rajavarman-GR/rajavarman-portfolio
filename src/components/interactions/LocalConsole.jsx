@@ -7,9 +7,9 @@ const topics = {
   ],
   about: ['Personal background', '/about'],
   skills: ['Technical capabilities', '/about'],
-  projects: ['Selected engineering work', '/projects'],
+  projects: ['Current projects', '/projects'],
   experience: ['Professional journey', '/experience'],
-  research: ['Research & Lab', '/research'],
+  research: ['Research areas', '/research'],
   resume: ['Download résumé', '/resume.pdf'],
   contact: ['Contact information', '/contact'],
 }

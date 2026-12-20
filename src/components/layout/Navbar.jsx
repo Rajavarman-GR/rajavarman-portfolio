@@ -1,19 +1,42 @@
-import { useRef } from 'react'
-import { Link, NavLink } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
 import CommandPalette from '../interactions/CommandPalette'
 import { navigation } from '../../data/navigation'
 
 const index = [...navigation, { name: 'Recruiter Mode', path: '/recruiter' }]
 const sectionNavigation = [
-  { name: 'Home', path: '/#home' },
-  { name: 'Work', path: '/#work' },
-  { name: 'About', path: '/#about' },
-  { name: 'Research', path: '/research' },
-  { name: 'Contact', path: '/#contact' },
+  { name: 'Home', path: '/#home', section: 'home' },
+  { name: 'Work', path: '/#work', section: 'work' },
+  { name: 'Research', path: '/#research', section: 'research' },
+  { name: 'About', path: '/#about', section: 'about' },
+  { name: 'Contact', path: '/#contact', section: 'contact' },
 ]
 
 export default function Navbar() {
   const menu = useRef(null)
+  const location = useLocation()
+  const [activeLocation, setActiveLocation] = useState(null)
+
+  useEffect(() => {
+    if (location.pathname !== '/') return
+    const sections = sectionNavigation
+      .map(({ section }) => document.getElementById(section))
+      .filter(Boolean)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter(({ isIntersecting }) => isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (current)
+          setActiveLocation({ key: location.key, section: current.target.id })
+      },
+      { rootMargin: '-25% 0px -65% 0px' },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [location.key, location.pathname])
 
   return (
     <header className="archive-header">
@@ -22,7 +45,16 @@ export default function Navbar() {
       </Link>
       <nav aria-label="Primary">
         {sectionNavigation.map((item) => (
-          <Link key={item.path} to={item.path}>
+          <Link
+            key={item.path}
+            to={item.path}
+            aria-current={
+              activeLocation?.key === location.key &&
+              activeLocation.section === item.section
+                ? 'location'
+                : undefined
+            }
+          >
             {item.name}
           </Link>
         ))}

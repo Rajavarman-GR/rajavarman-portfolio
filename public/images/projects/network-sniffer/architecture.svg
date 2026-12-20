@@ -1,33 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
-  <title id="title">Network Packet Sniffer architecture</title>
-  <desc id="desc">Packet capture flows through processing, protocol decoding, investigation and the Tkinter interface. An optional 23-feature runtime classifier branches from packet processing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+  <title id="title">Network Packet Sniffer application flow</title>
+  <desc id="description">Packets move from capture through normalization and protocol decoding into investigation workspaces and a Tkinter GUI. A separate dashed branch leads to an optional runtime packet classifier.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#42628c"/></marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#B7CDB0" stroke-width="1.5"/>
+    </marker>
     <style>
-      .bg{fill:#e8edf4}.box{fill:#f8fafc;stroke:#c4ceda;stroke-width:2}.accent{fill:#42628c}.title{font:600 23px 'DM Sans',Arial,sans-serif;fill:#101923}.sub{font:16px 'DM Sans',Arial,sans-serif;fill:#526170}.label{font:600 14px 'DM Sans',Arial,sans-serif;fill:#355a83;letter-spacing:2px}.line{fill:none;stroke:#42628c;stroke-width:3;marker-end:url(#arrow)}.optional{fill:none;stroke:#42628c;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}
+      text { font-family: system-ui, Arial, sans-serif; fill: #EAEAE6; }
+      .muted { fill: #A5A7A3; }
+      .sage { fill: #B7CDB0; }
+      .node { fill: #141916; stroke: #454740; stroke-width: 1.5; }
     </style>
   </defs>
-  <rect class="bg" width="1200" height="560" rx="18"/>
-  <text class="label" x="55" y="62">PASSIVE PACKET ANALYSIS WORKBENCH</text>
-  <g transform="translate(48 190)">
-    <rect class="box" width="190" height="118" rx="12"/><rect class="accent" width="7" height="118" rx="4"/><text class="title" x="25" y="48">Packet capture</text><text class="sub" x="25" y="79">Scapy · live / PCAP</text>
+
+  <text x="32" y="46" font-size="24" font-weight="650">Packet analysis flow</text>
+  <text x="32" y="72" class="muted" font-size="14">Capture and inspect authorized traffic without reconstructing streams or decrypting TLS.</text>
+
+  <path d="M230 276H258" fill="none" stroke="#B7CDB0" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M460 276H488" fill="none" stroke="#B7CDB0" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M690 276H718" fill="none" stroke="#B7CDB0" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M920 276H948" fill="none" stroke="#B7CDB0" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g transform="translate(28 194)">
+    <rect class="node" x="0" y="0" width="202" height="164" rx="4"/>
+    <text class="sage" x="18" y="36" font-size="15" font-weight="650">Packet capture</text>
+    <path d="M18 54H184" stroke="#454740"/>
+    <text class="muted" x="18" y="84" font-size="13">Scapy</text>
+    <text class="muted" x="18" y="110" font-size="13">Live capture / PCAP</text>
   </g>
-  <g transform="translate(282 190)">
-    <rect class="box" width="190" height="118" rx="12"/><rect class="accent" width="7" height="118" rx="4"/><text class="title" x="25" y="48">Processing</text><text class="sub" x="25" y="79">parse · normalize · retain</text>
+
+  <g transform="translate(258 194)">
+    <rect class="node" x="0" y="0" width="202" height="164" rx="4"/>
+    <text class="sage" x="18" y="36" font-size="15" font-weight="650">Processing</text>
+    <path d="M18 54H184" stroke="#454740"/>
+    <text class="muted" x="18" y="84" font-size="13">Parse</text>
+    <text class="muted" x="18" y="108" font-size="13">Normalize · retain</text>
   </g>
-  <g transform="translate(516 190)">
-    <rect class="box" width="190" height="118" rx="12"/><rect class="accent" width="7" height="118" rx="4"/><text class="title" x="25" y="48">Protocol decoder</text><text class="sub" x="25" y="79">DNS · HTTP · TLS · ICMP</text>
+
+  <g transform="translate(488 194)">
+    <rect class="node" x="0" y="0" width="202" height="164" rx="4"/>
+    <text class="sage" x="18" y="36" font-size="15" font-weight="650">Protocol decoder</text>
+    <path d="M18 54H184" stroke="#454740"/>
+    <text class="muted" x="18" y="84" font-size="13">DNS · HTTP</text>
+    <text class="muted" x="18" y="108" font-size="13">TLS · ICMP</text>
   </g>
-  <g transform="translate(750 190)">
-    <rect class="box" width="190" height="118" rx="12"/><rect class="accent" width="7" height="118" rx="4"/><text class="title" x="25" y="48">Investigation</text><text class="sub" x="25" y="79">flows · stats · retained view</text>
+
+  <g transform="translate(718 194)">
+    <rect class="node" x="0" y="0" width="202" height="164" rx="4"/>
+    <text class="sage" x="18" y="36" font-size="15" font-weight="650">Investigation</text>
+    <path d="M18 54H184" stroke="#454740"/>
+    <text class="muted" x="18" y="84" font-size="13">Flows</text>
+    <text class="muted" x="18" y="108" font-size="13">Statistics</text>
   </g>
-  <g transform="translate(984 190)">
-    <rect class="box" width="168" height="118" rx="12"/><rect class="accent" width="7" height="118" rx="4"/><text class="title" x="25" y="48">Tkinter GUI</text><text class="sub" x="25" y="79">analyst workspaces</text>
+
+  <g transform="translate(948 194)">
+    <rect class="node" x="0" y="0" width="202" height="164" rx="4"/>
+    <text class="sage" x="18" y="36" font-size="15" font-weight="650">Tkinter GUI</text>
+    <path d="M18 54H184" stroke="#454740"/>
+    <text class="muted" x="18" y="84" font-size="13">Analyst</text>
+    <text class="muted" x="18" y="108" font-size="13">workspaces</text>
   </g>
-  <path class="line" d="M238 249H274M472 249H508M706 249H742M940 249H976"/>
-  <path class="optional" d="M377 308V410H518"/>
-  <g transform="translate(518 366)">
-    <rect class="box" width="360" height="112" rx="12"/><rect class="accent" width="7" height="112" rx="4"/><text class="label" x="28" y="35">OPTIONAL LOCAL ENRICHMENT</text><text class="title" x="28" y="69">Runtime packet classifier</text><text class="sub" x="28" y="94">distinct 23-feature inference schema</text>
+
+  <path d="M359 358V448" fill="none" stroke="#B7CDB0" stroke-width="1.75" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <g transform="translate(359 466)">
+    <rect class="node" x="0" y="0" width="482" height="76" rx="4"/>
+    <text class="sage" x="22" y="31" font-size="14" font-weight="650">Optional runtime packet classifier</text>
+    <text class="muted" x="22" y="55" font-size="12">Separate local analysis path</text>
   </g>
-  <text class="sub" x="55" y="520">Authorized capture only · no TCP stream reassembly or TLS decryption</text>
+
+  <text x="32" y="616" class="muted" font-size="13">Authorized capture only · no TCP stream reassembly or TLS decryption</text>
 </svg>

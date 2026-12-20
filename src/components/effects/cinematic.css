@@ -1,161 +1,57 @@
 #work,
+#research,
+#focus,
 #about,
 #experience,
 #contact {
   position: relative;
 }
+
 .portfolio-signature-visual {
   position: relative;
   perspective: 850px;
 }
+
 .portfolio-signature-visual:hover img {
   transform: scale(1.015);
 }
-.route-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-  display: flex;
-  pointer-events: none;
-  visibility: hidden;
+
+.route-surface {
+  opacity: 1;
+  transition: opacity 90ms ease;
 }
-.route-curtain i {
-  position: relative;
-  flex: 1;
-  background: #181918;
-  border-right: 1px solid #454740;
-  transform: scaleY(0);
-  transform-origin: top;
-  will-change: transform;
-}
-.route-curtain i:nth-child(3n) {
-  background: #111210;
-}
-.route-curtain i:nth-child(3n + 1) {
-  background: #1C1D1A;
-}
-.route-curtain i:after {
-  content: '';
-  display: none;
-}
-.route-curtain b {
-  position: absolute;
-  top: 48%;
-  left: 7%;
-  font: 600 clamp(28px, 5vw, 72px)/1 var(--font-display);
-  color: #B7CDB0;
-  letter-spacing: -0.025em;
+
+[data-stage='fade-out'] .route-surface {
   opacity: 0;
 }
-[data-stage='cover'] .route-curtain,
-[data-stage='reveal'] .route-curtain {
-  visibility: visible;
+
+[data-stage='fade-in'] .route-surface {
+  opacity: 1;
 }
-[data-stage='cover'] .route-curtain i {
-  animation: column-in 235ms cubic-bezier(0.65, 0, 0.3, 1) calc(var(--i) * 8ms)
-    both;
-}
-[data-stage='reveal'] .route-curtain i {
-  transform-origin: bottom;
-  animation: column-out 310ms cubic-bezier(0.65, 0, 0.2, 1) calc(var(--i) * 8ms)
-    both;
-}
-[data-stage='cover'] .route-curtain b {
-  animation: title-mask 120ms 120ms both;
-}
-[data-stage='cover'] .route-surface {
-  opacity: 0.67;
-  filter: saturate(0.65);
-  transition:
-    opacity 0.22s,
-    filter 0.22s;
-}
-[data-stage='reveal'] main h1,
-[data-stage='reveal'] .route-surface h1 {
-  animation: title-mask 0.4s ease-out both;
-}
-@keyframes column-in {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes column-out {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(0);
-  }
-}
-@keyframes title-mask {
-  from {
-    opacity: 0;
-    clip-path: inset(0 90% 0 0);
-    translate: 0 0.12em;
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
-    translate: 0 0;
-  }
-}
+
 @media (max-width: 760px) {
   .portfolio-home .portfolio-role {
     font-size: 1.8rem;
   }
-  [data-stage='cover'] .route-curtain i {
-    animation-duration: 155ms;
-    animation-delay: calc(var(--i) * 5ms);
-  }
-  [data-stage='reveal'] .route-curtain i {
-    animation-duration: 185ms;
-    animation-delay: calc(var(--i) * 5ms);
-  }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-signature-visual:hover img {
     transform: none;
   }
-  html {
-    scroll-behavior: auto !important;
-  }
-}
-@media print {
-  .route-curtain {
-    display: none;
-  }
-}
 
+  .route-surface {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portfolio-intro-actions a:hover {
     translate: var(--mag-x, 0) var(--mag-y, 0);
     transition: translate 150ms;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .route-system *,
-  .route-system *::before,
-  .route-system *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-[data-stage='reveal'] .route-curtain b {
-  animation: identifier-out 0.18s both;
-}
-@keyframes identifier-out {
-  from {
-    opacity: 1;
-    clip-path: inset(0);
-  }
-  to {
-    opacity: 0;
-    clip-path: inset(0 0 0 100%);
   }
 }

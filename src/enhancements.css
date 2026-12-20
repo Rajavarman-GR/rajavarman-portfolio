@@ -2,8 +2,8 @@
 
 :root {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --accent-bright: #B7CDB0;
-  --night: #111210;
+  --accent-bright: var(--sage);
+  --night: var(--bg);
 }
 
 .reveal { opacity: 0; }
@@ -35,12 +35,12 @@
 .button-primary {
   border: 1px solid var(--color-accent);
   background: var(--color-accent);
-  color: #111210;
+  color: var(--bg);
 }
 .button-primary:hover {
-  border-color: #E5E5DB;
-  background: #E5E5DB;
-  color: #111210;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
   transform: translateY(-1px);
 }
 .button-primary:active,
@@ -56,11 +56,11 @@
   color: var(--color-accent);
 }
 .button-primary-light {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: #12110f;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
 }
-.button-primary-light:hover { border-color: #fff; background: #fff; color: #12110f; }
+.button-primary-light:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 
 .text-link {
   display: inline-flex;

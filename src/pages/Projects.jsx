@@ -12,8 +12,8 @@ export default function Projects() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
       <Reveal className="max-w-3xl">
-        <h1 className="mt-6 font-display text-5xl md:text-7xl">Projects &<br />engineering.</h1>
-        <p className="mt-7 leading-8 text-muted">A collection of cybersecurity and network-engineering projects focused on practical implementation, investigation and defensive security. Each case study explains the technical work and the capabilities it demonstrates.</p>
+        <h1 className="mt-6 font-display text-5xl md:text-7xl">Current projects</h1>
+        <p className="mt-7 leading-8 text-muted">Cybersecurity and network-engineering projects focused on implementation, investigation, and defensive security. Each case study describes the work and its technical boundaries.</p>
       </Reveal>
 
       <section className="mt-14">
