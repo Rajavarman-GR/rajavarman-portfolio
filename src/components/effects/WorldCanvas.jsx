@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
 const mix = (a, b, t) => a + (b - a) * t
@@ -6,17 +6,16 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 const COUNT = 9500
 const links = [[.2,.3,.5,.48],[.8,.3,.5,.48],[.2,.7,.5,.48],[.8,.7,.5,.48],[.5,.48,.5,.18],[.5,.48,.5,.82],[.2,.3,.2,.7],[.8,.3,.8,.7]]
 
-export default function ScrollNetwork() {
+export default function WorldCanvas() {
   const canvas = useRef(null)
   const scene = useRef(null)
-  const [reduced, setReduced] = useState(false)
   useEffect(() => {
     const surface = canvas.current, section = scene.current
-    const ctx = surface.getContext('2d', { alpha: false })
+    const ctx = surface.getContext('2d', { alpha: true })
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     const glyph = document.createElement('canvas'); glyph.width = 900; glyph.height = 380
     const g = glyph.getContext('2d', { willReadFrequently: true })
-    g.fillStyle = '#fff'; g.font = '900 310px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RG', 450, 190)
+    g.fillStyle = '#fff'; g.font = '600 310px IBM Plex Sans Condensed, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RG', 450, 190)
     const data = g.getImageData(0, 0, 900, 380).data, samples = []
     for (let y = 20; y < 360; y += 3) for (let x = 30; x < 870; x += 3) if (data[(y * 900 + x) * 4 + 3] > 120) samples.push([x / 900, y / 380])
     const rand = n => { const v = Math.sin(n * 127.1 + 91.7) * 43758.5453; return v - Math.floor(v) }
@@ -25,28 +24,28 @@ export default function ScrollNetwork() {
       const edge = i % links.length, l = links[edge], t = rand(i * 4 + 3)
       return { gx: gx + (rand(i * 3) - .5) * .004, gy: gy + (rand(i * 5) - .5) * .008, fx: rand(i * 7 + 9), fy: rand(i * 11 + 5), nx: mix(l[0], l[2], t) + (rand(i * 13) - .5) * .055, ny: mix(l[1], l[3], t) + (rand(i * 17) - .5) * .055, phase: rand(i * 19), lane: edge % 3 }
     })
-    let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, visible = true, stopped = false, impulse = 0
+    let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0
     const pointer = { x: -1000, y: -1000 }
     const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wake() }
-    const scroll = () => { const box = section.getBoundingClientRect(); progress = clamp(-box.top / Math.max(1, section.offsetHeight - innerHeight)); wake() }
-    const move = e => { const box = surface.getBoundingClientRect(); pointer.x = e.clientX - box.left; pointer.y = e.clientY - box.top; wake() }
+    const scroll = () => { const home = document.querySelector('.network-opening'); const work = document.querySelector('#work'); const about = document.querySelector('#about'); const contact = document.querySelector('#contact'); const y = scrollY; const anchors = [0, innerHeight * .75, innerHeight * 1.8, innerHeight * 2.8, work?.offsetTop || innerHeight * 3.5, (work?.offsetTop || 0) + innerHeight * 1.5, about?.offsetTop || innerHeight * 6, contact?.offsetTop || innerHeight * 8]; let i = 0; while (i < anchors.length - 2 && y > anchors[i + 1]) i++; targetProgress = home ? (i + clamp((y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]))) / (anchors.length - 1) : .62; wake() }
+    const move = e => { pointer.x = e.clientX; pointer.y = e.clientY; wake() }
     const leave = () => { pointer.x = pointer.y = -1000 }
     const click = () => { impulse = 1; wake() }
-    const updateMotion = () => { setReduced(media.matches); wake() }
+    const updateMotion = () => { wake() }
     function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
       const moving = !media.matches && !stopped
       if (moving) elapsed += Math.min((now - (last || now)) / 1000, .04)
-      last = now; impulse *= moving ? .94 : 0
-      ctx.fillStyle = '#08090a'; ctx.fillRect(0, 0, w, h)
+      const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? .94 : 0
+      progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       const p = media.matches ? 0 : progress
-      const scatter = smooth(.1, .36, p) * (1 - smooth(.48, .7, p))
-      const topo = smooth(.48, .75, p) * (1 - smooth(.78, .98, p))
-      const landscape = smooth(.76, 1, p)
+      const scatter = smooth(.03, .2, p) * (1 - smooth(.26, .42, p))
+      const topo = smooth(.24, .43, p) * (1 - smooth(.48, .67, p))
+      const landscape = smooth(.47, .67, p) * (1 - smooth(.7, .93, p))
       const blend = clamp(scatter + topo + landscape)
       const scale = Math.min(w * .62, h * .88)
-      for (let i = 0; i < pts.length; i++) {
+      for (let i = 0, count = w < 600 ? 3500 : pts.length; i < count; i++) {
         const q = pts[i], theta = q.fx * Math.PI * 12
         const sx = .5 + (q.fx - .5) * 1.55, sy = .5 + (q.fy - .5) * 1.8
         const waveX = q.fx, waveY = .52 + .19 * Math.sin(q.fx * 13 + q.lane * .8 + elapsed * .45) + (q.fy - .5) * .32
@@ -68,18 +67,11 @@ export default function ScrollNetwork() {
     }
     const observer = new ResizeObserver(resize); observer.observe(surface)
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else { cancelAnimationFrame(frame); frame = 0 } }); io.observe(section)
-    surface.addEventListener('pointermove', move); surface.addEventListener('pointerleave', leave); surface.addEventListener('click', click)
+    window.addEventListener('pointermove', move); window.addEventListener('pointerleave', leave); window.addEventListener('click', click)
     window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
     resize(); scroll(); updateMotion()
-    return () => { stopped = true; cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); surface.removeEventListener('pointermove', move); surface.removeEventListener('pointerleave', leave); surface.removeEventListener('click', click); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
+    return () => { stopped = true; cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
   }, [])
-  return <section ref={scene} className="scroll-network" aria-label="Living network artwork">
-    <div className="scroll-network-sticky"><canvas ref={canvas} aria-hidden="true" />
-      <div className="scroll-network-intro"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity engineering · Chennai, India</p><div><a href="/about">About</a><a href="/research">Research</a><a href="/resume.pdf">Résumé</a></div></div>
-      <p className="scroll-network-claim">I investigate networks.<br />I engineer for resilience.</p>
-      <a className="scroll-network-next" href="#work">Selected work ↓</a>
-      <p className="scroll-network-description">{reduced ? 'Static RG particle artwork' : 'Scroll to reconstruct the network'}</p>
-    </div>
-  </section>
+  return <div ref={scene} className="world-canvas" aria-hidden="true"><canvas ref={canvas} /></div>
 }
 

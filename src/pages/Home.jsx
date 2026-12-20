@@ -1,6 +1,5 @@
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
-import ScrollNetwork from '../components/effects/ScrollNetwork'
 import ProjectDemo from '../components/interactions/ProjectDemo'
 import { leadershipExperience, professionalExperience } from '../data/experience'
 import { profile } from '../data/profile'
@@ -18,7 +17,7 @@ export default function Home() {
 
   return (
     <div className="portfolio-home concept-home network-v2">
-      <ScrollNetwork />
+      <section id="home" className="network-opening" aria-labelledby="portfolio-name"><div className="opening-identity"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity Engineering</p><p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a></p></div><p className="opening-location">Chennai, India<br />Network Security / OT Security<br />Security Engineering</p><a className="opening-prompt" href="#work">Scroll to explore the network ↓</a></section><section className="world-chapter topology-chapter"><h2>Networks are relationships.</h2><p>IT. OT. Headquarters. Every connection has a boundary.</p></section><section className="world-chapter landscape-chapter"><h2>I investigate networks.<br />I engineer for resilience.</h2></section>
       <section
         id="work"
         className="concept-work"
