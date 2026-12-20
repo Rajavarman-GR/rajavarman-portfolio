@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
-import LivingNetwork from '../components/effects/LivingNetwork'
+import ScrollNetwork from '../components/effects/ScrollNetwork'
 import ProjectDemo from '../components/interactions/ProjectDemo'
 import { leadershipExperience, professionalExperience } from '../data/experience'
 import { profile } from '../data/profile'
@@ -14,35 +13,12 @@ const featuredProjects = projects.filter(({ slug }) =>
 )
 
 export default function Home() {
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
   const internship = professionalExperience[0]
   const leadership = leadershipExperience[0]
 
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReducedMotion(preference.matches)
-    preference.addEventListener('change', update)
-    return () => preference.removeEventListener('change', update)
-  }, [])
-
   return (
     <div className="portfolio-home concept-home network-v2">
-      <section id="home" className="network-opening" aria-labelledby="portfolio-name">
-        <div className="opening-identity">
-          <Link to="/about">Rajavarman G.R. <span aria-hidden="true">↗</span></Link>
-          <p>Cybersecurity engineering student</p>
-        </div>
-        <p className="opening-location">Chennai, India<br /><span>Network defence & IT/OT security</span></p>
-        <LivingNetwork reducedMotion={reducedMotion} />
-        <h1 id="portfolio-name" className="opening-name"><span>Rajavarman</span><span>G.R.</span></h1>
-        <div className="opening-bottom">
-          <a className="opening-work" href="#work">Selected work <span aria-hidden="true">↓</span></a>
-          <p>Understanding what connects us.<br />Protecting what keeps us running.</p>
-        </div>
-      </section>
-
+      <ScrollNetwork />
       <section
         id="work"
         className="concept-work"
