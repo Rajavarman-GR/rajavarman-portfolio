@@ -225,7 +225,10 @@ body:has(.scroll-network) .route-surface { padding-top: 0; }
 #root main,
 #root footer { position: relative; z-index: 1; }
 #root header { z-index: 60; }
-.network-v2,
+.portfolio-home.network-v2,
+.route-surface,
+.route-system,
+.network-v2 > section,
 .network-v2 .concept-work,
 .network-v2 .concept-research,
 .network-v2 .concept-focus,
@@ -249,7 +252,12 @@ body:has(.scroll-network) .route-surface { padding-top: 0; }
 .network-v2 .concept-experience h3,
 .network-v2 .concept-project-copy h3 { color: var(--ink); }
 .network-v2 .concept-project-figure img { background: transparent; }
-.network-v2 .concept-container { width: min(1440px, calc(100% - 40px)); padding-left: 75px; }
+.network-v2 .concept-container { width: min(1440px, calc(100% - 40px)); padding-left: 110px; }
+@media (min-width: 1024px) {
+  body:has(.network-v2) .site-footer { padding-left: max(110px, 8vw); }
+  .network-v2 .concept-project-frame { margin-left: 110px; }
+}
+.world-chapter h2 { color: var(--ink); text-shadow: 0 2px 22px rgb(8 9 10 / 55%); will-change: opacity, transform; }
 body:has(.network-v2) .archive-header {
   position: fixed;
   top: 50%;

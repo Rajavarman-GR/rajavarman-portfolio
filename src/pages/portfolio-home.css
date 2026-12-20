@@ -23,7 +23,7 @@ body:has(.concept-home) {
 
 body:has(.concept-home) .archive-header,
 body:has(.concept-home) .site-footer {
-  background: var(--home-night);
+  background: transparent;
   border-color: var(--line);
 }
 
@@ -320,7 +320,7 @@ body:has(.concept-home) .archive-menu {
 
 .concept-work,
 .concept-experience {
-  background: var(--home-paper);
+  background: transparent;
   color: var(--home-ink);
 }
 
