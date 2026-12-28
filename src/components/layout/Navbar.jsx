@@ -6,9 +6,9 @@ import { navigation } from '../../data/navigation'
 const index = [...navigation, { name: 'Recruiter Mode', path: '/recruiter' }]
 const sectionNavigation = [
   { name: 'Home', path: '/#home', section: 'home' },
+  { name: 'About', path: '/#about', section: 'about' },
   { name: 'Work', path: '/#work', section: 'work' },
   { name: 'Research', path: '/#research', section: 'research' },
-  { name: 'About', path: '/#about', section: 'about' },
   { name: 'Contact', path: '/#contact', section: 'contact' },
 ]
 
