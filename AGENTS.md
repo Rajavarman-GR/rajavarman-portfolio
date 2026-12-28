@@ -5,7 +5,7 @@
 - `WorldCanvas` in `SiteLayout` is the one persistent visual system.
 - Home and route wrappers and sections stay transparent over the canvas.
 - Keep all existing features, routes, copy, links and backups. No new dependencies or subagents.
-- Work additively on `feature/particle-distortion-v4.2`; no reset or force push. Do not merge main.
+- Work additively on the current feature branch; no reset or force push. Do not merge main.
 - Particle scenes follow global scroll with damping, reverse cleanly, respond to pointer and click, pause when hidden, and respect reduced motion.
 - Keep cards readable with translucent surfaces; never cover the world with opaque page backgrounds.
 - Verify: lint, build, desktop and mobile browser, scroll down/up, routes, pointer, click, console, overflow, reduced motion.

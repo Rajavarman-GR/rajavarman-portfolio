@@ -83,7 +83,7 @@ export default function Home() {
 
   return (
     <div className="portfolio-home concept-home network-v2">
-      <section id="home" className="network-opening" aria-labelledby="portfolio-name"><div className="opening-identity"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity Engineering</p><p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a></p></div><p className="opening-location">Chennai, India<br />Network Security / OT Security<br />Security Engineering</p><div className="opening-actions"><a className="opening-prompt" href="#work">Current projects ↓</a><a className="opening-explore" href="#research">Scroll to explore ↓</a></div></section><section className="world-chapter topology-chapter"><h2>IT and OT segmentation</h2><p>Separate trust zones. Controlled paths to headquarters.</p></section><section className="world-chapter landscape-chapter"><h2>Packet analysis<br />Network defence</h2></section>
+      <section id="home" className="network-opening" aria-labelledby="portfolio-name"><div className="opening-identity"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity Engineering</p><p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a></p></div><p className="opening-location">Chennai, India<br />Network Security / OT Security<br />Security Engineering</p><div className="opening-actions"><a className="opening-prompt" href="#work">Scroll to explore ↓</a></div></section><section className="world-chapter topology-chapter"><h2>IT and OT segmentation</h2><p>Separate trust zones. Controlled paths to headquarters.</p></section><section className="world-chapter landscape-chapter"><h2>Packet analysis<br />Network defence</h2></section>
       <section
         id="work"
         className="concept-work"
@@ -127,7 +127,7 @@ export default function Home() {
                     <ProjectDiagram project={project} />
                   </figure>
 
-                  <details className="concept-project-demo" open={index === 1}>
+                  <details className="concept-project-demo">
                     <summary>Open simulation (synthetic data)</summary>
                     <ProjectDemo slug={project.slug} id={`demo-${project.slug}`} headingLevel={4} />
                   </details>

@@ -25,12 +25,11 @@ export default function WorldCanvas() {
     const rand = n => { const v = Math.sin(n * 127.1 + 91.7) * 43758.5453; return v - Math.floor(v) }
     let pts = []
     async function prepareGlyph() {
-      await document.fonts.load('700 310px "IBM Plex Sans Condensed"')
-      await document.fonts.ready
+      try { await document.fonts.load('700 310px "IBM Plex Sans Condensed"'); await document.fonts.ready } catch { /* The canvas still has a local sans-serif fallback. */ }
       if (stopped) return
       const glyph = document.createElement('canvas'); glyph.width = 900; glyph.height = 380
       const g = glyph.getContext('2d', { willReadFrequently: true })
-      g.fillStyle = '#fff'; g.font = '700 310px "IBM Plex Sans Condensed"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RG', 450, 190)
+      g.fillStyle = '#fff'; g.font = '700 310px "IBM Plex Sans Condensed", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RG', 450, 190)
       const data = g.getImageData(0, 0, 900, 380).data, samples = []
       for (let y = 12; y < 368; y += 2) for (let x = 20; x < 880; x += 2) if (data[(y * 900 + x) * 4 + 3] > 120) samples.push([x / 900, y / 380])
       pts = Array.from({ length: COUNT }, (_, i) => {
@@ -45,13 +44,24 @@ export default function WorldCanvas() {
     const particleAlpha = new Float32Array(COUNT)
     const baseParticles = new Uint16Array(COUNT)
     const accentParticles = new Uint16Array(COUNT)
-    let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0
+    let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
+    let captions = [], previousCaptionProgress = -1
     const pointer = { x: -1000, y: -1000 }
     const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wake() }
-    const scroll = () => { const home = document.querySelector('.network-opening'); const work = document.querySelector('#work'); const about = document.querySelector('#about'); const contact = document.querySelector('#contact'); const y = scrollY; const anchors = [0, innerHeight * .75, innerHeight * 1.8, innerHeight * 2.8, work?.offsetTop || innerHeight * 3.5, (work?.offsetTop || 0) + innerHeight * 1.5, about?.offsetTop || innerHeight * 6, contact?.offsetTop || innerHeight * 8]; let i = 0; while (i < anchors.length - 2 && y > anchors[i + 1]) i++; targetProgress = home ? (i + clamp((y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]))) / (anchors.length - 1) : .62; wake() }
+    const scroll = () => {
+      const home = document.querySelector('.network-opening')
+      const work = document.querySelector('#work')
+      const contact = document.querySelector('#contact')
+      captions = [document.querySelector('.topology-chapter h2'), document.querySelector('.landscape-chapter h2')]
+      const workY = work?.offsetTop || innerHeight * 3.2
+      targetProgress = home ? (scrollY < workY ? .73 * clamp(scrollY / workY) : .73 + .27 * clamp((scrollY - workY) / Math.max(innerHeight, (contact?.offsetTop || document.body.scrollHeight) - workY))) : .77
+      const projects = document.querySelectorAll('.concept-project')
+      if (projects.length === 2) targetFocus = projects[1].getBoundingClientRect().top < innerHeight * .62 ? 1 : 0
+      wake()
+    }
     const move = e => { pointer.x = e.clientX; pointer.y = e.clientY; wake() }
     const leave = () => { pointer.x = pointer.y = -1000 }
-    const click = () => { impulse = 1; wake() }
+    const click = e => { if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; impulse = 1; wake() }
     const disturb = event => {
       const { x, y } = event.detail || {}
       if (Number.isFinite(x) && Number.isFinite(y)) {
@@ -61,24 +71,32 @@ export default function WorldCanvas() {
       impulse = .65
       wake()
     }
-    const updateMotion = () => { wake() }
+    const updateMotion = () => { previousCaptionProgress = -1; wake() }
     function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
       const moving = !media.matches && !stopped
       if (moving) elapsed += Math.min((now - (last || now)) / 1000, .04)
-      const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? .94 : 0
+      const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? Math.exp(-dt * 3.7) : 0
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
+      projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
       const p = media.matches ? 0 : progress
-      const scatter = smooth(.03, .2, p) * (1 - smooth(.26, .42, p))
-      const topo = smooth(.24, .43, p) * (1 - smooth(.48, .67, p))
-      const landscape = smooth(.47, .67, p) * (1 - smooth(.7, .93, p))
+      const scatter = smooth(.025, .2, p) * (1 - smooth(.26, .4, p))
+      const topo = smooth(.2, .34, p) * (1 - smooth(.42, .56, p))
+      const landscape = smooth(.4, .57, p) * (1 - smooth(.69, .82, p))
       const blend = clamp(scatter + topo + landscape)
-      for (const [selector, strength] of [['.topology-chapter',topo],['.landscape-chapter',landscape]]) {
-        const caption = document.querySelector(selector)?.querySelector('h2')
-        if (caption) { caption.style.opacity = String(media.matches ? 1 : clamp(strength * 1.7)); caption.style.transform = `translateY(${(1 - (media.matches ? 1 : strength)) * 16}px)` }
+      if (Math.abs(previousCaptionProgress - p) > .01 || previousCaptionProgress < 0) {
+        for (const [caption, strength] of [[captions[0],topo],[captions[1],landscape]]) {
+          if (caption) {
+            const opacity = String(media.matches ? 1 : clamp(strength * 1.7))
+            caption.style.opacity = opacity
+            caption.style.transform = `translateY(${(1 - (media.matches ? 1 : strength)) * 16}px)`
+            if (caption.nextElementSibling?.tagName === 'P') caption.nextElementSibling.style.opacity = opacity
+          }
+        }
+        previousCaptionProgress = p
       }
-      const scale = Math.min(w * .68, h * 1.12)
+      const scale = w < 760 ? Math.min(w * 1.35, h * .95) : Math.min(w * .68, h * 1.12)
       const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(3500, pts.length) : pts.length
       let baseCount = 0, accentCount = 0
       for (let i = 0; i < count; i++) {
@@ -87,10 +105,12 @@ export default function WorldCanvas() {
         const sx = .5 + (q.fx - .5) * 1.55 + Math.sin(q.fy * 19 + elapsed * .24) * .017, sy = .5 + (q.fy - .5) * 1.8 + Math.cos(q.fx * 17 + elapsed * .2) * .017
         const depth = .45 + q.lane * .28
         const waveX = q.fx, waveY = .53 + depth * .17 * Math.sin(q.fx * (10 + q.lane * 2) + elapsed * (.2 + q.lane * .1)) + (q.fy - .5) * (.12 + q.lane * .11)
-        const tx = mix(mix(sx, q.nx, topo / Math.max(.001, scatter + topo)), waveX, landscape)
-        const ty = mix(mix(sy, q.ny, topo / Math.max(.001, scatter + topo)), waveY, landscape)
-        let x = mix(.52 + (q.gx - .5) * scale / w, tx, Math.max(stagger * scatter, topo, landscape)) * w
-        let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape)) * h
+        const workMix = smooth(.69, .82, p)
+        const streamY = .18 + (i % 36) / 36 * .65 + Math.sin(q.fx * 8 + elapsed * .7 + q.phase * 5) * .007
+        const tx = mix(mix(mix(sx, q.nx, topo / Math.max(.001, scatter + topo)), waveX, landscape), mix(.58 + q.fx * .48, .55 + (q.nx - .5) * .65, projectFocus), workMix)
+        const ty = mix(mix(mix(sy, q.ny, topo / Math.max(.001, scatter + topo)), waveY, landscape), mix(streamY, q.ny, projectFocus), workMix)
+        let x = mix(.52 + (q.gx - .5) * scale / w, tx, Math.max(stagger * scatter, topo, landscape, workMix)) * w
+        let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape, workMix)) * h
         x += Math.sin(theta + elapsed * 2) * impulse * 35 * q.phase
         y += Math.cos(theta + elapsed * 2) * impulse * 35 * q.phase
         const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy)
@@ -98,7 +118,8 @@ export default function WorldCanvas() {
         const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
-        particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * (p > .9 ? .24 : p > .55 ? .44 : 1)
+        const ambient = mix(1, .18, smooth(.62, .78, p)) * mix(1, .6, smooth(.89, 1, p))
+        particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
         else baseParticles[baseCount++] = i
       }
