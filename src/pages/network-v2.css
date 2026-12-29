@@ -375,3 +375,7 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
   @keyframes packet-scan { from { top: 0; opacity: .7; } to { top: 100%; opacity: 0; } }
 }
 .it-chapter, .ot-chapter { min-height: 70svh; height: auto; padding-block: clamp(96px, 16vh, 180px); }
+.mixed-headline .voice-serif { font: italic 400 .96em "IBM Plex Serif", Georgia, serif; }
+.mixed-headline .voice-mono { font: 400 .76em var(--font-mono); letter-spacing: -.075em; overflow-wrap: anywhere; }
+.mixed-headline .voice-sans { font: 400 .83em var(--font-body); }
+.network-v2 .mixed-headline.mixed-sans-base { font-family: var(--font-body); }
