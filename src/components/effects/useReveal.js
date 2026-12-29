@@ -19,7 +19,7 @@ export function useReveal(scope) {
   if (hero && !sessionStorage.getItem('portfolio-intro-seen')) {
     sessionStorage.setItem('portfolio-intro-seen', '1')
     context.add(() => {
-      intro = gsap.timeline({ delay: .18 })
+      intro = gsap.timeline({ delay: .55 })
       const name = hero.querySelector('h1')
       intro.fromTo(name, { scale: .92, opacity: 0 }, { scale: 1, opacity: 1, duration: .48, ease: 'back.out(1.6)', clearProps: 'opacity,transform' })
       intro.fromTo(hero.querySelectorAll('.opening-identity p, .opening-location, .opening-actions'),

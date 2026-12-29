@@ -50,6 +50,8 @@ export default function WorldCanvas() {
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
     let onHome = false
     let velocity = 0
+    let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
+    const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
     let anchors = [[0, 0], [1, 1]], otY = Infinity
     const pointer = { x: -1000, y: -1000 }
     const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
@@ -62,12 +64,13 @@ export default function WorldCanvas() {
         return section ? section.getBoundingClientRect().top + scrollY : Infinity
       }
       otY = offset('ot')
-      anchors = [[0, 0], ...Object.entries({ skills: .08, about: .16, it: .37, work: .62, ot: .79, research: .94, contact: 1 })
+      anchors = [[0, 0], ...Object.entries({ descent: .08, skills: .24, about: .29, it: .37, work: .62, ot: .79, research: .94, contact: 1 })
         .map(([id, phase]) => [offset(id), phase]).filter(([y]) => Number.isFinite(y))]
       scroll()
       if (changedPage) progress = targetProgress
     }
     const scroll = () => {
+      if (scrollY > 10 && intro < 1) skipIntro()
       let segment = 0
       while (segment < anchors.length - 2 && scrollY > anchors[segment + 1][0]) segment++
       targetProgress = onHome && anchors.length > 1 ? mix(anchors[segment][1], anchors[segment + 1][1], clamp((scrollY - anchors[segment][0]) / Math.max(1, anchors[segment + 1][0] - anchors[segment][0]))) : .22 + .48 * clamp(scrollY / Math.max(innerHeight, document.documentElement.scrollHeight - innerHeight))
@@ -76,7 +79,7 @@ export default function WorldCanvas() {
     }
     const move = e => { if (e.pointerType === 'touch' || media.matches) return; pointer.x = e.clientX; pointer.y = e.clientY; wake() }
     const leave = () => { pointer.x = pointer.y = -1000 }
-    const click = e => { if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; impulse = 1; wake() }
+    const click = e => { skipIntro(); if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; impulse = 1; wake() }
     const disturb = event => {
       const { x, y } = event.detail || {}
       if (Number.isFinite(x) && Number.isFinite(y)) {
@@ -90,6 +93,7 @@ export default function WorldCanvas() {
     function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
+      if (intro < 1 && onHome) { intro = Math.min(1, intro + (last ? (now - last) / 620 : 0)); if (intro === 1) skipIntro() }
       const moving = !media.matches && !stopped
       if (moving) elapsed += Math.min((now - (last || now)) / 1000, .04)
       const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? Math.exp(-dt * 3.7) : 0
@@ -105,7 +109,7 @@ export default function WorldCanvas() {
       const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
       const tunnel = moving ? (onHome ? smooth(.10, .30, p) * (1 - smooth(.8, .97, p)) : .45) : 0
       const reassemble = onHome ? smooth(.91, 1, p) : 0
-      const skillsFade = smooth(.035, .075, progress) * (1 - smooth(.16, .3, progress))
+      const skillsFade = smooth(.18, .24, progress) * (1 - smooth(.27, .35, progress))
       const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, 3.5, reassemble)
       let baseCount = 0, accentCount = 0
       for (let i = 0; i < count; i++) {
@@ -167,13 +171,13 @@ export default function WorldCanvas() {
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else { cancelAnimationFrame(frame); frame = 0 } }); io.observe(section)
     window.addEventListener('pointermove', move); window.addEventListener('pointerleave', leave); window.addEventListener('click', click)
     window.addEventListener('portfolio:particle-disturbance', disturb)
-    window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
+    window.addEventListener('keydown', skipIntro); window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
     const routeObserver = new MutationObserver(measure)
     const main = document.getElementById('main')
     if (main) { routeObserver.observe(main, { childList: true, subtree: true }); observer.observe(main) }
     resize(); measure(); updateMotion(); prepareGlyph()
     document.fonts.ready.then(() => { if (!stopped) measure() })
-    return () => { stopped = true; routeObserver.disconnect(); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
+    return () => { stopped = true; routeObserver.disconnect(); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('keydown', skipIntro); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
   }, [])
   return <div ref={scene} className="world-canvas" aria-hidden="true"><canvas ref={canvas} /></div>
 }
