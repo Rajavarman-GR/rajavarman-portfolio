@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
+import { animateRoute } from './archiveMotion'
 import { articles } from '../../data/articles'
 import { projects } from '../../data/projects'
 
@@ -6,15 +7,11 @@ const titles = { '/': '', '/research':'Research areas', '/community':'Community'
 
 /** Update public metadata when the displayed route commits. */
 export default function RouteEffects({pathname}) {
-  useEffect(() => {
-    let active = true
-    let dispose
+  useLayoutEffect(() => {
     const scope = document.querySelector('.route-surface')
-    if (scope && pathname !== '/recruiter' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      import('./archiveMotion').then(({animateRoute}) => {
-        if (active) dispose = animateRoute(scope, pathname)
-      }).catch(() => { /* Static content remains available if motion cannot load. */ })
-    }
+    if (scope && pathname !== '/recruiter') return animateRoute(scope)
+  }, [pathname])
+  useEffect(() => {
     const path = pathname.replace(/(.)\/$/, '$1')
     const project = projects.find((item) => path === `/projects/${item.slug}`)
     const article = articles.find(item => path === `/insights/${item.slug}`)
@@ -27,7 +24,6 @@ export default function RouteEffects({pathname}) {
     for(const [selector,value] of [['name="description"',description],['property="og:description"',description],['property="og:url"',url],['property="og:title"',document.title],['name="twitter:title"',document.title],['name="twitter:description"',description]]){
       document.querySelector('meta['+selector+']')?.setAttribute('content', value)
     }
-    return () => {active=false;dispose?.()}
   }, [pathname])
 
   return null
