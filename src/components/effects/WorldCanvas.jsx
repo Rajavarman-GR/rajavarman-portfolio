@@ -57,6 +57,8 @@ export default function WorldCanvas() {
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
     let anchors = [[0, 0], [1, 1]], otY = Infinity
     const pointer = { x: -1000, y: -1000 }
+    let rippleX = 0, rippleY = 0, rippleAge = 1
+    const ripple = (x, y) => { rippleX = x; rippleY = y; rippleAge = 0 }
     const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
     const measure = () => {
       const nextHome = Boolean(document.getElementById('skills'))
@@ -82,7 +84,7 @@ export default function WorldCanvas() {
     }
     const move = e => { if (e.pointerType === 'touch' || media.matches) return; pointer.x = e.clientX; pointer.y = e.clientY; wake() }
     const leave = () => { pointer.x = pointer.y = -1000 }
-    const click = e => { skipIntro(); if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; impulse = 1; wake() }
+    const click = e => { skipIntro(); if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; ripple(e.clientX, e.clientY); wake() }
     const disturb = event => {
       const { x, y } = event.detail || {}
       if (Number.isFinite(x) && Number.isFinite(y)) {
@@ -103,6 +105,7 @@ export default function WorldCanvas() {
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
       velocity = mix(velocity, Math.min(1, Math.abs(targetProgress - progress) * 14), 1 - Math.exp(-dt * 7))
+      rippleAge = Math.min(1, rippleAge + dt * 1.8)
       warp *= moving ? Math.exp(-dt * 5) : 0
       const descentLight = moving && onHome ? smooth(.065, .09, progress) * (1 - smooth(.19, .225, progress)) * .34 : 0
       const opacity = Math.round(100 * ((onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22) + descentLight)) / 100
@@ -147,6 +150,13 @@ export default function WorldCanvas() {
         y += Math.cos(theta + elapsed * 2) * impulse * 35 * q.phase
         const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy)
         if (moving && distance < 100) { const force = (1 - distance / 100) ** 2 * 22; x += dx / (distance || 1) * force; y += dy / (distance || 1) * force }
+        if (moving && rippleAge < 1) {
+          const rx = x - rippleX, ry = y - rippleY
+          const distance = Math.hypot(rx, ry)
+          const wave = Math.max(0, 1 - Math.abs(distance - rippleAge * 280) / 45) * (1 - rippleAge) * 28
+          x += rx / Math.max(1, distance) * wave
+          y += ry / Math.max(1, distance) * wave
+        }
         const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
