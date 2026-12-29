@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { projectTunnel } from './tunnel'
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
 const mix = (a, b, t) => a + (b - a) * t
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t) }
-const COUNT = 9500
+const COUNT = 8000
 const nodes = [
   ...[[.28,.48],[.72,.48],[.5,.22]].flatMap(([cx,cy], region) =>
     Array.from({ length: 12 }, (_, i) => [cx + Math.cos(i * Math.PI / 6) * (region === 2 ? .105 : .12), cy + Math.sin(i * Math.PI / 6) * .16, region])),
@@ -47,6 +48,7 @@ export default function WorldCanvas() {
     const accentParticles = new Uint16Array(COUNT)
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
     let onHome = false
+    let velocity = 0
     let anchors = [[0, 0], [1, 1]], otY = Infinity
     const pointer = { x: -1000, y: -1000 }
     const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
@@ -92,13 +94,18 @@ export default function WorldCanvas() {
       const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? Math.exp(-dt * 3.7) : 0
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
+      velocity = mix(velocity, Math.min(1, Math.abs(targetProgress - progress) * 14), 1 - Math.exp(-dt * 7))
       const p = media.matches && onHome ? 0 : progress
       const scatter = smooth(.08, .25, p) * (1 - smooth(.35, .52, p))
       const topo = smooth(.25, .42, p) * (1 - smooth(.53, .7, p)) + smooth(.74, .86, p) * (1 - smooth(.94, 1, p))
       const landscape = smooth(.4, .56, p) * (1 - smooth(.71, .83, p))
       const blend = clamp(scatter + topo + landscape)
       const scale = w < 760 ? Math.min(w * 1.35, h * .95) : Math.min(w * .68, h * 1.12)
-      const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(3500, pts.length) : pts.length
+      const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
+      const tunnel = moving && onHome ? smooth(.13, .32, p) * (1 - smooth(.76, .98, p)) : 0
+      const reassemble = onHome ? smooth(.91, 1, p) : 0
+      const skillsFade = smooth(.035, .075, progress) * (1 - smooth(.16, .3, progress))
+      const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, .6, smooth(.92, 1, p))
       let baseCount = 0, accentCount = 0
       for (let i = 0; i < count; i++) {
         const q = pts[i], theta = q.fx * Math.PI * 12
@@ -112,6 +119,9 @@ export default function WorldCanvas() {
         const ty = mix(mix(mix(sy, q.ny, topo / Math.max(.001, scatter + topo)), waveY, landscape), mix(streamY, q.ny, projectFocus), workMix)
         let x = mix(.52 + (q.gx - .5) * scale / w, tx, Math.max(stagger * scatter, topo, landscape, workMix)) * w
         let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape, workMix)) * h
+        const portal = projectTunnel(q, p, elapsed, w, h)
+        x = mix(mix(x, portal.x, tunnel), w * .52 + (q.gx - .5) * scale, reassemble)
+        y = mix(mix(y, portal.y, tunnel), h * .5 + (q.gy - .5) * scale * .85, reassemble)
         x += Math.sin(theta + elapsed * 2) * impulse * 35 * q.phase
         y += Math.cos(theta + elapsed * 2) * impulse * 35 * q.phase
         const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy)
@@ -119,8 +129,6 @@ export default function WorldCanvas() {
         const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
-        const skillsFade = smooth(.035, .075, progress) * (1 - smooth(.16, .3, progress))
-        const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, .6, smooth(.92, 1, p))
         particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
@@ -130,17 +138,17 @@ export default function WorldCanvas() {
       for (let i = 0; i < baseCount; i++) {
         const index = baseParticles[i]
         ctx.globalAlpha = particleAlpha[index]
-        ctx.fillRect(particleX[index], particleY[index], particleSize[index], particleSize[index])
+        ctx.fillRect(particleX[index], particleY[index], particleSize[index] * (1 + 6 * tunnel * velocity), particleSize[index])
       }
       ctx.fillStyle = '#B7CDB0'
       for (let i = 0; i < accentCount; i++) {
         const index = accentParticles[i]
         ctx.globalAlpha = particleAlpha[index]
         const radius = particleSize[index]
-        ctx.fillRect(particleX[index], particleY[index], radius, radius)
+        ctx.fillRect(particleX[index], particleY[index], radius * (1 + 6 * tunnel * velocity), radius)
       }
       ctx.globalAlpha = 1
-      if (topo > .1 && !media.matches) {
+      if (topo > .1 && !media.matches && tunnel < .7) {
         ctx.lineWidth = 1
         for (let i = 0; i < links.length; i++) {
           const l = links[i], failover = i === links.length - 2 && elapsed % 12 > 6
