@@ -72,7 +72,8 @@ export default function PageTransition({ children }) {
       return
     }
     changeStage('fade-out')
-    timers.current.push(setTimeout(commit, 280))
+    window.dispatchEvent(new Event("portfolio:route-warp"))
+    commit()
   }, [next])
 
   const ready = useCallback((location) => {
@@ -94,7 +95,7 @@ export default function PageTransition({ children }) {
       document.getElementById('main')?.focus({ preventScroll: true })
     if (stage.current === 'fade-out') {
       changeStage('fade-in')
-      timers.current.push(setTimeout(() => changeStage('idle'), 420))
+      timers.current.push(setTimeout(() => changeStage('idle'), 720))
     }
   }, [action])
 

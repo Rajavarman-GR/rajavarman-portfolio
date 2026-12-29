@@ -1,4 +1,4 @@
-import PacketDissector from '../components/interactions/PacketDissector'
+import PacketJourney from '../components/interactions/PacketJourney'
 import { Link, useParams } from 'react-router'
 import { projects } from '../data/projects'
 import ProjectDemo from '../components/interactions/ProjectDemo'
@@ -19,8 +19,8 @@ export default function ProjectDetail() {
         <div><p>{project.description}</p><a href={project.githubUrl} target="_blank" rel="noreferrer">Explore source code ↗</a></div>
       </div>
     </header>
-    <div className="case-media">
-      {slug === 'network-packet-sniffer' ? <PacketDissector /> : project.images.map(image => <figure key={image.src}>
+    <div className="case-media" id={slug === 'network-packet-sniffer' ? 'architecture' : 'topology'}>
+      {slug === 'network-packet-sniffer' ? <PacketJourney /> : project.images.map(image => <figure key={image.src}>
         <a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full-size diagram: ${project.title}`}>
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" />
         </a>
@@ -36,15 +36,16 @@ export default function ProjectDetail() {
         <dt>The result</dt><dd>{project.result}</dd>
       </dl></div>
     </section>
-    <section id="architecture" className="case-chapter">
+    {slug !== 'network-packet-sniffer' && <section id="architecture" className="case-chapter">
       <h2>Inside the system.</h2>
       <div className="case-prose"><p>{slug === 'network-packet-sniffer' ? 'Separating capture from protocol decoding lets each workspace inspect the same retained packet window. The optional classifier uses its own feature schema.' : 'Separate namespaces make each zone inspectable on one machine. The two WAN paths let the controller change routes independently of the default-deny policy between IT and OT.'}</p>
         <ul className="case-architecture">{details.architecture.map(item => <li key={item}>{item}</li>)}</ul>
       </div>
     </section>
+    }
     <div className="case-experiment"><ProjectDemo slug={slug} /></div>
     <section className="case-chapter">
-      <h2>Implementation.</h2><div className="case-prose"><ul className="case-architecture">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul><p>{details.roleRelevance}</p></div>
+      <h2>Implementation.</h2><div className="case-prose"><ul className="case-architecture">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
     </section>
     <section id="validation" className="case-chapter">
       <h2>Evidence & boundaries.</h2><div className="case-prose"><ul className="case-architecture">{details.validation.map(item => <li key={item}>{item}</li>)}</ul><h3>Technical limitations</h3><p>{details.scopeNote}</p></div>

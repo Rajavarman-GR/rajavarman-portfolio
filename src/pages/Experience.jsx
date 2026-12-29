@@ -1,4 +1,3 @@
-import SignalField from '../components/effects/SignalField'
 import { profile } from '../data/profile'
 import { ArrowUpRight, BriefcaseBusiness, GraduationCap } from 'lucide-react'
 import { leadershipExperience, professionalExperience } from '../data/experience'
@@ -27,7 +26,7 @@ function ExperienceCard({ item }) {
 export default function Experience() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-      <Reveal className="max-w-3xl"><aside className="archive-vignette" aria-hidden="true"><SignalField variant={5} /></aside>
+      <Reveal className="max-w-3xl">
         <h1 className="mt-6 font-display text-5xl leading-tight md:text-7xl">Experience</h1>
         <p className="mt-8 max-w-2xl leading-8 text-muted">Final-year {profile.degree} student specialising in {profile.specialisation}; expected graduation {profile.graduation}.</p>
       </Reveal>

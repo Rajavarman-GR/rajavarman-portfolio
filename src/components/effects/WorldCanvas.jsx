@@ -5,7 +5,7 @@ import { projectTunnel } from './tunnel'
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
 const mix = (a, b, t) => a + (b - a) * t
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t) }
-const COUNT = 8000
+const COUNT = 6500
 const nodes = [
   ...[[.28,.48],[.72,.48],[.5,.22]].flatMap(([cx,cy], region) =>
     Array.from({ length: 12 }, (_, i) => [cx + Math.cos(i * Math.PI / 6) * (region === 2 ? .105 : .12), cy + Math.sin(i * Math.PI / 6) * .16, region])),
@@ -50,12 +50,18 @@ export default function WorldCanvas() {
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
     let onHome = false
     let velocity = 0
+    let warpStarted = -Infinity
+    const startWarp = () => { warpStarted = performance.now(); wake() }
     let previousOpacity = -1
     let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
     let anchors = [[0, 0], [1, 1]], otY = Infinity
+    const streakSeeds = Array.from({ length: 96 }, (_, i) => ({ fx: rand(i * 3), fy: rand(i * 7), phase: rand(i * 11) }))
+    const projection = { x: 0, y: 0 }
     const pointer = { x: -1000, y: -1000 }
-    const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
+    let rippleX = 0, rippleY = 0, rippleAge = 1
+    const ripple = (x, y) => { rippleX = x; rippleY = y; rippleAge = 0 }
+    const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.25); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
     const measure = () => {
       const nextHome = Boolean(document.getElementById('skills'))
       const changedPage = nextHome !== onHome
@@ -80,7 +86,7 @@ export default function WorldCanvas() {
     }
     const move = e => { if (e.pointerType === 'touch' || media.matches) return; pointer.x = e.clientX; pointer.y = e.clientY; wake() }
     const leave = () => { pointer.x = pointer.y = -1000 }
-    const click = e => { skipIntro(); if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; impulse = 1; wake() }
+    const click = e => { skipIntro(); if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; ripple(e.clientX, e.clientY); wake() }
     const disturb = event => {
       const { x, y } = event.detail || {}
       if (Number.isFinite(x) && Number.isFinite(y)) {
@@ -94,14 +100,18 @@ export default function WorldCanvas() {
     function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
-      if (intro < 1 && onHome) { intro = Math.min(1, intro + (last ? (now - last) / 620 : 0)); if (intro === 1) skipIntro() }
+      if (intro < 1 && onHome && pts.length) { intro = Math.min(1, intro + (last ? (now - last) / 690 : 0)); if (intro === 1) skipIntro() }
       const moving = !media.matches && !stopped
       if (moving) elapsed += Math.min((now - (last || now)) / 1000, .04)
       const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? Math.exp(-dt * 3.7) : 0
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
       velocity = mix(velocity, Math.min(1, Math.abs(targetProgress - progress) * 14), 1 - Math.exp(-dt * 7))
-      const opacity = Math.round(100 * (onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22)) / 100
+      rippleAge = Math.min(1, rippleAge + dt * 1.8)
+      const warpPhase = clamp((now - warpStarted) / 720)
+      const warp = moving ? smooth(0, .18, warpPhase) * (1 - smooth(.18, 1, warpPhase)) : 0
+      const descentLight = moving && onHome ? smooth(.065, .09, progress) * (1 - smooth(.19, .225, progress)) * .34 : 0
+      const opacity = Math.round(100 * ((onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22) + descentLight)) / 100
       if (opacity !== previousOpacity) {
         surface.style.opacity = String(opacity)
         previousOpacity = opacity
@@ -112,11 +122,19 @@ export default function WorldCanvas() {
       const landscape = smooth(.4, .56, p) * (1 - smooth(.71, .83, p))
       const blend = clamp(scatter + topo + landscape)
       const scale = w < 760 ? Math.min(w * 1.35, h * .95) : Math.min(w * .68, h * 1.12)
-      const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
-      const tunnel = moving ? (onHome ? smooth(.10, .30, p) * (1 - smooth(.8, .97, p)) : .45) : 0
-      const reassemble = onHome ? smooth(.91, 1, p) : 0
+      const mobile = w < 760 || (navigator.hardwareConcurrency || 8) <= 4
+      const particleLimit = moving && velocity > .035 ? (mobile ? 1150 : 1650) : (mobile ? 1800 : 3200)
+      const count = Math.min(particleLimit, pts.length)
+      const travel = (onHome ? targetProgress : p) + warp * .13
+      const tunnel = moving ? (onHome ? .25 + .75 * smooth(.025, .22, travel) : .45) : 0
+      const portalMix = tunnel * smooth(.005, .17, travel) * (1 - .82 * smooth(.87, 1, travel))
+      const reassemble = onHome ? smooth(.90, .995, targetProgress) : 0
       const skillsFade = smooth(.18, .24, progress) * (1 - smooth(.27, .35, progress))
       const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, 3.5, reassemble)
+      const tunnelSize = Math.min(w, h)
+      const tunnelX = w * (.52 + Math.sin(travel * 9) * .075)
+      const tunnelY = h * (.47 + Math.cos(travel * 7) * .045)
+      const workMix = smooth(.49, .66, p)
       let baseCount = 0, accentCount = 0
       for (let i = 0; i < count; i++) {
         const q = pts[i], theta = q.fx * Math.PI * 12
@@ -124,24 +142,41 @@ export default function WorldCanvas() {
         const sx = .5 + (q.fx - .5) * 1.55 + Math.sin(q.fy * 19 + elapsed * .24) * .017, sy = .5 + (q.fy - .5) * 1.8 + Math.cos(q.fx * 17 + elapsed * .2) * .017
         const depth = .45 + q.lane * .28
         const waveX = q.fx, waveY = .53 + depth * .17 * Math.sin(q.fx * (10 + q.lane * 2) + elapsed * (.2 + q.lane * .1)) + (q.fy - .5) * (.12 + q.lane * .11)
-        const workMix = smooth(.49, .66, p)
         const streamY = .18 + (i % 36) / 36 * .65 + Math.sin(q.fx * 8 + elapsed * .7 + q.phase * 5) * .007
         const tx = mix(mix(mix(sx, q.nx, topo / Math.max(.001, scatter + topo)), waveX, landscape), mix(.58 + q.fx * .48, .55 + (q.nx - .5) * .65, projectFocus), workMix)
         const ty = mix(mix(mix(sy, q.ny, topo / Math.max(.001, scatter + topo)), waveY, landscape), mix(streamY, q.ny, projectFocus), workMix)
         let x = mix(.52 + (q.gx - .5) * scale / w, tx, Math.max(stagger * scatter, topo, landscape, workMix)) * w
         let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape, workMix)) * h
-        const portal = projectTunnel(q, p, elapsed, w, h)
-        x = mix(mix(x, portal.x, tunnel), w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
-        y = mix(mix(y, portal.y, tunnel), h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
+        if (intro < 1 && moving && onHome && p < .02) {
+          const arrival = smooth(0, 1, intro)
+          const entry = projectTunnel(q, 0, w * .52, h * .47, tunnelSize, projection)
+          x = mix(w * .52 + (entry.x - w * .52) * (.24 + intro), x, arrival)
+          y = mix(h * .47 + (entry.y - h * .47) * (.24 + intro), y, arrival)
+        }
+        if (portalMix > .001) {
+          const portal = projectTunnel(q, travel, tunnelX, tunnelY, tunnelSize, projection)
+          x = mix(x, portal.x, portalMix)
+          y = mix(y, portal.y, portalMix)
+        }
+        x = mix(x, w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
+        y = mix(y, h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
         x += Math.sin(theta + elapsed * 2) * impulse * 35 * q.phase
         y += Math.cos(theta + elapsed * 2) * impulse * 35 * q.phase
         const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy)
         if (moving && distance < 100) { const force = (1 - distance / 100) ** 2 * 22; x += dx / (distance || 1) * force; y += dy / (distance || 1) * force }
-        const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
+        if (moving && rippleAge < 1) {
+          const rx = x - rippleX, ry = y - rippleY
+          const distance = Math.hypot(rx, ry)
+          const wave = Math.max(0, 1 - Math.abs(distance - rippleAge * 280) / 45) * (1 - rippleAge) * 28
+          x += rx / Math.max(1, distance) * wave
+          y += ry / Math.max(1, distance) * wave
+        }
+        const shimmer = moving ? .82 + .18 * Math.sin(elapsed * 1.4 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
         const lit = moving && distance < 160 ? .28 * (1 - distance / 160) : 0
         particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient * (1 + .32 * tunnel) + lit
+        if (onHome && intro < 1) particleAlpha[i] *= smooth(0, .28, intro)
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
         else baseParticles[baseCount++] = i
@@ -150,25 +185,38 @@ export default function WorldCanvas() {
       for (let i = 0; i < baseCount; i++) {
         const index = baseParticles[i]
         ctx.globalAlpha = particleAlpha[index]
-        ctx.fillRect(particleX[index], particleY[index], particleSize[index] * (1 + 6 * tunnel * velocity), particleSize[index])
+        ctx.fillRect(particleX[index], particleY[index], particleSize[index] * (1 + 6 * tunnel * Math.max(velocity, warp)), particleSize[index])
       }
       ctx.fillStyle = '#B7CDB0'
       for (let i = 0; i < accentCount; i++) {
         const index = accentParticles[i]
         ctx.globalAlpha = particleAlpha[index]
         const radius = particleSize[index]
-        ctx.fillRect(particleX[index], particleY[index], radius * (1 + 6 * tunnel * velocity), radius)
+        ctx.fillRect(particleX[index], particleY[index], radius * (1 + 6 * tunnel * Math.max(velocity, warp)), radius)
       }
       ctx.globalAlpha = 1
       if (tunnel > .02) {
-        for (let ring = 0; ring < 8; ring++) {
-          const depth = .26 + ((ring / 8 - p * 2.4 + 3) % 1) * 2.5
-          const radius = Math.min(w, h) * .25 / depth
-          ctx.strokeStyle = 'rgba(183,205,176,' + tunnel * .75 + ')'
-          ctx.beginPath()
-          ctx.arc(w * .52 + Math.sin(elapsed * .21) * w * .025, h * .47 + Math.cos(elapsed * .17) * h * .022, radius, 0, Math.PI * 2)
-          ctx.stroke()
+        const streak = .028 + velocity * .23 + warp * .3
+        ctx.beginPath()
+        for (let i = 0; i < 10; i++) {
+          const z = .27 + ((i / 10 - travel * 4 + 5) % 1) * 2.4
+          const radius = tunnelSize * .37 / z
+          ctx.moveTo(tunnelX + radius, tunnelY)
+          ctx.arc(tunnelX, tunnelY, radius, 0, Math.PI * 2)
         }
+        ctx.strokeStyle = '#739ca8'
+        ctx.globalAlpha = tunnel * .66
+        ctx.stroke()
+        ctx.beginPath()
+        for (const point of streakSeeds) {
+          const ray = projectTunnel(point, travel, tunnelX, tunnelY, tunnelSize, projection)
+          ctx.moveTo(ray.x, ray.y)
+          ctx.lineTo(ray.x + (ray.x - tunnelX) * streak, ray.y + (ray.y - tunnelY) * streak)
+        }
+        ctx.strokeStyle = '#b7cdb0'
+        ctx.globalAlpha = tunnel * .68
+        ctx.stroke()
+        ctx.globalAlpha = 1
       }
       if (moving && onHome && p > .09 && p < .94 && (p < .31 || p > .75)) drawSecurityArt(ctx, w, h, p, elapsed, pointer)
       if (moving && visible && !document.hidden) frame = requestAnimationFrame(draw)
@@ -178,12 +226,14 @@ export default function WorldCanvas() {
     window.addEventListener('pointermove', move); window.addEventListener('pointerleave', leave); window.addEventListener('click', click)
     window.addEventListener('portfolio:particle-disturbance', disturb)
     window.addEventListener('keydown', skipIntro); window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
-    const routeObserver = new MutationObserver(measure)
+    const routeObserver = new MutationObserver(records => {
+      if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 && (node.matches('.route-surface, .network-opening, .network-v2') || node.querySelector('.network-opening'))))) measure()
+    })
     const main = document.getElementById('main')
     if (main) { routeObserver.observe(main, { childList: true, subtree: true }); observer.observe(main) }
     resize(); measure(); updateMotion(); prepareGlyph()
     document.fonts.ready.then(() => { if (!stopped) measure() })
-    return () => { stopped = true; routeObserver.disconnect(); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('keydown', skipIntro); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
+    return () => { stopped = true; routeObserver.disconnect(); window.removeEventListener('portfolio:route-warp', startWarp); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('keydown', skipIntro); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
   }, [])
   return <div ref={scene} className="world-canvas" aria-hidden="true"><canvas ref={canvas} /></div>
 }

@@ -1,6 +1,6 @@
 import MixedHeadline from '../components/MixedHeadline'
-import PacketDissector from '../components/interactions/PacketDissector'
-import { Fragment, useRef } from 'react'
+import PacketJourney from '../components/interactions/PacketJourney'
+import { Fragment, useState } from 'react'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { leadershipExperience, professionalExperience } from '../data/experience'
@@ -35,47 +35,18 @@ function disturbParticles(event) {
   }))
 }
 
-function ProjectDiagram({ project }) {
-  const dialog = useRef(null)
-  const image = project.images[0]
-  const open = () => dialog.current?.showModal()
-
-  return (
-    <>
-      <button
-        className="portfolio-signature-visual"
-        type="button"
-        onClick={open}
-        aria-label={`Open full-size architecture diagram for ${project.title}`}
-      >
-        <img
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          loading="lazy"
-          decoding="async"
-        />
-      </button>
-      <dialog className="diagram-lightbox" ref={dialog} aria-label={`${project.title} diagram`}>
-        <button
-          className="diagram-lightbox-close"
-          type="button"
-          onClick={() => dialog.current?.close()}
-          aria-label="Close diagram"
-        >
-          Close
-        </button>
-        <img src={image.src} alt={image.alt} width={image.width} height={image.height} />
-      </dialog>
-      <figcaption>
-        <span>{image.caption}</span>
-        <button type="button" onClick={open}>
-          Open diagram <ArrowUpRight size={13} />
-        </button>
-      </figcaption>
-    </>
-  )
+function WanPaths() {
+  const [backup, setBackup] = useState(false)
+  return <div className="wan-paths">
+    <p>Illustrative sample</p>
+    <div className="wan-tracks" aria-label="WAN paths">
+      <span data-active={!backup}>WAN1 · Primary</span>
+      <span data-active={backup}>WAN2 · Backup</span>
+    </div>
+    <p aria-live="polite">{backup ? 'WAN2 carries traffic' : 'WAN1 carries traffic'}</p>
+    <button type="button" onClick={() => setBackup(value => !value)}>{backup ? 'Return to WAN1' : 'Show failover to WAN2'}</button>
+    <Link to="/projects/sdwan-it-ot-security-lab#topology">Open diagram in case study <ArrowUpRight size={13} /></Link>
+  </div>
 }
 
 export default function Home() {
@@ -133,7 +104,7 @@ export default function Home() {
 
                 <div className="concept-project-visual">
                   <figure className="concept-project-figure">
-                    {project.slug === 'network-packet-sniffer' ? <PacketDissector /> : <ProjectDiagram project={project} />}
+                    {project.slug === 'network-packet-sniffer' ? <PacketJourney /> : <WanPaths />}
                   </figure>
 
                 </div>

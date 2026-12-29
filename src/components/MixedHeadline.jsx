@@ -12,6 +12,7 @@ const voices = {
 export default function MixedHeadline({ children, ...props }) {
   return <h2 {...props} className={Object.values(voices[children] ?? {}).includes('sans') ? 'mixed-headline mixed-sans-base' : 'mixed-headline'}>{children.split(/(\s+)/).map((word, index) => {
     const face = voices[children]?.[word.replace(/[.]$/, '')]
-    return face ? <span key={index} className={'voice-' + face}>{word}</span> : word
+    if (!word.trim()) return word
+    return <span key={index} data-heading-word className={face ? 'voice-' + face : undefined}>{word}</span>
   })}</h2>
 }
