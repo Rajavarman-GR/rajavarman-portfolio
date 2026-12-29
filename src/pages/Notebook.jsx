@@ -1,4 +1,3 @@
-import SignalField from '../components/effects/SignalField'
 import { profile } from '../data/profile'
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
@@ -27,7 +26,7 @@ function Research() {
   return (
     <>
       <p className="eyebrow">Research areas</p>
-      <h1>Inside the lab.</h1><aside className="archive-vignette" aria-hidden="true"><SignalField variant={7} /></aside>
+      <h1>Inside the lab.</h1>
       <p>
         Architecture, investigation questions and technical boundaries from my
         documented projects.
@@ -88,7 +87,7 @@ function Community() {
   return (
     <>
       <p className="eyebrow">Community & leadership</p>
-      <h1>Learning together.</h1><aside className="archive-vignette" aria-hidden="true"><SignalField variant={8} /></aside>
+      <h1>Learning together.</h1>
       <h2>{club.organization}</h2>
       <p>{club.role} · Student leadership</p>
       <p>{club.description}</p>

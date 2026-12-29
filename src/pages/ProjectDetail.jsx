@@ -44,7 +44,7 @@ export default function ProjectDetail() {
     </section>
     <div className="case-experiment"><ProjectDemo slug={slug} /></div>
     <section className="case-chapter">
-      <h2>Implementation.</h2><div className="case-prose"><ul className="case-architecture">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul><p>{details.roleRelevance}</p></div>
+      <h2>Implementation.</h2><div className="case-prose"><ul className="case-architecture">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
     </section>
     <section id="validation" className="case-chapter">
       <h2>Evidence & boundaries.</h2><div className="case-prose"><ul className="case-architecture">{details.validation.map(item => <li key={item}>{item}</li>)}</ul><h3>Technical limitations</h3><p>{details.scopeNote}</p></div>
