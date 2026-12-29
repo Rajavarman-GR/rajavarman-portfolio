@@ -375,3 +375,26 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
   @keyframes packet-scan { from { top: 0; opacity: .7; } to { top: 100%; opacity: 0; } }
 }
 .it-chapter, .ot-chapter { min-height: 70svh; height: auto; padding-block: clamp(96px, 16vh, 180px); }
+.mixed-headline .voice-serif { font: italic 400 .96em "IBM Plex Serif", Georgia, serif; }
+.mixed-headline .voice-mono { font: 400 .76em var(--font-mono); letter-spacing: -.075em; overflow-wrap: anywhere; }
+.mixed-headline .voice-sans { font: 400 .83em var(--font-body); }
+.network-v2 .mixed-headline.mixed-sans-base { font-family: var(--font-body); }
+:root { --glow: #4FC3FF; }
+.cursor-glow { pointer-events: none; position: fixed; inset: 0 auto auto 0; width: 420px; height: 420px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgb(79 195 255 / 12%), transparent 70%); }
+.has-custom-cursor.cursor-visible .cursor-glow { opacity: 1; }
+.has-custom-cursor :is(.archive-project, .concept-project, button):hover { border-color: color-mix(in srgb, var(--glow) 38%, var(--line)); }
+@media (prefers-reduced-motion: reduce), (hover: none) { .cursor-glow { display: none; } }
+.skip-work { position: absolute; z-index: 4; left: clamp(24px, 4vw, 64px); top: calc(100svh - 180px); color: var(--sage); font-size: .85rem; }
+.journey-chapter { display: block; position: relative; min-height: 165svh; height: auto; padding: 0; overflow: visible; }
+.journey-sticky { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; justify-items: center; padding: 24px 28px 100px; text-align: center; }
+.journey-sticky > h2 { max-width: 15ch; font: 700 clamp(36px, 7vw, 96px)/.99 var(--font-display); margin: .27em 0; }
+.journey-sticky > p { z-index: 1; }
+.journey-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 61; transform-origin: left; background: var(--glow); animation: journey-progress linear both; animation-timeline: scroll(root block); pointer-events: none; }
+@keyframes journey-progress { from {transform: scaleX(0)} to {transform: scaleX(1)} }
+@supports not (animation-timeline: scroll()) { .journey-progress { display: none; } }
+@media (max-width: 760px) { .journey-chapter { min-height: 130svh; } }
+@media (prefers-reduced-motion: reduce) {
+  .journey-progress { display: none; }
+  .journey-chapter, .journey-sticky { min-height: 0; }
+  .journey-sticky { position: static; padding-block: 60px; }
+}

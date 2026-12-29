@@ -1,3 +1,4 @@
+import MixedHeadline from '../components/MixedHeadline'
 import PacketDissector from '../components/interactions/PacketDissector'
 import { Fragment, useRef } from 'react'
 import { ArrowUpRight, Code2 } from 'lucide-react'
@@ -83,10 +84,13 @@ export default function Home() {
 
   return (
     <div className="portfolio-home concept-home network-v2">
+      <a href="#work" className="skip-work">Skip to work</a>
+      <div className="journey-progress" aria-hidden="true" />
       <section id="home" className="network-opening" aria-labelledby="portfolio-name"><div className="opening-identity"><h1 id="portfolio-name">Rajavarman G.R.</h1><p>Cybersecurity Engineering</p><p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a></p></div><p className="opening-location">Chennai, India<br />Network Security / OT Security<br />Security Engineering</p><div className="opening-actions"><a className="opening-prompt" href="#skills">Scroll to explore ↓</a></div></section>
-      <section id="skills" className="world-skills" aria-labelledby="skills-title"><div className="concept-container"><p className="portfolio-overline">Practice</p><h2 id="skills-title">I study how networks behave.</h2><div className="world-skills-grid"><p>Packet capture<br /><span>Traffic and protocol investigation</span></p><p>Network segmentation<br /><span>IT/OT boundaries and policy</span></p><p>Security engineering<br /><span>Isolated labs and defensive tools</span></p></div></div></section>
-      <section id="about" className="concept-about" aria-labelledby="about-title"><div className="concept-container concept-about-grid"><div><p className="portfolio-overline">About</p><h2 id="about-title">Cybersecurity student in Chennai.</h2></div><div className="concept-about-copy"><p>I’m {profile.name}, a final-year {profile.degree} student specialising in {profile.specialisation} at {profile.institution}.</p><p>I build small tools and isolated labs to study packet flows, segmentation policies, and network controls. My work centres on network defence, security engineering, and IT/OT security.</p><Link className="concept-text-link" to="/about">More about my work <ArrowUpRight size={15} /></Link></div></div></section>
-      <section id="it" className="world-chapter it-chapter" aria-labelledby="it-title"><div className="chapter-visual packet-visual" aria-hidden="true"><span className="packet-lane" /><span className="packet-lane" /><span className="packet-lane" /><span className="packet-node">01</span><span className="packet-node">10</span><span className="packet-node">01</span></div><p className="portfolio-overline">01 / IT · Packet analysis</p><h2 id="it-title">Every packet carries a story.</h2><p>Follow the signal from capture to investigation.</p></section>
+      <section id="descent" className="journey-chapter descent-chapter" aria-labelledby="descent-title"><div className="journey-sticky"><p className="portfolio-overline">Network defence</p><h2 id="descent-title">From packet capture to investigation.</h2></div></section>
+      <section id="skills" className="world-skills" aria-labelledby="skills-title"><div className="concept-container"><p className="portfolio-overline">Practice</p><MixedHeadline id="skills-title">I study how networks behave.</MixedHeadline><div className="world-skills-grid"><p>Packet capture<br /><span>Traffic and protocol investigation</span></p><p>Network segmentation<br /><span>IT/OT boundaries and policy</span></p><p>Security engineering<br /><span>Isolated labs and defensive tools</span></p></div></div></section>
+      <section id="about" className="concept-about" aria-labelledby="about-title"><div className="concept-container concept-about-grid"><div><p className="portfolio-overline">About</p><MixedHeadline id="about-title">Cybersecurity student in Chennai.</MixedHeadline></div><div className="concept-about-copy"><p>I’m {profile.name}, a final-year {profile.degree} student specialising in {profile.specialisation} at {profile.institution}.</p><p>I build small tools and isolated labs to study packet flows, segmentation policies, and network controls. My work centres on network defence, security engineering, and IT/OT security.</p><Link className="concept-text-link" to="/about">More about my work <ArrowUpRight size={15} /></Link></div></div></section>
+      <section id="it" className="world-chapter it-chapter journey-chapter" aria-labelledby="it-title"><div className="journey-sticky"><div className="chapter-visual packet-visual" aria-hidden="true"><span className="packet-lane" /><span className="packet-lane" /><span className="packet-lane" /><span className="packet-node">01</span><span className="packet-node">10</span><span className="packet-node">01</span></div><p className="portfolio-overline">01 / IT · Packet analysis</p><MixedHeadline id="it-title">Every packet carries a story.</MixedHeadline><p>Follow the signal from capture to investigation.</p></div></section>
       <section
         id="work"
         className="concept-work"
@@ -95,7 +99,7 @@ export default function Home() {
         <div className="concept-container">
           <header className="concept-section-heading">
             <div>
-              <h2 id="current-projects-title">Current projects</h2>
+              <MixedHeadline id="current-projects-title">Current projects</MixedHeadline>
             </div>
             <p className="concept-section-note">Simulation, packet analysis, and network defence.</p>
           </header>
@@ -103,7 +107,7 @@ export default function Home() {
           <div className="concept-project-list">
             {featuredProjects.map((project, index) => (
               <Fragment key={project.slug}>
-              {index === 1 && <section id="ot" className="world-chapter ot-chapter" aria-labelledby="ot-title"><div className="chapter-visual industrial-visual" aria-hidden="true"><span className="industrial-node" /><span className="industrial-node" /><span className="industrial-node" /><span className="industrial-path" /><span className="industrial-path" /></div><p className="portfolio-overline">02 / OT · Segmented systems</p><h2 id="ot-title">A boundary is a design decision.</h2><p>From packet visibility to resilient IT/OT paths.</p></section>}
+              {index === 1 && <section id="ot" className="world-chapter ot-chapter journey-chapter" aria-labelledby="ot-title"><div className="journey-sticky"><div className="chapter-visual industrial-visual" aria-hidden="true"><span className="industrial-node" /><span className="industrial-node" /><span className="industrial-node" /><span className="industrial-path" /><span className="industrial-path" /></div><p className="portfolio-overline">02 / OT · Segmented systems</p><MixedHeadline id="ot-title">A boundary is a design decision.</MixedHeadline><p>From packet visibility to resilient IT/OT paths.</p></div></section>}
               <article
                 className={`concept-project${index % 2 ? ' is-reversed' : ''}`}
                 data-project-scene={index === 0 ? 'packet' : 'industrial'}
@@ -146,7 +150,7 @@ export default function Home() {
       <section id="research" className="concept-research" aria-labelledby="research-title">
         <div className="concept-container">
           <header className="concept-section-heading">
-            <h2 id="research-title">Research areas</h2>
+            <MixedHeadline id="research-title">Research areas</MixedHeadline>
           </header>
           <ul className="research-area-index">
             {researchAreas.map((area) => (
@@ -176,7 +180,7 @@ export default function Home() {
           <header className="concept-section-heading">
             <div>
               <p className="portfolio-overline">Experience</p>
-              <h2 id="experience-title">Experience and education.</h2>
+              <MixedHeadline id="experience-title">Experience and education.</MixedHeadline>
             </div>
             <Link className="concept-text-link" to="/experience">
               Full timeline <ArrowUpRight size={15} />
@@ -211,7 +215,7 @@ export default function Home() {
         <div className="concept-container concept-contact-grid">
           <div>
             <p className="portfolio-overline">Contact</p>
-            <h2 id="contact-title">Get in touch.</h2>
+            <MixedHeadline id="contact-title">Get in touch.</MixedHeadline>
           </div>
           <div className="concept-contact-copy">
             <p>
