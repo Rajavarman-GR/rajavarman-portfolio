@@ -50,8 +50,8 @@ export default function WorldCanvas() {
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
     let onHome = false
     let velocity = 0
-    let warp = 0
-    const startWarp = () => { warp = 1; wake() }
+    let warpStarted = -Infinity
+    const startWarp = () => { warpStarted = performance.now(); wake() }
     let previousOpacity = -1
     let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
@@ -108,7 +108,8 @@ export default function WorldCanvas() {
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
       velocity = mix(velocity, Math.min(1, Math.abs(targetProgress - progress) * 14), 1 - Math.exp(-dt * 7))
       rippleAge = Math.min(1, rippleAge + dt * 1.8)
-      warp *= moving ? Math.exp(-dt * 5) : 0
+      const warpPhase = clamp((now - warpStarted) / 720)
+      const warp = moving ? smooth(0, .18, warpPhase) * (1 - smooth(.18, 1, warpPhase)) : 0
       const descentLight = moving && onHome ? smooth(.065, .09, progress) * (1 - smooth(.19, .225, progress)) * .34 : 0
       const opacity = Math.round(100 * ((onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22) + descentLight)) / 100
       if (opacity !== previousOpacity) {
@@ -122,7 +123,7 @@ export default function WorldCanvas() {
       const blend = clamp(scatter + topo + landscape)
       const scale = w < 760 ? Math.min(w * 1.35, h * .95) : Math.min(w * .68, h * 1.12)
       const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
-      const travel = onHome ? targetProgress : p
+      const travel = (onHome ? targetProgress : p) + warp * .13
       const tunnel = moving ? (onHome ? .25 + .75 * smooth(.025, .22, travel) : .45) : 0
       const portalMix = tunnel * smooth(.02, .24, travel) * (1 - .82 * smooth(.87, 1, travel))
       const reassemble = onHome ? smooth(.91, 1, p) : 0
