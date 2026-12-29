@@ -13,8 +13,6 @@ export default function CustomCursor() {
     const preference=()=>{root.classList.toggle('has-custom-cursor',enabled());leave()}
 
 
-    let magnet=null
-    const resetMagnet=()=>{magnet?.style.removeProperty("--mag-x");magnet?.style.removeProperty("--mag-y");magnet=null}
     const move = (event) => {
       if(!enabled() || event.pointerType==='touch') return
       root.classList.add('cursor-visible')
@@ -27,19 +25,11 @@ export default function CustomCursor() {
         ringRef.current.style.transform = `translate3d(${x}, ${y}, 0) translate(-50%, -50%)`
       }
 
-      const target = event.target
-      const button = target.closest?.('.portfolio-intro-actions a')
-      if(button!==magnet){resetMagnet();magnet=button}
-      if(button){
-        const box=button.getBoundingClientRect()
-        button.style.setProperty('--mag-x',((event.clientX-box.left)/box.width-.5)*5+'px')
-        button.style.setProperty('--mag-y',((event.clientY-box.top)/box.height-.5)*5+'px')
-      }
       const interactive = event.target?.closest?.('a, button, [role="button"], input, textarea, select, summary')
       root.classList.toggle('cursor-on-interactive', Boolean(interactive))
     }
 
-    const leave = () => {resetMagnet();root.classList.remove('cursor-on-interactive', 'cursor-visible','cursor-pressed')}
+    const leave = () => {root.classList.remove('cursor-on-interactive', 'cursor-visible','cursor-pressed')}
     const down = () => enabled() && root.classList.add('cursor-pressed')
     const up = () => root.classList.remove('cursor-pressed')
 
@@ -54,7 +44,6 @@ export default function CustomCursor() {
     document.addEventListener('pointerleave', leave)
 
     return () => {
-      resetMagnet()
       finePointer.removeEventListener('change',preference)
       reducedMotion.removeEventListener('change',preference)
       window.removeEventListener('blur',leave)

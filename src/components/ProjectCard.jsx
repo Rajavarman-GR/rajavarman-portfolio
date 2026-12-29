@@ -1,3 +1,4 @@
+import PacketDissector from './interactions/PacketDissector'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
 import Reveal from './effects/Reveal'
@@ -15,13 +16,13 @@ export default function ProjectCard({ project }) {
           className="archive-project-visual"
           aria-label={`Read ${project.title} case study and view its architecture diagram`}
         >
-          <img
+          {project.slug === 'network-packet-sniffer' ? <PacketDissector compact /> : <img
             src={project.images[0].src}
             alt={project.images[0].alt}
             width={project.images[0].width}
             height={project.images[0].height}
             loading="lazy"
-          />
+          />}
         </Link>
         <div className="archive-project-copy">
           <h2 className="font-display text-3xl sm:text-4xl">{project.title}</h2>
