@@ -11,6 +11,15 @@ export function animateRoute(scope) {
       const elements = scope.querySelectorAll('section h2, section .portfolio-overline, [data-motion-entry]')
       for (const element of elements) {
         if (element.closest('.network-opening') || element.querySelector('h1, h2, section, [data-motion-entry]') || element.getBoundingClientRect().top < innerHeight * .95) continue
+        if (element.matches('.network-v2 h2')) {
+          gsap.timeline({
+            scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: true },
+          })
+            .fromTo(element, { scale: .68, y: 30, opacity: .32 }, { scale: 1, y: 0, opacity: 1, ease: 'power2.out', duration: .24 })
+            .to(element, { scale: 1, opacity: 1, duration: .6 })
+            .to(element, { scale: 1.08, y: -18, opacity: .48, ease: 'power1.in', duration: .16 })
+          continue
+        }
         gsap.from(element, {
           opacity: 0, y: 30, scale: .9, duration: .55, ease: 'power3.out',
           scrollTrigger: { trigger: element, start: 'top 94%', once: true, onRefresh: self => {

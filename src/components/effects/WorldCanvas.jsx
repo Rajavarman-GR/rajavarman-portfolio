@@ -56,6 +56,7 @@ export default function WorldCanvas() {
     let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
     let anchors = [[0, 0], [1, 1]], otY = Infinity
+    const streakSeeds = Array.from({ length: 96 }, (_, i) => ({ fx: rand(i * 3), fy: rand(i * 7), phase: rand(i * 11) }))
     const projection = { x: 0, y: 0 }
     const pointer = { x: -1000, y: -1000 }
     let rippleX = 0, rippleY = 0, rippleAge = 1
@@ -121,13 +122,15 @@ export default function WorldCanvas() {
       const blend = clamp(scatter + topo + landscape)
       const scale = w < 760 ? Math.min(w * 1.35, h * .95) : Math.min(w * .68, h * 1.12)
       const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
-      const tunnel = moving ? (onHome ? smooth(.10, .30, p) * (1 - smooth(.8, .97, p)) : .45) : 0
+      const travel = onHome ? targetProgress : p
+      const tunnel = moving ? (onHome ? .25 + .75 * smooth(.025, .22, travel) : .45) : 0
+      const portalMix = tunnel * smooth(.02, .24, travel) * (1 - .82 * smooth(.87, 1, travel))
       const reassemble = onHome ? smooth(.91, 1, p) : 0
       const skillsFade = smooth(.18, .24, progress) * (1 - smooth(.27, .35, progress))
       const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, 3.5, reassemble)
       const tunnelSize = Math.min(w, h)
-      const tunnelX = w * (.52 + Math.sin(elapsed * .21) * .025)
-      const tunnelY = h * (.47 + Math.cos(elapsed * .17) * .022)
+      const tunnelX = w * (.52 + Math.sin(travel * 9) * .075)
+      const tunnelY = h * (.47 + Math.cos(travel * 7) * .045)
       const workMix = smooth(.49, .66, p)
       let baseCount = 0, accentCount = 0
       for (let i = 0; i < count; i++) {
@@ -147,10 +150,10 @@ export default function WorldCanvas() {
           x = mix(w * .52 + (entry.x - w * .52) * (.24 + intro), x, arrival)
           y = mix(h * .47 + (entry.y - h * .47) * (.24 + intro), y, arrival)
         }
-        if (tunnel > .001) {
-          const portal = projectTunnel(q, p, tunnelX, tunnelY, tunnelSize, projection)
-          x = mix(x, portal.x, tunnel)
-          y = mix(y, portal.y, tunnel)
+        if (portalMix > .001) {
+          const portal = projectTunnel(q, travel, tunnelX, tunnelY, tunnelSize, projection)
+          x = mix(x, portal.x, portalMix)
+          y = mix(y, portal.y, portalMix)
         }
         x = mix(x, w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
         y = mix(y, h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
@@ -190,14 +193,27 @@ export default function WorldCanvas() {
       }
       ctx.globalAlpha = 1
       if (tunnel > .02) {
-        for (let ring = 0; ring < 8; ring++) {
-          const depth = .26 + ((ring / 8 - p * 2.4 + 3) % 1) * 2.5
-          const radius = Math.min(w, h) * .25 / depth
-          ctx.strokeStyle = 'rgba(183,205,176,' + tunnel * .75 + ')'
-          ctx.beginPath()
-          ctx.arc(w * .52 + Math.sin(elapsed * .21) * w * .025, h * .47 + Math.cos(elapsed * .17) * h * .022, radius, 0, Math.PI * 2)
-          ctx.stroke()
+        const streak = .028 + velocity * .23 + warp * .3
+        ctx.beginPath()
+        for (let i = 0; i < 10; i++) {
+          const z = .27 + ((i / 10 - travel * 4 + 5) % 1) * 2.4
+          const radius = tunnelSize * .37 / z
+          ctx.moveTo(tunnelX + radius, tunnelY)
+          ctx.arc(tunnelX, tunnelY, radius, 0, Math.PI * 2)
         }
+        ctx.strokeStyle = '#739ca8'
+        ctx.globalAlpha = tunnel * .66
+        ctx.stroke()
+        ctx.beginPath()
+        for (const point of streakSeeds) {
+          const ray = projectTunnel(point, travel, tunnelX, tunnelY, tunnelSize, projection)
+          ctx.moveTo(ray.x, ray.y)
+          ctx.lineTo(ray.x + (ray.x - tunnelX) * streak, ray.y + (ray.y - tunnelY) * streak)
+        }
+        ctx.strokeStyle = '#b7cdb0'
+        ctx.globalAlpha = tunnel * .68
+        ctx.stroke()
+        ctx.globalAlpha = 1
       }
       if (moving && onHome && p > .09 && p < .94 && (p < .31 || p > .75)) drawSecurityArt(ctx, w, h, p, elapsed, pointer)
       if (moving && visible && !document.hidden) frame = requestAnimationFrame(draw)
