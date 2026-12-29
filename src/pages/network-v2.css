@@ -369,3 +369,9 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
 .packet-hex { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); max-width: 40rem; gap: 3px; margin-top: 16px; font: 13px var(--font-mono); }
 .packet-hex span { text-align: center; padding: 3px 0; color: var(--muted); }
 @media(max-width: 600px) { .packet-layers { grid-template-columns: 1fr; } .packet-hex { grid-template-columns: repeat(8,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: no-preference) {
+  .packet-hex { position: relative; overflow: hidden; }
+  .packet-hex::after { content: ''; position: absolute; inset: 0 0 auto; border-top: 1px solid var(--sage); pointer-events: none; animation: packet-scan .65s ease-out both; }
+  @keyframes packet-scan { from { top: 0; opacity: .7; } to { top: 100%; opacity: 0; } }
+}
+.it-chapter, .ot-chapter { min-height: 70svh; height: auto; padding-block: clamp(96px, 16vh, 180px); }

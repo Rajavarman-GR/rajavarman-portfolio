@@ -148,6 +148,16 @@ export default function WorldCanvas() {
         ctx.fillRect(particleX[index], particleY[index], radius * (1 + 6 * tunnel * velocity), radius)
       }
       ctx.globalAlpha = 1
+      if (tunnel > .02) {
+        for (let ring = 0; ring < 8; ring++) {
+          const depth = .26 + ((ring / 8 - p * 2.4 + 3) % 1) * 2.5
+          const radius = Math.min(w, h) * .25 / depth
+          ctx.strokeStyle = 'rgba(183,205,176,' + tunnel * .065 + ')'
+          ctx.beginPath()
+          ctx.arc(w * .52 + Math.sin(elapsed * .21) * w * .025, h * .47 + Math.cos(elapsed * .17) * h * .022, radius, 0, Math.PI * 2)
+          ctx.stroke()
+        }
+      }
       if (topo > .1 && !media.matches && tunnel < .7) {
         ctx.lineWidth = 1
         for (let i = 0; i < links.length; i++) {

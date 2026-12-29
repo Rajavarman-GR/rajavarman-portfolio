@@ -1,3 +1,4 @@
+import { useReveal } from './useReveal'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -17,6 +18,7 @@ const routeLayers = {
 export function animateRoute(scope, path) {
   const media = gsap.matchMedia()
   media.add('(prefers-reduced-motion: no-preference)', () => {
+    const stopReveal = useReveal(scope)
     const context = gsap.context(() => {
       const selectors = path === '/' ? ['.portfolio-overline','.portfolio-journey-item small'] : routeLayers[path] || ['.case-nav','.route-error-code']
       scope.querySelectorAll(selectors.join(',')).forEach((label,i) => {
@@ -29,7 +31,7 @@ export function animateRoute(scope, path) {
     sizes.observe(scope)
     let active = true
     document.fonts.ready.then(()=>{if(active)refresh()})
-    return ()=>{active=false;sizes.disconnect();cancelAnimationFrame(frame);context.revert()}
+    return ()=>{active=false;sizes.disconnect();cancelAnimationFrame(frame);context.revert();stopReveal()}
   })
   return ()=>media.revert()
 }

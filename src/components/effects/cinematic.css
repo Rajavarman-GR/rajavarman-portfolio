@@ -18,15 +18,13 @@
 
 .route-surface {
   opacity: 1;
-  transition: opacity 90ms ease;
 }
 
-[data-stage='fade-out'] .route-surface {
-  opacity: 0;
-}
-
-[data-stage='fade-in'] .route-surface {
-  opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  [data-stage='fade-out'] .route-surface { animation: route-depart 280ms ease-in both; }
+  [data-stage='fade-in'] .route-surface { animation: route-arrive 420ms cubic-bezier(.16,1,.3,1) both; }
+  @keyframes route-depart { to { opacity: .35; transform: scale(.985); } }
+  @keyframes route-arrive { from { opacity: .35; transform: scale(.985); } }
 }
 
 @media (max-width: 760px) {

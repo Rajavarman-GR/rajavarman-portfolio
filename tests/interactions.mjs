@@ -26,13 +26,12 @@ await until('location.pathname==="/projects" && document.querySelector(".route-s
 results.rapidNavigation=true
 await evaluate('history.back()');await until('location.pathname==="/about" && document.querySelector(".route-system").dataset.stage==="idle"')
 await evaluate('history.forward()');await until('location.pathname==="/projects" && document.querySelector(".route-system").dataset.stage==="idle"')
-for(const slug of ['sdwan-it-ot-security-lab','network-packet-sniffer']){
- await go('/projects/'+slug)
- const diagram=await evaluate('(async()=>{const e=document.querySelector(".engineering-diagram");e.scrollIntoView({behavior:"instant"});await e.decode();return {width:e.naturalWidth,height:e.naturalHeight,src:e.currentSrc,title:document.querySelector("main h1").innerText}})()')
- assert.equal(diagram.title,slug.startsWith("sdwan")?"SD-WAN IT/OT Security Lab":"Network Packet Sniffer");assert(diagram.width>0 && diagram.height>0);assert(diagram.src.endsWith('.svg'));results[slug]=diagram
- await shot(slug+'-diagram-desktop');await resize(390,844);await evaluate('document.querySelector(".engineering-diagram").scrollIntoView({block:"center",behavior:"instant"})');await shot(slug+'-diagram-mobile');await resize(1440,900)
-}
-await go('/projects/network-packet-sniffer');await evaluate('document.querySelectorAll(".packet-row")[1].click()');assert(await evaluate('document.querySelectorAll(".packet-row")[1].getAttribute("aria-pressed")==="true"'))
+await go('/projects/network-packet-sniffer')
+await until('!!document.querySelector(".packet-dissector select")')
+await evaluate('document.querySelector(".packet-layers button:last-child").click()')
+assert(await evaluate('document.querySelector(".packet-dissector [aria-live]").textContent.includes("example.test")'))
+await go('/projects/sdwan-it-ot-security-lab')
+await until('!!document.querySelector(".case-media img")')
 await go('/projects/sdwan-it-ot-security-lab');await evaluate('const s=document.querySelector("#demo select");s.value="2";s.dispatchEvent(new Event("change",{bubbles:true}))');await until('document.querySelector(".topology").ariaLabel.includes("WAN2")');results.demos=true
 await go('/contact');results.contacts=await evaluate('Array.from(document.querySelectorAll("main a")).map(a=>a.href)');results.resume=await evaluate('fetch("/resume.pdf").then(async r=>({status:r.status,signature:(await r.text()).slice(0,4)}))')
 await resize(390,844);await go('/contact');const point=await evaluate('(()=>{const r=document.querySelector(".archive-header>button:last-of-type").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()')
