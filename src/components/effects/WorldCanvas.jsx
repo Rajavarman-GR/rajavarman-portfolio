@@ -61,7 +61,7 @@ export default function WorldCanvas() {
     const pointer = { x: -1000, y: -1000 }
     let rippleX = 0, rippleY = 0, rippleAge = 1
     const ripple = (x, y) => { rippleX = x; rippleY = y; rippleAge = 0 }
-    const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
+    const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.25); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); measure() }
     const measure = () => {
       const nextHome = Boolean(document.getElementById('skills'))
       const changedPage = nextHome !== onHome
@@ -122,7 +122,9 @@ export default function WorldCanvas() {
       const landscape = smooth(.4, .56, p) * (1 - smooth(.71, .83, p))
       const blend = clamp(scatter + topo + landscape)
       const scale = w < 760 ? Math.min(w * 1.35, h * .95) : Math.min(w * .68, h * 1.12)
-      const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
+      const mobile = w < 760 || (navigator.hardwareConcurrency || 8) <= 4
+      const particleLimit = moving && velocity > .035 ? (mobile ? 1150 : 1650) : (mobile ? 1800 : 3200)
+      const count = Math.min(particleLimit, pts.length)
       const travel = (onHome ? targetProgress : p) + warp * .13
       const tunnel = moving ? (onHome ? .25 + .75 * smooth(.025, .22, travel) : .45) : 0
       const portalMix = tunnel * smooth(.005, .17, travel) * (1 - .82 * smooth(.87, 1, travel))
@@ -169,7 +171,7 @@ export default function WorldCanvas() {
           x += rx / Math.max(1, distance) * wave
           y += ry / Math.max(1, distance) * wave
         }
-        const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
+        const shimmer = moving ? .82 + .18 * Math.sin(elapsed * 1.4 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
         const lit = moving && distance < 160 ? .28 * (1 - distance / 160) : 0
