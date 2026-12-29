@@ -379,3 +379,8 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
 .mixed-headline .voice-mono { font: 400 .76em var(--font-mono); letter-spacing: -.075em; overflow-wrap: anywhere; }
 .mixed-headline .voice-sans { font: 400 .83em var(--font-body); }
 .network-v2 .mixed-headline.mixed-sans-base { font-family: var(--font-body); }
+:root { --glow: #4FC3FF; }
+.cursor-glow { pointer-events: none; position: fixed; inset: 0 auto auto 0; width: 420px; height: 420px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgb(79 195 255 / 12%), transparent 70%); }
+.has-custom-cursor.cursor-visible .cursor-glow { opacity: 1; }
+.has-custom-cursor :is(.archive-project, .concept-project, button):hover { border-color: color-mix(in srgb, var(--glow) 38%, var(--line)); }
+@media (prefers-reduced-motion: reduce), (hover: none) { .cursor-glow { display: none; } }

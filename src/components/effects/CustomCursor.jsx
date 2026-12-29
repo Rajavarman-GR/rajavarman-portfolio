@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 /** Desktop-only cursor treatment. Touch and reduced-motion users keep the native cursor. */
 export default function CustomCursor() {
   const dotRef = useRef(null)
+  const glowRef = useRef(null)
   const ringRef = useRef(null)
 
   useEffect(() => {
@@ -13,8 +14,19 @@ export default function CustomCursor() {
     const preference=()=>{root.classList.toggle('has-custom-cursor',enabled());leave()}
 
 
+    let frame = 0
+    let x = 0, y = 0, targetX = 0, targetY = 0
+    const render = () => {
+      x += (targetX - x) * .23
+      y += (targetY - y) * .23
+      glowRef.current?.style.setProperty('transform', `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`)
+      frame = Math.hypot(x - targetX, y - targetY) > .25 ? requestAnimationFrame(render) : 0
+    }
     const move = (event) => {
       if(!enabled() || event.pointerType==='touch') return
+      if (!root.classList.contains('cursor-visible')) { x = event.clientX; y = event.clientY }
+      targetX = event.clientX; targetY = event.clientY
+      if (!frame) frame = requestAnimationFrame(render)
       root.classList.add('cursor-visible')
       const x = `${event.clientX}px`
       const y = `${event.clientY}px`
@@ -29,7 +41,7 @@ export default function CustomCursor() {
       root.classList.toggle('cursor-on-interactive', Boolean(interactive))
     }
 
-    const leave = () => {root.classList.remove('cursor-on-interactive', 'cursor-visible','cursor-pressed')}
+    const leave = () => {cancelAnimationFrame(frame); frame = 0; root.classList.remove('cursor-on-interactive', 'cursor-visible','cursor-pressed')}
     const down = () => enabled() && root.classList.add('cursor-pressed')
     const up = () => root.classList.remove('cursor-pressed')
 
@@ -44,6 +56,7 @@ export default function CustomCursor() {
     document.addEventListener('pointerleave', leave)
 
     return () => {
+      cancelAnimationFrame(frame)
       finePointer.removeEventListener('change',preference)
       reducedMotion.removeEventListener('change',preference)
       window.removeEventListener('blur',leave)
@@ -59,6 +72,7 @@ export default function CustomCursor() {
 
   return (
     <div className="custom-cursor-layer" aria-hidden="true">
+      <span ref={glowRef} className="cursor-glow" />
       <span ref={ringRef} className="custom-cursor-ring" />
       <span ref={dotRef} className="custom-cursor-dot" />
     </div>
