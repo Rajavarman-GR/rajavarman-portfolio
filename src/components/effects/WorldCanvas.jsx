@@ -50,6 +50,8 @@ export default function WorldCanvas() {
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
     let onHome = false
     let velocity = 0
+    let warp = 0
+    const startWarp = () => { warp = 1; wake() }
     let previousOpacity = -1
     let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
@@ -101,7 +103,9 @@ export default function WorldCanvas() {
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
       velocity = mix(velocity, Math.min(1, Math.abs(targetProgress - progress) * 14), 1 - Math.exp(-dt * 7))
-      const opacity = Math.round(100 * (onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22)) / 100
+      warp *= moving ? Math.exp(-dt * 5) : 0
+      const descentLight = moving && onHome ? smooth(.065, .09, progress) * (1 - smooth(.19, .225, progress)) * .34 : 0
+      const opacity = Math.round(100 * ((onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22) + descentLight)) / 100
       if (opacity !== previousOpacity) {
         surface.style.opacity = String(opacity)
         previousOpacity = opacity
@@ -157,14 +161,14 @@ export default function WorldCanvas() {
       for (let i = 0; i < baseCount; i++) {
         const index = baseParticles[i]
         ctx.globalAlpha = particleAlpha[index]
-        ctx.fillRect(particleX[index], particleY[index], particleSize[index] * (1 + 6 * tunnel * velocity), particleSize[index])
+        ctx.fillRect(particleX[index], particleY[index], particleSize[index] * (1 + 6 * tunnel * Math.max(velocity, warp)), particleSize[index])
       }
       ctx.fillStyle = '#B7CDB0'
       for (let i = 0; i < accentCount; i++) {
         const index = accentParticles[i]
         ctx.globalAlpha = particleAlpha[index]
         const radius = particleSize[index]
-        ctx.fillRect(particleX[index], particleY[index], radius * (1 + 6 * tunnel * velocity), radius)
+        ctx.fillRect(particleX[index], particleY[index], radius * (1 + 6 * tunnel * Math.max(velocity, warp)), radius)
       }
       ctx.globalAlpha = 1
       if (tunnel > .02) {
@@ -185,12 +189,14 @@ export default function WorldCanvas() {
     window.addEventListener('pointermove', move); window.addEventListener('pointerleave', leave); window.addEventListener('click', click)
     window.addEventListener('portfolio:particle-disturbance', disturb)
     window.addEventListener('keydown', skipIntro); window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
-    const routeObserver = new MutationObserver(measure)
+    const routeObserver = new MutationObserver(records => {
+      if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 && (node.matches('.route-surface, .network-opening, .network-v2') || node.querySelector('.network-opening'))))) measure()
+    })
     const main = document.getElementById('main')
     if (main) { routeObserver.observe(main, { childList: true, subtree: true }); observer.observe(main) }
     resize(); measure(); updateMotion(); prepareGlyph()
     document.fonts.ready.then(() => { if (!stopped) measure() })
-    return () => { stopped = true; routeObserver.disconnect(); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('keydown', skipIntro); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
+    return () => { stopped = true; routeObserver.disconnect(); window.removeEventListener('portfolio:route-warp', startWarp); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('keydown', skipIntro); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
   }, [])
   return <div ref={scene} className="world-canvas" aria-hidden="true"><canvas ref={canvas} /></div>
 }
