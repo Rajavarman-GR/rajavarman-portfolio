@@ -125,8 +125,8 @@ export default function WorldCanvas() {
       const count = w < 760 || (navigator.hardwareConcurrency || 8) <= 4 ? Math.min(2500, pts.length) : pts.length
       const travel = (onHome ? targetProgress : p) + warp * .13
       const tunnel = moving ? (onHome ? .25 + .75 * smooth(.025, .22, travel) : .45) : 0
-      const portalMix = tunnel * smooth(.02, .24, travel) * (1 - .82 * smooth(.87, 1, travel))
-      const reassemble = onHome ? smooth(.91, 1, p) : 0
+      const portalMix = tunnel * smooth(.005, .17, travel) * (1 - .82 * smooth(.87, 1, travel))
+      const reassemble = onHome ? smooth(.90, .995, targetProgress) : 0
       const skillsFade = smooth(.18, .24, progress) * (1 - smooth(.27, .35, progress))
       const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, 3.5, reassemble)
       const tunnelSize = Math.min(w, h)

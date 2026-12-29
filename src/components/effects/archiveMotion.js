@@ -12,12 +12,17 @@ export function animateRoute(scope) {
       for (const element of elements) {
         if (element.closest('.network-opening') || element.querySelector('h1, h2, section, [data-motion-entry]') || element.getBoundingClientRect().top < innerHeight * .95) continue
         if (element.matches('.network-v2 h2')) {
-          gsap.timeline({
+          const words = element.querySelectorAll('[data-heading-word]')
+          const chapter = gsap.timeline({
             scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: true },
           })
             .fromTo(element, { scale: .68, y: 30, opacity: .32 }, { scale: 1, y: 0, opacity: 1, ease: 'power2.out', duration: .24 })
             .to(element, { scale: 1, opacity: 1, duration: .6 })
             .to(element, { scale: 1.08, y: -18, opacity: .48, ease: 'power1.in', duration: .16 })
+          if (words.length) {
+            chapter.fromTo(words, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .13, stagger: .012 }, 0)
+            chapter.to(words, { opacity: 0, y: -12, duration: .08, stagger: .009 }, .84)
+          }
           continue
         }
         gsap.from(element, {
