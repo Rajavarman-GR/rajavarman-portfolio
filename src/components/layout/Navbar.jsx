@@ -9,6 +9,7 @@ const sectionNavigation = [
   { name: 'About', path: '/#about', section: 'about' },
   { name: 'Work', path: '/#work', section: 'work' },
   { name: 'Research', path: '/#research', section: 'research' },
+  { name: 'Experience', path: '/#experience', section: 'experience' },
   { name: 'Contact', path: '/#contact', section: 'contact' },
 ]
 
@@ -19,23 +20,24 @@ export default function Navbar() {
 
   useEffect(() => {
     if (location.pathname !== '/') return
-    const sections = sectionNavigation
-      .map(({ section }) => document.getElementById(section))
-      .filter(Boolean)
-    if (!sections.length) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter(({ isIntersecting }) => isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
-        if (current)
-          setActiveLocation({ key: location.key, section: current.target.id })
-      },
-      { rootMargin: '-25% 0px -65% 0px' },
-    )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    const main = document.getElementById('main')
+    if (!main) return
+    const update = () => {
+      const sections = sectionNavigation.map(({ section }) => main.querySelector('#' + section)).filter(Boolean)
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .35)
+      const section = (current ?? sections[0])?.id
+      if (section) setActiveLocation(previous => previous?.key === location.key && previous.section === section ? previous : { key: location.key, section })
+    }
+    const observer = new MutationObserver(update)
+    observer.observe(main, { childList: true, subtree: true })
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [location.key, location.pathname])
 
   return (

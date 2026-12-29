@@ -46,11 +46,15 @@ export default function WorldCanvas() {
     const baseParticles = new Uint16Array(COUNT)
     const accentParticles = new Uint16Array(COUNT)
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
+    let onHome = false
     let captions = [], previousCaptionProgress = -1
     const pointer = { x: -1000, y: -1000 }
     const resize = () => { const box = surface.getBoundingClientRect(); w = box.width; h = box.height; dpr = Math.min(devicePixelRatio || 1, 1.5); surface.width = Math.round(w * dpr); surface.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); wake() }
     const scroll = () => {
       const home = document.querySelector('.network-opening')
+      const nextHome = Boolean(home)
+      const changedPage = nextHome !== onHome
+      onHome = nextHome
       const work = document.querySelector('#work')
       const skills = document.querySelector('#skills')
       const about = document.querySelector('#about')
@@ -64,6 +68,7 @@ export default function WorldCanvas() {
       let segment = 0
       while (segment < anchors.length - 2 && scrollY > anchors[segment + 1][0]) segment++
       targetProgress = home ? mix(anchors[segment][1], anchors[segment + 1][1], clamp((scrollY - anchors[segment][0]) / Math.max(1, anchors[segment + 1][0] - anchors[segment][0]))) : .78
+      if (changedPage) progress = targetProgress
       const projects = document.querySelectorAll('.concept-project')
       if (projects.length === 2) targetFocus = ot && scrollY > pageY(ot) - innerHeight * .4 ? 1 : 0
       wake()
@@ -89,7 +94,7 @@ export default function WorldCanvas() {
       const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? Math.exp(-dt * 3.7) : 0
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
-      const p = media.matches ? 0 : progress
+      const p = media.matches && onHome ? 0 : progress
       const scatter = smooth(.08, .25, p) * (1 - smooth(.35, .52, p))
       const topo = smooth(.25, .42, p) * (1 - smooth(.53, .7, p)) + smooth(.74, .86, p) * (1 - smooth(.94, 1, p))
       const landscape = smooth(.4, .56, p) * (1 - smooth(.71, .83, p))
@@ -127,7 +132,8 @@ export default function WorldCanvas() {
         const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
-        const ambient = mix(1, .18, smooth(.62, .8, p)) * mix(1, .6, smooth(.92, 1, p))
+        const skillsFade = smooth(.035, .075, progress) * (1 - smooth(.16, .3, progress))
+        const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, .6, smooth(.92, 1, p))
         particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
@@ -168,8 +174,11 @@ export default function WorldCanvas() {
     window.addEventListener('pointermove', move); window.addEventListener('pointerleave', leave); window.addEventListener('click', click)
     window.addEventListener('portfolio:particle-disturbance', disturb)
     window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
+    const routeObserver = new MutationObserver(scroll)
+    const main = document.getElementById('main')
+    if (main) routeObserver.observe(main, { childList: true, subtree: true })
     resize(); scroll(); updateMotion(); prepareGlyph()
-    return () => { stopped = true; cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
+    return () => { stopped = true; routeObserver.disconnect(); cancelAnimationFrame(frame); observer.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerleave', leave); window.removeEventListener('click', click); window.removeEventListener('portfolio:particle-disturbance', disturb); window.removeEventListener('scroll', scroll); document.removeEventListener('visibilitychange', wake); media.removeEventListener('change', updateMotion) }
   }, [])
   return <div ref={scene} className="world-canvas" aria-hidden="true"><canvas ref={canvas} /></div>
 }
