@@ -1,3 +1,4 @@
+import PacketDissector from '../components/interactions/PacketDissector'
 import { Fragment, useRef } from 'react'
 import { ArrowUpRight, Code2 } from 'lucide-react'
 import { Link } from 'react-router'
@@ -128,7 +129,7 @@ export default function Home() {
 
                 <div className="concept-project-visual">
                   <figure className="concept-project-figure">
-                    <ProjectDiagram project={project} />
+                    {project.slug === 'network-packet-sniffer' ? <PacketDissector /> : <ProjectDiagram project={project} />}
                   </figure>
 
                 </div>

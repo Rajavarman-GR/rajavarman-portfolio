@@ -1,3 +1,4 @@
+import PacketDissector from '../components/interactions/PacketDissector'
 import { Link, useParams } from 'react-router'
 import { projects } from '../data/projects'
 import ProjectDemo from '../components/interactions/ProjectDemo'
@@ -19,7 +20,7 @@ export default function ProjectDetail() {
       </div>
     </header>
     <div className="case-media">
-      {project.images.map(image => <figure key={image.src}>
+      {slug === 'network-packet-sniffer' ? <PacketDissector /> : project.images.map(image => <figure key={image.src}>
         <a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full-size diagram: ${project.title}`}>
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" />
         </a>
