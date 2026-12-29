@@ -1,3 +1,4 @@
+import { drawSecurityArt } from './securityArt'
 import { useEffect, useRef } from 'react'
 import { projectTunnel } from './tunnel'
 
@@ -73,7 +74,7 @@ export default function WorldCanvas() {
       targetFocus = onHome && scrollY > otY - innerHeight * .4 ? 1 : 0
       wake()
     }
-    const move = e => { pointer.x = e.clientX; pointer.y = e.clientY; wake() }
+    const move = e => { if (e.pointerType === 'touch' || media.matches) return; pointer.x = e.clientX; pointer.y = e.clientY; wake() }
     const leave = () => { pointer.x = pointer.y = -1000 }
     const click = e => { if (e.target.closest('a, button, input, select, textarea, dialog, summary')) return; impulse = 1; wake() }
     const disturb = event => {
@@ -129,7 +130,8 @@ export default function WorldCanvas() {
         const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
-        particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient * (1 + .32 * tunnel)
+        const lit = moving && distance < 160 ? .28 * (1 - distance / 160) : 0
+        particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient * (1 + .32 * tunnel) + lit
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
         else baseParticles[baseCount++] = i
@@ -158,6 +160,7 @@ export default function WorldCanvas() {
           ctx.stroke()
         }
       }
+      if (moving && onHome && p > .09 && p < .94 && (p < .31 || p > .67)) drawSecurityArt(ctx, w, h, p, elapsed, pointer)
       if (moving && visible && !document.hidden) frame = requestAnimationFrame(draw)
     }
     const observer = new ResizeObserver(resize); observer.observe(surface)
