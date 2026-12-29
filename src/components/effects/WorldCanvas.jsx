@@ -129,7 +129,7 @@ export default function WorldCanvas() {
         const shimmer = moving ? .72 + .28 * Math.sin(elapsed * 2 + q.phase * 14) : 1
         particleX[i] = x
         particleY[i] = y
-        particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient
+        particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient * (1 - .45 * tunnel)
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
         else baseParticles[baseCount++] = i

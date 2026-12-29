@@ -1,4 +1,4 @@
-import {assert,out,fs,send,evaluate,go,resize,shot,until,sleep,errors,crashes,socket} from './browser.mjs'
+import {assert,out,fs,send,evaluate,go,resize,until,sleep,errors,crashes,socket} from './browser.mjs'
 await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable');await send('Network.enable');
 
 const results={}
