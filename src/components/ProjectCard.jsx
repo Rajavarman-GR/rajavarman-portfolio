@@ -14,7 +14,7 @@ export default function ProjectCard({ project }) {
         <Link
           to={`/projects/${project.slug}`}
           className="archive-project-visual"
-          aria-label={`Read ${project.title} case study and view its architecture diagram`}
+          aria-label={`Read ${project.title} case study and view its ${project.slug === 'network-packet-sniffer' ? 'packet dissector' : 'architecture diagram'}`}
         >
           {project.slug === 'network-packet-sniffer' ? <PacketDissector compact /> : <img
             src={project.images[0].src}
