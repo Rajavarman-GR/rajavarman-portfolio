@@ -19,6 +19,10 @@ export function animateRoute(scope) {
         })
       }
 
+      if (scope.closest('[data-stage="fade-out"]')) {
+        const header = document.querySelector('.archive-header')
+        if (header) gsap.from(header, { opacity: .7, y: -6, duration: .4, ease: 'power2.out', clearProps: 'opacity,transform' })
+      }
       const hero = scope.querySelector('.network-opening')
       if (hero && !scrollY && !location.hash && !sessionStorage.getItem('portfolio-v3-intro')) {
         const timeline = gsap.timeline({ onComplete: () => {

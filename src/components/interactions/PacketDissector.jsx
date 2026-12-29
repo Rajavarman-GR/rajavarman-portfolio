@@ -1,19 +1,20 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { packetSample } from '../../data/packetSample.mjs'
 
 export default function PacketDissector({ compact = false, journeyLayer, onLayerSelect }) {
   const [sample, setSample] = useState('DNS')
-  const [selected, setSelected] = useState(0)
-  useEffect(() => {
-    if (journeyLayer !== undefined) setSelected(journeyLayer)
-  }, [journeyLayer])
-  const selectLayer = index => { onLayerSelect?.(); setSelected(index) }
+  const [selection, setSelection] = useState(null)
+  const selected = selection?.stage === journeyLayer ? selection?.index ?? 0 : journeyLayer ?? 0
+  const selectLayer = index => {
+    onLayerSelect?.()
+    setSelection({ stage: journeyLayer, index })
+  }
   const layers = packetSample(sample)
   const active = layers[selected]
   return (
     <div className="packet-dissector">
       <p className="packet-kicker">Illustrative sample</p>
-      {!compact && <label>Protocol <select value={sample} onChange={event => { setSample(event.target.value); setSelected(0) }}>
+      {!compact && <label>Protocol <select value={sample} onChange={event => { setSample(event.target.value); setSelection({ stage: journeyLayer, index: 0 }) }}>
         {['DNS','HTTP','TLS','ICMP'].map(protocol => <option key={protocol}>{protocol}</option>)}
       </select></label>}
       <div className="packet-layers">

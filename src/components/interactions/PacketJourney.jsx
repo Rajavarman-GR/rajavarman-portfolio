@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PacketDissector from './PacketDissector'
 
@@ -11,18 +12,35 @@ export default function PacketJourney() {
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
-    if (paused || media.matches) return
-    const trigger = ScrollTrigger.create({
-      trigger: region.current,
-      start: 'top 85%',
-      end: 'bottom 35%',
-      onUpdate: ({ progress }) => setActive(Math.min(3, Math.floor(progress * 4))),
-    })
-    const stop = () => { if (media.matches) trigger.kill() }
-    media.addEventListener('change', stop)
+    if (paused) return
+    let trigger
+    let flight
+    const sync = () => {
+      trigger?.kill()
+      flight?.revert()
+      if (media.matches) return
+      const planes = region.current.querySelectorAll('.packet-flight span')
+      flight = gsap.fromTo(planes, {
+        scale: .2, x: 0, y: 0, opacity: .25,
+      }, {
+        scale: 1, x: index => (index - 1.5) * 14, y: index => (index - 1.5) * 17,
+        opacity: 1, ease: 'none', scrollTrigger: {
+          trigger: region.current, start: 'top 95%', end: 'top 45%', scrub: true,
+        },
+      })
+      trigger = ScrollTrigger.create({
+        trigger: region.current,
+        start: 'top 85%',
+        end: 'bottom 35%',
+        onUpdate: ({ progress }) => setActive(Math.min(3, Math.floor(progress * 4))),
+      })
+    }
+    sync()
+    media.addEventListener('change', sync)
     return () => {
-      media.removeEventListener('change', stop)
-      trigger.kill()
+      media.removeEventListener('change', sync)
+      trigger?.kill()
+      flight?.revert()
     }
   }, [paused])
 
@@ -33,6 +51,9 @@ export default function PacketJourney() {
 
   return (
     <div ref={region} className="packet-journey">
+      <div className="packet-flight" aria-hidden="true">
+        {stages.map(stage => <span key={stage} />)}
+      </div>
       <ol className="packet-stages" aria-label="Packet investigation workflow">
         {stages.map((stage, index) => <li key={stage} aria-current={active === index ? 'step' : undefined}>{stage}</li>)}
       </ol>
