@@ -94,7 +94,7 @@ export default function WorldCanvas() {
     function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
-      if (intro < 1 && onHome) { intro = Math.min(1, intro + (last ? (now - last) / 620 : 0)); if (intro === 1) skipIntro() }
+      if (intro < 1 && onHome && pts.length) { intro = Math.min(1, intro + (last ? (now - last) / 690 : 0)); if (intro === 1) skipIntro() }
       const moving = !media.matches && !stopped
       if (moving) elapsed += Math.min((now - (last || now)) / 1000, .04)
       const dt = Math.min((now - (last || now)) / 1000, .05); last = now; impulse *= moving ? Math.exp(-dt * 3.7) : 0
@@ -130,6 +130,12 @@ export default function WorldCanvas() {
         const ty = mix(mix(mix(sy, q.ny, topo / Math.max(.001, scatter + topo)), waveY, landscape), mix(streamY, q.ny, projectFocus), workMix)
         let x = mix(.52 + (q.gx - .5) * scale / w, tx, Math.max(stagger * scatter, topo, landscape, workMix)) * w
         let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape, workMix)) * h
+        if (intro < 1 && moving && onHome && p < .02) {
+          const arrival = smooth(0, 1, intro)
+          const entry = projectTunnel(q, 0, 0, w, h)
+          x = mix(w * .52 + (entry.x - w * .52) * (.24 + intro), x, arrival)
+          y = mix(h * .47 + (entry.y - h * .47) * (.24 + intro), y, arrival)
+        }
         const portal = projectTunnel(q, p, elapsed, w, h)
         x = mix(mix(x, portal.x, tunnel), w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
         y = mix(mix(y, portal.y, tunnel), h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
@@ -142,6 +148,7 @@ export default function WorldCanvas() {
         particleY[i] = y
         const lit = moving && distance < 160 ? .28 * (1 - distance / 160) : 0
         particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient * (1 + .32 * tunnel) + lit
+        if (onHome && intro < 1) particleAlpha[i] *= smooth(0, .28, intro)
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
         else baseParticles[baseCount++] = i

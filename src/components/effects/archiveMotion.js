@@ -21,8 +21,10 @@ export function animateRoute(scope) {
 
       const hero = scope.querySelector('.network-opening')
       if (hero && !scrollY && !location.hash && !sessionStorage.getItem('portfolio-v3-intro')) {
-        sessionStorage.setItem('portfolio-v3-intro', '1')
-        const timeline = gsap.timeline({ onComplete: () => controls.abort() })
+        const timeline = gsap.timeline({ onComplete: () => {
+          sessionStorage.setItem('portfolio-v3-intro', '1')
+          controls.abort()
+        } })
         timeline.from(hero.querySelector('h1'), { opacity: 0, scale: .9, duration: .52, ease: 'back.out(1.5)' }, .65)
         timeline.from(hero.querySelectorAll('.opening-identity p, .opening-location'), { opacity: 0, y: 12, duration: .32, stagger: .1 }, .92)
         timeline.from(document.querySelectorAll('.archive-header nav[aria-label="Primary"] a'), { opacity: 0, y: 7, duration: .26, stagger: .055 }, 1.28)
