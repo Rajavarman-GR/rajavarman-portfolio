@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { packetSample } from '../../data/packetSample.mjs'
 
-export default function PacketDissector({ compact = false }) {
+export default function PacketDissector({ compact = false, journeyLayer, onLayerSelect }) {
   const [sample, setSample] = useState('DNS')
   const [selected, setSelected] = useState(0)
+  useEffect(() => {
+    if (journeyLayer !== undefined) setSelected(journeyLayer)
+  }, [journeyLayer])
+  const selectLayer = index => { onLayerSelect?.(); setSelected(index) }
   const layers = packetSample(sample)
   const active = layers[selected]
   return (
@@ -14,7 +18,7 @@ export default function PacketDissector({ compact = false }) {
       </select></label>}
       <div className="packet-layers">
         {layers.map((layer, index) => compact ? <span key={layer.label}>{layer.label}</span> :
-          <button key={layer.label} type="button" aria-pressed={selected === index} onPointerEnter={() => setSelected(index)} onFocus={() => setSelected(index)} onClick={() => setSelected(index)}>{layer.label}</button>)}
+          <button key={layer.label} type="button" aria-pressed={selected === index} onPointerEnter={() => selectLayer(index)} onFocus={() => selectLayer(index)} onClick={() => selectLayer(index)}>{layer.label}</button>)}
       </div>
       {!compact && <>
         <p aria-live="polite">{active.fields} · Offset {active.offset} · {active.bytes.length} bytes</p>

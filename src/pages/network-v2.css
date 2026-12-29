@@ -400,3 +400,17 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
 .skip-work:not(:focus-visible) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .descent-chapter .journey-sticky > :is(p,h2) { position: relative; isolation: isolate; }
 .descent-chapter .journey-sticky > :is(p,h2)::before { content: ''; position: absolute; z-index: -1; inset: -35%; pointer-events: none; background: radial-gradient(ellipse, var(--bg) 33%, transparent 72%); }
+.packet-journey, .wan-paths { padding: clamp(12px, 3vw, 32px); background: rgb(8 9 10 / 94%); border: 1px solid var(--line); }
+.packet-stages, .wan-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
+.packet-stages li, .wan-tracks span { padding: 8px 0; border-bottom: 2px solid var(--line); color: var(--muted); }
+.packet-stages [aria-current="step"], .wan-tracks [data-active="true"] { color: var(--ink); border-color: var(--glow); }
+.packet-journey-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.packet-journey-controls button, .wan-paths button, .wan-paths a { min-height: 44px; padding: 8px; border: 1px solid var(--line); }
+.packet-journey-controls button:disabled { opacity: .55; }
+.wan-paths > * + * { margin-top: 12px; }
+.wan-paths a { display: inline-flex; align-items: center; gap: 8px; }
+.wan-tracks span { position: relative; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .wan-tracks [data-active="true"]::after { content: ''; position: absolute; inset: auto auto 0 0; background: var(--glow); width: 25%; height: 2px; animation: wan-traffic 1.8s linear infinite; }
+  @keyframes wan-traffic { from {transform: translateX(-100%)} to {transform: translateX(400%)} }
+}
