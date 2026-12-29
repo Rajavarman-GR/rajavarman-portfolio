@@ -20,8 +20,8 @@ export function drawSecurityArt(ctx, width, height, phase, time, pointer) {
       }
       ctx.stroke()
     }
-  } else if (phase < .81) {
-    const build = Math.max(0, Math.min(1,(phase - .67) / .09))
+  } else if (phase >= .87) {
+    const build = Math.max(0, Math.min(1,(phase - .87) / .035))
     ctx.globalAlpha = build
     for (let i = 0; i < 6; i++) {
       const [x,y] = shield[i]
@@ -39,12 +39,14 @@ export function drawSecurityArt(ctx, width, height, phase, time, pointer) {
       const angle = i * Math.PI / 7
       ctx.beginPath()
       ctx.arc(0,0,94,angle + time * .13,angle + time * .13 + .23)
-      ctx.arc(0,0,112,angle - time * .08,angle - time * .08 + .19)
+      const outerAngle = angle - time * .08
+      ctx.moveTo(112 * Math.cos(outerAngle), 112 * Math.sin(outerAngle))
+      ctx.arc(0,0,112,outerAngle,outerAngle + .19)
       ctx.stroke()
     }
     ctx.strokeRect(-32,-6,64,49)
     ctx.beginPath()
-    const closure = Math.min(1,(phase - .81) / .08)
+    const closure = Math.min(1,(phase - .76) / .08)
     ctx.arc(0,-6,23,Math.PI,Math.PI * (1.55 + .45 * closure))
     ctx.stroke()
     for(let i = 0; i < 8; i++) ctx.fillRect(((i * 42 + time * 26) % 336) - 168, 125, 9, 3)

@@ -50,6 +50,7 @@ export default function WorldCanvas() {
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
     let onHome = false
     let velocity = 0
+    let previousOpacity = -1
     let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
     let anchors = [[0, 0], [1, 1]], otY = Infinity
@@ -64,7 +65,7 @@ export default function WorldCanvas() {
         return section ? section.getBoundingClientRect().top + scrollY : Infinity
       }
       otY = offset('ot')
-      anchors = [[0, 0], ...Object.entries({ descent: .08, skills: .24, about: .29, it: .37, work: .62, ot: .79, research: .94, contact: 1 })
+      anchors = [[0, 0], ...Object.entries({ descent: .08, skills: .24, about: .29, it: .37, work: .62, ot: .76, research: .87, experience: .93, contact: 1 })
         .map(([id, phase]) => [offset(id), phase]).filter(([y]) => Number.isFinite(y))]
       scroll()
       if (changedPage) progress = targetProgress
@@ -100,6 +101,11 @@ export default function WorldCanvas() {
       progress += (targetProgress - progress) * (moving ? 1 - Math.exp(-dt * 8) : 1); ctx.clearRect(0, 0, w, h)
       projectFocus += (targetFocus - projectFocus) * (moving ? 1 - Math.exp(-dt * 5) : 1)
       velocity = mix(velocity, Math.min(1, Math.abs(targetProgress - progress) * 14), 1 - Math.exp(-dt * 7))
+      const opacity = Math.round(100 * (onHome ? mix(.92, .22, smooth(.01, .055, progress)) : .22)) / 100
+      if (opacity !== previousOpacity) {
+        surface.style.opacity = String(opacity)
+        previousOpacity = opacity
+      }
       const p = media.matches ? (onHome ? 0 : .78) : progress
       const scatter = smooth(.08, .25, p) * (1 - smooth(.35, .52, p))
       const topo = smooth(.25, .42, p) * (1 - smooth(.53, .7, p)) + smooth(.74, .86, p) * (1 - smooth(.94, 1, p))
@@ -125,7 +131,7 @@ export default function WorldCanvas() {
         let x = mix(.52 + (q.gx - .5) * scale / w, tx, Math.max(stagger * scatter, topo, landscape, workMix)) * w
         let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape, workMix)) * h
         const portal = projectTunnel(q, p, elapsed, w, h)
-        x = mix(mix(x, portal.x, tunnel), w * (w < 760 ? .5 : .64) + (q.gx - .5) * scale * .75, reassemble)
+        x = mix(mix(x, portal.x, tunnel), w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
         y = mix(mix(y, portal.y, tunnel), h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
         x += Math.sin(theta + elapsed * 2) * impulse * 35 * q.phase
         y += Math.cos(theta + elapsed * 2) * impulse * 35 * q.phase
@@ -158,13 +164,13 @@ export default function WorldCanvas() {
         for (let ring = 0; ring < 8; ring++) {
           const depth = .26 + ((ring / 8 - p * 2.4 + 3) % 1) * 2.5
           const radius = Math.min(w, h) * .25 / depth
-          ctx.strokeStyle = 'rgba(183,205,176,' + tunnel * .34 + ')'
+          ctx.strokeStyle = 'rgba(183,205,176,' + tunnel * .75 + ')'
           ctx.beginPath()
           ctx.arc(w * .52 + Math.sin(elapsed * .21) * w * .025, h * .47 + Math.cos(elapsed * .17) * h * .022, radius, 0, Math.PI * 2)
           ctx.stroke()
         }
       }
-      if (moving && onHome && p > .09 && p < .94 && (p < .31 || p > .67)) drawSecurityArt(ctx, w, h, p, elapsed, pointer)
+      if (moving && onHome && p > .09 && p < .94 && (p < .31 || p > .75)) drawSecurityArt(ctx, w, h, p, elapsed, pointer)
       if (moving && visible && !document.hidden) frame = requestAnimationFrame(draw)
     }
     const observer = new ResizeObserver(resize); observer.observe(surface)

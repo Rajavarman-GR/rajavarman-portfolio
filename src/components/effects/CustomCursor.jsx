@@ -15,16 +15,16 @@ export default function CustomCursor() {
 
 
     let frame = 0
-    let x = 0, y = 0, targetX = 0, targetY = 0
+    let glowX = 0, glowY = 0, targetX = 0, targetY = 0
     const render = () => {
-      x += (targetX - x) * .23
-      y += (targetY - y) * .23
-      glowRef.current?.style.setProperty('transform', `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`)
-      frame = Math.hypot(x - targetX, y - targetY) > .25 ? requestAnimationFrame(render) : 0
+      glowX += (targetX - glowX) * .23
+      glowY += (targetY - glowY) * .23
+      glowRef.current?.style.setProperty('transform', `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`)
+      frame = Math.hypot(glowX - targetX, glowY - targetY) > .25 ? requestAnimationFrame(render) : 0
     }
     const move = (event) => {
       if(!enabled() || event.pointerType==='touch') return
-      if (!root.classList.contains('cursor-visible')) { x = event.clientX; y = event.clientY }
+      if (!root.classList.contains('cursor-visible')) { glowX = event.clientX; glowY = event.clientY }
       targetX = event.clientX; targetY = event.clientY
       if (!frame) frame = requestAnimationFrame(render)
       root.classList.add('cursor-visible')
