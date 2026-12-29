@@ -45,7 +45,7 @@ function WanPaths() {
     </div>
     <p aria-live="polite">{backup ? 'WAN2 carries traffic' : 'WAN1 carries traffic'}</p>
     <button type="button" onClick={() => setBackup(value => !value)}>{backup ? 'Return to WAN1' : 'Show failover to WAN2'}</button>
-    <Link to="/projects/sdwan-it-ot-security-lab#architecture">Open diagram in case study <ArrowUpRight size={13} /></Link>
+    <Link to="/projects/sdwan-it-ot-security-lab#topology">Open diagram in case study <ArrowUpRight size={13} /></Link>
   </div>
 }
 

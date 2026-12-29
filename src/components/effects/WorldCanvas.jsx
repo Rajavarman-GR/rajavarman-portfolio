@@ -5,7 +5,7 @@ import { projectTunnel } from './tunnel'
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
 const mix = (a, b, t) => a + (b - a) * t
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t) }
-const COUNT = 8000
+const COUNT = 6500
 const nodes = [
   ...[[.28,.48],[.72,.48],[.5,.22]].flatMap(([cx,cy], region) =>
     Array.from({ length: 12 }, (_, i) => [cx + Math.cos(i * Math.PI / 6) * (region === 2 ? .105 : .12), cy + Math.sin(i * Math.PI / 6) * .16, region])),
@@ -56,6 +56,7 @@ export default function WorldCanvas() {
     let intro = !media.matches && scrollY === 0 && !sessionStorage.getItem("portfolio-particles-arrived") ? 0 : 1
     const skipIntro = () => { intro = 1; sessionStorage.setItem("portfolio-particles-arrived", "1") }
     let anchors = [[0, 0], [1, 1]], otY = Infinity
+    const projection = { x: 0, y: 0 }
     const pointer = { x: -1000, y: -1000 }
     let rippleX = 0, rippleY = 0, rippleAge = 1
     const ripple = (x, y) => { rippleX = x; rippleY = y; rippleAge = 0 }
@@ -124,6 +125,10 @@ export default function WorldCanvas() {
       const reassemble = onHome ? smooth(.91, 1, p) : 0
       const skillsFade = smooth(.18, .24, progress) * (1 - smooth(.27, .35, progress))
       const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, 3.5, reassemble)
+      const tunnelSize = Math.min(w, h)
+      const tunnelX = w * (.52 + Math.sin(elapsed * .21) * .025)
+      const tunnelY = h * (.47 + Math.cos(elapsed * .17) * .022)
+      const workMix = smooth(.49, .66, p)
       let baseCount = 0, accentCount = 0
       for (let i = 0; i < count; i++) {
         const q = pts[i], theta = q.fx * Math.PI * 12
@@ -131,7 +136,6 @@ export default function WorldCanvas() {
         const sx = .5 + (q.fx - .5) * 1.55 + Math.sin(q.fy * 19 + elapsed * .24) * .017, sy = .5 + (q.fy - .5) * 1.8 + Math.cos(q.fx * 17 + elapsed * .2) * .017
         const depth = .45 + q.lane * .28
         const waveX = q.fx, waveY = .53 + depth * .17 * Math.sin(q.fx * (10 + q.lane * 2) + elapsed * (.2 + q.lane * .1)) + (q.fy - .5) * (.12 + q.lane * .11)
-        const workMix = smooth(.49, .66, p)
         const streamY = .18 + (i % 36) / 36 * .65 + Math.sin(q.fx * 8 + elapsed * .7 + q.phase * 5) * .007
         const tx = mix(mix(mix(sx, q.nx, topo / Math.max(.001, scatter + topo)), waveX, landscape), mix(.58 + q.fx * .48, .55 + (q.nx - .5) * .65, projectFocus), workMix)
         const ty = mix(mix(mix(sy, q.ny, topo / Math.max(.001, scatter + topo)), waveY, landscape), mix(streamY, q.ny, projectFocus), workMix)
@@ -139,13 +143,17 @@ export default function WorldCanvas() {
         let y = mix(.5 + (q.gy - .5) * scale * .85 / h, ty, Math.max(stagger * scatter, topo, landscape, workMix)) * h
         if (intro < 1 && moving && onHome && p < .02) {
           const arrival = smooth(0, 1, intro)
-          const entry = projectTunnel(q, 0, 0, w, h)
+          const entry = projectTunnel(q, 0, w * .52, h * .47, tunnelSize, projection)
           x = mix(w * .52 + (entry.x - w * .52) * (.24 + intro), x, arrival)
           y = mix(h * .47 + (entry.y - h * .47) * (.24 + intro), y, arrival)
         }
-        const portal = projectTunnel(q, p, elapsed, w, h)
-        x = mix(mix(x, portal.x, tunnel), w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
-        y = mix(mix(y, portal.y, tunnel), h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
+        if (tunnel > .001) {
+          const portal = projectTunnel(q, p, tunnelX, tunnelY, tunnelSize, projection)
+          x = mix(x, portal.x, tunnel)
+          y = mix(y, portal.y, tunnel)
+        }
+        x = mix(x, w * (w < 760 ? .5 : .49) + (q.gx - .5) * scale * .63, reassemble)
+        y = mix(y, h * (w < 760 ? .78 : .49) + (q.gy - .5) * scale * .64, reassemble)
         x += Math.sin(theta + elapsed * 2) * impulse * 35 * q.phase
         y += Math.cos(theta + elapsed * 2) * impulse * 35 * q.phase
         const dx = x - pointer.x, dy = y - pointer.y, distance = Math.hypot(dx, dy)

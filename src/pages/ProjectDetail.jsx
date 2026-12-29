@@ -19,7 +19,7 @@ export default function ProjectDetail() {
         <div><p>{project.description}</p><a href={project.githubUrl} target="_blank" rel="noreferrer">Explore source code ↗</a></div>
       </div>
     </header>
-    <div className="case-media" id={slug === 'network-packet-sniffer' ? 'architecture' : undefined}>
+    <div className="case-media" id={slug === 'network-packet-sniffer' ? 'architecture' : 'topology'}>
       {slug === 'network-packet-sniffer' ? <PacketJourney /> : project.images.map(image => <figure key={image.src}>
         <a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full-size diagram: ${project.title}`}>
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" />
