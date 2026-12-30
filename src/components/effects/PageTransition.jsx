@@ -17,64 +17,52 @@ function Arrival({ location, ready }) {
   return null
 }
 
-export default function PageTransition({ children }) {
+export default function PageTransition({ children, preload }) {
   const next = useLocation()
   const action = useNavigationType()
   const [shown, setShown] = useState(next)
   const [phase, setPhase] = useState('idle')
-  const timers = useRef([])
+  const timer = useRef(0)
   const current = useRef(next)
   const positions = useRef(new Map())
   const lastArrival = useRef(null)
   const latest = useRef(next)
-  const stage = useRef('idle')
-
-  const changeStage = (value) => {
-    stage.current = value
-    setPhase(value)
-  }
-  const cancel = () => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-  }
-
   useLayoutEffect(() => {
     const previous = history.scrollRestoration
     history.scrollRestoration = 'manual'
     return () => {
       history.scrollRestoration = previous
-      cancel()
+      clearTimeout(timer.current)
     }
   }, [])
 
   useLayoutEffect(() => {
     latest.current = next
-    cancel()
     const old = current.current
-    if (old.key === next.key) {
-      changeStage('idle')
-      return
-    }
-    positions.current.set(old.key, scrollY)
-    if (positions.current.size > 80)
-      positions.current.delete(positions.current.keys().next().value)
-    const direct =
-      old.pathname === next.pathname ||
-      [old.pathname, next.pathname].includes('/recruiter') ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (old.key === next.key) return
+    let active = true
     const commit = () => {
+      if (!active) return
+      positions.current.set(old.key, scrollY)
+      if (positions.current.size > 80)
+        positions.current.delete(positions.current.keys().next().value)
+
+      clearTimeout(timer.current)
+      const warp = old.pathname !== next.pathname &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      setPhase(warp ? next.key : 'idle')
+      if (warp) {
+        window.dispatchEvent(new Event('portfolio:route-warp'))
+        timer.current = setTimeout(() => setPhase('idle'), 720)
+      }
       current.current = next
       setShown(next)
     }
-    if (direct) {
-      changeStage('idle')
-      commit()
-      return
-    }
-    changeStage('fade-out')
-    window.dispatchEvent(new Event("portfolio:route-warp"))
-    commit()
-  }, [next])
+    const pending = preload(next.pathname)
+    if (pending) pending.then(commit, commit)
+    else commit()
+    return () => { active = false }
+  }, [next, preload])
 
   const ready = useCallback((location) => {
     if (
@@ -93,22 +81,13 @@ export default function PageTransition({ children }) {
       })
     if (!initial)
       document.getElementById('main')?.focus({ preventScroll: true })
-    if (stage.current === 'fade-out') {
-      changeStage('fade-in')
-      timers.current.push(setTimeout(() => changeStage('idle'), 720))
-    }
   }, [action])
 
   return (
-    <div className="route-system" data-stage={phase}>
+    <div className="route-system" data-stage={phase === 'idle' ? 'idle' : 'warp'}>
+      {phase !== 'idle' && <div key={phase} className="route-warp" aria-hidden="true" />}
       <div className="route-surface" key={shown.pathname}>
-        <Suspense
-          fallback={
-            <p role="status" className="editorial">
-              Loading page
-            </p>
-          }
-        >
+        <Suspense fallback={null}>
           <RouteBoundary key={shown.key} url={shown.pathname + shown.search + shown.hash}>
             {children(shown)}
           </RouteBoundary>

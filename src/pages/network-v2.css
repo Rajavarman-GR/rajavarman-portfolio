@@ -427,3 +427,19 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
 .network-v2 :is(.concept-container, .world-chapter) {
   background: radial-gradient(ellipse at center, rgb(8 9 10 / 84%) 12%, transparent 78%);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-warp {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 23%, rgb(115 156 168 / 24%) 64%, rgb(8 9 10 / 72%) 100%);
+    animation: route-warp 720ms ease-out both;
+  }
+  @keyframes route-warp {
+    0% { opacity: .75; transform: scale(.85); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.45); }
+  }
+}

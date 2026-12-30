@@ -33,7 +33,7 @@ export function animateRoute(scope) {
         })
       }
 
-      if (scope.closest('[data-stage="fade-out"]')) {
+      if (scope.closest('[data-stage="warp"]')) {
         const header = document.querySelector('.archive-header')
         if (header) gsap.from(header, { opacity: .7, y: -6, duration: .4, ease: 'power2.out', clearProps: 'opacity,transform' })
       }

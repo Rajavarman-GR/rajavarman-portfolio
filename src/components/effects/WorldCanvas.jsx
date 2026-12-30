@@ -233,6 +233,7 @@ export default function WorldCanvas() {
     const observer = new ResizeObserver(resize); observer.observe(surface)
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); else { cancelAnimationFrame(frame); frame = 0 } }); io.observe(section)
     window.addEventListener('pointermove', move); window.addEventListener('pointerleave', leave); window.addEventListener('click', click)
+    window.addEventListener('portfolio:route-warp', startWarp)
     window.addEventListener('portfolio:particle-disturbance', disturb)
     window.addEventListener('keydown', skipIntro); window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
     const routeObserver = new MutationObserver(records => {
