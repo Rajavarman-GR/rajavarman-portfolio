@@ -204,6 +204,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <div className="contact-monogram" aria-hidden="true">GR</div>
       </section>
     </div>
   )

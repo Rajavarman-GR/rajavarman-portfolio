@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react'
+import { lazy } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import SiteLayout from './components/layout/SiteLayout'
 import CustomCursor from './components/effects/CustomCursor'
@@ -7,7 +7,7 @@ import ScrollProgress from './components/effects/ScrollProgress'
 import QuizPopup from './components/interactions/QuizPopup'
 
 import Home from './pages/Home'
-// Start the destination chunk while the outgoing columns are still closing.
+// Share the same import between preloading and the initial lazy render.
 function page(load) {
   let loaded
   let pending
@@ -32,14 +32,18 @@ const NotFound = page(() => import('./pages/NotFound'))
 const Insights = page(() => import('./pages/Insights'))
 const Notebook = page(() => import('./pages/Notebook'))
 const screens = { about: About, projects: Projects, experience: Experience, contact: Contact, insights: Insights, community: Notebook, research: Notebook, recruiter: Notebook }
+function preloadRoute(pathname) {
+  const parts = pathname.toLowerCase().split('/').filter(Boolean)
+  if (!parts.length) return
+  const [section, slug] = parts
+  const known = Object.hasOwn(screens, section) && parts.length <= 2
+  const screen = known && section === 'projects' && slug ? ProjectDetail
+    : known && (!slug || section === 'insights') ? screens[section] : NotFound
+  return screen.warm()
+}
+
 export default function App() {
   const location = useLocation()
-  useEffect(() => {
-    const [section, slug] = location.pathname.split('/').filter(Boolean)
-    if (!section) return
-    const screen = section === 'projects' && slug ? ProjectDetail : screens[section] ?? NotFound
-    screen.warm().catch(() => {})
-  }, [location.pathname])
 
   return (
     <>
@@ -48,7 +52,7 @@ export default function App() {
       <CustomCursor />
       {location.pathname === "/research" && <QuizPopup />}</>}
       <SiteLayout>
-        <PageTransition>
+        <PageTransition preload={preloadRoute}>
           {displayLocation=><Routes location={displayLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
