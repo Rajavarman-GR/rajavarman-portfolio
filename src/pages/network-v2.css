@@ -241,7 +241,7 @@ body:has(.scroll-network) .route-surface { padding-top: 0; }
 .opening-location { top: 42px; }
 .opening-actions { position: absolute; bottom: 42px; left: clamp(24px, 4vw, 64px); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 14px; }
 .opening-prompt, .opening-explore { min-height: 44px; align-content: center; }
-.world-chapter { display: flex; height: 110svh; flex-direction: column; align-items: center; justify-content: center; padding: 40px; background: transparent; text-align: center; }
+.world-chapter { display: flex; height: auto; flex-direction: column; align-items: center; justify-content: center; padding: 40px; background: transparent; text-align: center; }
 .world-chapter h2 { font: 600 clamp(32px, 5vw, 72px)/1.05 var(--font-display); }
 .world-chapter p { margin-top: 18px; font-size: 16px; }
 .network-v2 .concept-experience h2,
@@ -254,13 +254,13 @@ body:has(.scroll-network) .route-surface { padding-top: 0; }
   .network-v2 .concept-project-frame { margin-left: 110px; }
 }
 .world-chapter h2 { color: var(--ink); text-shadow: 0 2px 22px rgb(8 9 10 / 55%); will-change: opacity, transform; }
-.world-skills { min-height: 82svh; display: flex; align-items: center; padding-block: 120px; }
+.world-skills { display: flex; align-items: center; padding-block: clamp(68px, 10vh, 104px); }
 .world-skills h2 { max-width: 11ch; margin: 22px 0 80px; font: 600 clamp(48px, 7vw, 108px)/.98 var(--font-display); letter-spacing: -.045em; }
 .world-skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--line); padding-top: 26px; }
 .world-skills-grid p { font-size: clamp(19px, 2vw, 28px); line-height: 1.25; }
 .world-skills-grid span { display: inline-block; margin-top: 16px; color: var(--muted); font-size: 13px; }
 .it-chapter { min-height: 125svh; position: relative; overflow: hidden; }
-.ot-chapter { min-height: 155svh; position: relative; overflow: hidden; margin: 10svh 0 0; border-top: 1px solid var(--line); }
+.ot-chapter { min-height: 155svh; position: relative; overflow: hidden; margin: 0; border-top: 1px solid var(--line); }
 .world-chapter .portfolio-overline { position: relative; z-index: 2; color: var(--sage); }
 .world-chapter h2 { position: relative; z-index: 2; max-width: 13ch; margin-top: 26px; }
 .world-chapter > p:last-child { position: relative; z-index: 2; }
@@ -336,8 +336,6 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
   .network-opening .opening-identity,
   .opening-location { top: 28px; }
   .opening-actions { bottom: calc(104px + env(safe-area-inset-bottom)); gap: 10px 18px; font-size: 12px; }
-  .world-chapter { height: 90svh; }
-  .world-skills { min-height: 95svh; padding-block: 100px; }
   .world-skills h2 { margin-bottom: 52px; }
   .world-skills-grid { grid-template-columns: 1fr; gap: 24px; }
   .world-skills-grid p { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
@@ -352,7 +350,6 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
 @media (prefers-reduced-motion: reduce) {
   .scroll-network { height: 100svh; }
   .scroll-network-claim { display: none; }
-  .world-chapter { height: 70svh; }
   .packet-lane::after { animation: none; left: 55%; }
 }
 .packet-dissector { padding: clamp(16px, 4vw, 52px); border: 1px solid var(--line); background: rgb(8 9 10 / 92%); color: var(--ink); }
@@ -370,7 +367,7 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
   .packet-hex::after { content: ''; position: absolute; inset: 0 0 auto; border-top: 1px solid var(--sage); pointer-events: none; animation: packet-scan .65s ease-out both; }
   @keyframes packet-scan { from { top: 0; opacity: .7; } to { top: 100%; opacity: 0; } }
 }
-.it-chapter, .ot-chapter { min-height: 70svh; height: auto; padding-block: clamp(96px, 16vh, 180px); }
+.it-chapter, .ot-chapter { min-height: 0; height: auto; padding-block: clamp(82px, 13vh, 136px); }
 .mixed-headline .voice-serif { font: italic 400 .96em "IBM Plex Serif", Georgia, serif; }
 .mixed-headline .voice-mono { font: 400 .76em var(--font-mono); letter-spacing: -.075em; overflow-wrap: anywhere; }
 .mixed-headline .voice-sans { font: 400 .83em var(--font-body); }
@@ -381,14 +378,13 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
 .has-custom-cursor :is(.archive-project, .concept-project, button):hover { border-color: color-mix(in srgb, var(--glow) 38%, var(--line)); }
 @media (prefers-reduced-motion: reduce), (hover: none) { .cursor-glow { display: none; } }
 .skip-work { position: absolute; z-index: 4; left: clamp(24px, 4vw, 64px); top: calc(100svh - 180px); color: var(--sage); font-size: .85rem; }
-.journey-chapter { display: block; position: relative; min-height: 118svh; height: auto; padding: 0; overflow: visible; }
-.journey-sticky { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; justify-items: center; padding: 24px 28px 100px; text-align: center; }
+.journey-chapter { display: block; position: relative; height: auto; padding: 0; overflow: visible; }
+.journey-sticky { display: grid; align-content: center; justify-items: center; padding: clamp(66px, 12vh, 112px) 28px; text-align: center; }
 .journey-sticky > h2 { max-width: 15ch; font: 700 clamp(36px, 7vw, 96px)/.99 var(--font-display); margin: .27em 0; }
 .journey-sticky > p { z-index: 1; }
 .journey-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 61; transform-origin: left; background: var(--glow); animation: journey-progress linear both; animation-timeline: scroll(root block); pointer-events: none; }
 @keyframes journey-progress { from {transform: scaleX(0)} to {transform: scaleX(1)} }
 @supports not (animation-timeline: scroll()) { .journey-progress { display: none; } }
-@media (max-width: 760px) { .journey-chapter { min-height: 108svh; } }
 @media (prefers-reduced-motion: reduce) {
   .journey-progress { display: none; }
   .journey-chapter, .journey-sticky { min-height: 0; }
