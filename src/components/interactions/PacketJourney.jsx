@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PacketDissector from './PacketDissector'
 
+const layers = ['Ethernet', 'IPv4', 'UDP', 'DNS']
 const stages = ['Capture', 'Decoder', 'Flow view', 'Investigation']
 
 export default function PacketJourney() {
@@ -20,17 +21,17 @@ export default function PacketJourney() {
       flight?.revert()
       if (media.matches) return
       const planes = region.current.querySelectorAll('.packet-flight span')
-      flight = gsap.fromTo(planes, {
-        scale: .2, x: 0, y: 0, opacity: .25,
-      }, {
-        scale: 1, x: index => (index - 1.5) * 14, y: index => (index - 1.5) * 17,
-        opacity: 1, ease: 'none', scrollTrigger: {
-          trigger: region.current, start: 'top 95%', end: 'top 45%', scrub: true,
-        },
+      const packet = region.current.querySelector('.packet-arrival')
+      flight = gsap.timeline({
+        scrollTrigger: { trigger: region.current, start: 'top 95%', end: 'top 45%', scrub: true },
       })
+        .fromTo(packet, { xPercent: -150, opacity: 1 }, { xPercent: 0, duration: .45 })
+        .to(packet, { opacity: 0, duration: .15 })
+        .fromTo(planes, { y: index => (1.5 - index) * 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: .4 }, .45)
       trigger = ScrollTrigger.create({
         trigger: region.current,
-        start: 'top 85%',
+        start: 'top 45%',
         end: 'bottom 35%',
         onUpdate: ({ progress }) => setActive(Math.min(3, Math.floor(progress * 4))),
       })
@@ -51,8 +52,9 @@ export default function PacketJourney() {
 
   return (
     <div ref={region} className="packet-journey">
-      <div className="packet-flight" aria-hidden="true">
-        {stages.map(stage => <span key={stage} />)}
+      <div className="packet-flight" aria-label="DNS packet layers">
+        <span className="packet-arrival" aria-hidden="true">Packet</span>
+        {layers.map(layer => <span key={layer}>{layer}</span>)}
       </div>
       <ol className="packet-stages" aria-label="Packet investigation workflow">
         {stages.map((stage, index) => <li key={stage} aria-current={active === index ? 'step' : undefined}>{stage}</li>)}
@@ -62,7 +64,7 @@ export default function PacketJourney() {
         <button type="button" onClick={() => setPaused(value => !value)}>{paused ? 'Follow scroll' : 'Pause scroll updates'}</button>
         <button type="button" onClick={() => step(1)} disabled={active === 3}>Next step</button>
       </div>
-      <PacketDissector journeyLayer={active} onLayerSelect={() => setPaused(true)} />
+      <PacketDissector onLayerSelect={() => setPaused(true)} />
     </div>
   )
 }
