@@ -423,3 +423,7 @@ body:has(.network-v2) .archive-header > nav a { min-height: 32px; font: 14px var
   #topology figcaption { flex-wrap: wrap; }
 }
 .mixed-headline [data-heading-word] { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+
+.network-v2 :is(.concept-container, .world-chapter) {
+  background: radial-gradient(ellipse at center, rgb(8 9 10 / 84%) 12%, transparent 78%);
+}
