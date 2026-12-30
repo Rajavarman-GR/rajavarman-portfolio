@@ -50,7 +50,7 @@ body .portfolio-intro {
 }
 
 .portfolio-intro .portfolio-role em,
-.portfolio-home h2 span,
+.portfolio-home h2 :is(.voice-serif, .voice-mono, .voice-sans),
 .portfolio-home h2 em {
   color: var(--signal);
 }
