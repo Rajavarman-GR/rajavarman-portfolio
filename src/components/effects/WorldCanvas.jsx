@@ -100,7 +100,10 @@ export default function WorldCanvas() {
       impulse = .65
       wake()
     }
-    const updateMotion = () => wake()
+    const updateMotion = () => {
+      pointer.x = pointer.y = -1000
+      wake()
+    }
     function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
@@ -120,7 +123,7 @@ export default function WorldCanvas() {
         surface.style.opacity = String(opacity)
         previousOpacity = opacity
       }
-      const p = media.matches ? (onHome ? 0 : .78) : progress
+      const p = moving ? progress : .9
       const scatter = smooth(.08, .25, p) * (1 - smooth(.35, .52, p))
       const topo = smooth(.25, .42, p) * (1 - smooth(.53, .7, p)) + smooth(.74, .86, p) * (1 - smooth(.94, 1, p))
       const landscape = smooth(.4, .56, p) * (1 - smooth(.71, .83, p))
@@ -132,7 +135,7 @@ export default function WorldCanvas() {
       const travel = p + (targetProgress - p) * .55 + warp * .13
       const tunnel = moving ? (onHome ? .25 + .75 * smooth(.025, .085, travel) : 1) : 0
       const portalMix = tunnel * smooth(.005, .17, travel) * (1 - .82 * smooth(.87, 1, travel))
-      const reassemble = onHome ? smooth(.90, .995, p) : 0
+      const reassemble = moving && onHome ? smooth(.90, .995, p) : 0
       const skillsFade = smooth(.18, .24, progress) * (1 - smooth(.27, .35, progress))
       const ambient = (1 - .97 * skillsFade) * mix(1, .18, smooth(.62, .8, p)) * mix(1, 3.5, reassemble)
       const tunnelSize = Math.min(w, h)
@@ -180,7 +183,7 @@ export default function WorldCanvas() {
         particleY[i] = y
         const lit = moving && distance < 160 ? .28 * (1 - distance / 160) : 0
         particleAlpha[i] = (q.lane === 2 && blend > .3 ? .54 : .65 + .35 * q.phase) * shimmer * ambient * (1 + .32 * tunnel) + lit
-        if (onHome && intro < 1) particleAlpha[i] *= smooth(0, .28, intro)
+        if (moving && onHome && intro < 1) particleAlpha[i] *= smooth(0, .28, intro)
         particleSize[i] = (w < 760 ? .9 : 1.2) * mix(1, .55 + q.lane * .32, landscape)
         if (q.lane === 2 && blend > .3) accentParticles[accentCount++] = i
         else baseParticles[baseCount++] = i
@@ -222,7 +225,9 @@ export default function WorldCanvas() {
         ctx.stroke()
         ctx.globalAlpha = 1
       }
-      if (moving && onHome && p > .09 && p < .94 && (p < .31 || p > .75)) drawSecurityArt(ctx, w, h, p, elapsed, pointer)
+      if (!moving || (onHome && p > .09 && p < .94 && (p < .31 || p > .75))) {
+        drawSecurityArt(ctx, w, h, p, moving ? elapsed : 0, pointer)
+      }
       if (moving && visible && !document.hidden) frame = requestAnimationFrame(draw)
     }
     const observer = new ResizeObserver(resize); observer.observe(surface)
