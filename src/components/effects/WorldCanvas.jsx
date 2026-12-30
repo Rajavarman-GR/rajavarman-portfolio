@@ -117,7 +117,6 @@ export default function WorldCanvas() {
       rippleAge = Math.min(1, rippleAge + dt * 1.8)
       const warpPhase = clamp((now - warpStarted) / 720)
       const warp = moving ? smooth(0, .18, warpPhase) * (1 - smooth(.18, 1, warpPhase)) : 0
-      const descentLight = moving && onHome ? smooth(.065, .09, progress) * (1 - smooth(.19, .225, progress)) * .34 : 0
       const opacity = onHome ? mix(.92, .66, smooth(.01, .055, progress)) : .66
       if (opacity !== previousOpacity) {
         surface.style.opacity = String(opacity)
