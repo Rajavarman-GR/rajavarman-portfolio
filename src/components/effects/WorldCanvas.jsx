@@ -48,6 +48,7 @@ export default function WorldCanvas() {
     const baseParticles = new Uint16Array(COUNT)
     const accentParticles = new Uint16Array(COUNT)
     let w = 1, h = 1, dpr = 1, frame = 0, last = 0, elapsed = 0, progress = 0, targetProgress = 0, visible = true, stopped = false, impulse = 0, projectFocus = 0, targetFocus = 0
+    let openingTrack = null, openingVisible = false
     let onHome = false
     let velocity = 0
     let warpStarted = -Infinity
@@ -70,6 +71,7 @@ export default function WorldCanvas() {
         const section = document.getElementById(id)
         return section ? section.getBoundingClientRect().top + scrollY : Infinity
       }
+      openingTrack = document.querySelector('.opening-journey')
       otY = offset('ot')
       anchors = [[0, 0], ...Object.entries({ descent: .08, skills: .24, about: .29, it: .37, work: .62, ot: .76, research: .87, experience: .93, contact: 1 })
         .map(([id, phase]) => [offset(id), phase]).filter(([y]) => Number.isFinite(y))]
@@ -82,6 +84,9 @@ export default function WorldCanvas() {
     }
     const scroll = () => {
       if (scrollY > 10 && intro < 1) skipIntro()
+      openingVisible = Boolean(openingTrack && openingTrack.getBoundingClientRect().bottom > 0)
+      surface.hidden = openingVisible
+      surface.style.visibility = openingVisible ? 'hidden' : 'visible'
       let segment = 0
       while (segment < anchors.length - 2 && scrollY > anchors[segment + 1][0]) segment++
       targetProgress = onHome && anchors.length > 1 ? mix(anchors[segment][1], anchors[segment + 1][1], clamp((scrollY - anchors[segment][0]) / Math.max(1, anchors[segment + 1][0] - anchors[segment][0]))) : .22 + .48 * clamp(scrollY / Math.max(innerHeight, document.documentElement.scrollHeight - innerHeight))
@@ -104,9 +109,10 @@ export default function WorldCanvas() {
       pointer.x = pointer.y = -1000
       wake()
     }
-    function wake() { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw) }
+    function wake() { if (!frame && !openingVisible && visible && !document.hidden) frame = requestAnimationFrame(draw) }
     function draw(now) {
       frame = 0
+      if (openingVisible) return
       if (intro < 1 && onHome && pts.length) { intro = Math.min(1, intro + (last ? (now - last) / 690 : 0)); if (intro === 1) skipIntro() }
       const moving = !media.matches && !stopped
       if (moving) elapsed += Math.min((now - (last || now)) / 1000, .04)
@@ -236,7 +242,7 @@ export default function WorldCanvas() {
     window.addEventListener('portfolio:particle-disturbance', disturb)
     window.addEventListener('keydown', skipIntro); window.addEventListener('scroll', scroll, { passive: true }); document.addEventListener('visibilitychange', wake); media.addEventListener('change', updateMotion)
     const routeObserver = new MutationObserver(records => {
-      if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 && (node.matches('.route-surface, .network-opening, .network-v2') || node.querySelector('.network-opening'))))) measure(true)
+      if (records.some(record => [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1 && (node.matches('.route-surface, .opening-journey, .network-v2') || node.querySelector('.opening-journey'))))) measure(true)
     })
     const main = document.getElementById('main')
     if (main) { routeObserver.observe(main, { childList: true, subtree: true }); observer.observe(main) }

@@ -104,7 +104,8 @@ export function createPointSurface(host, count, invalidate) {
         ctx.setTransform(density, 0, 0, density, 0, 0)
         ctx.clearRect(0, 0, width, height)
         for (let i = 0; i < data.length; i += stride) {
-          const [x, y, size, opacity, tint, aspect] = data.subarray(i, i + stride)
+          const x = data[i], y = data[i + 1], size = data[i + 2]
+          const opacity = data[i + 3], tint = data[i + 4], aspect = data[i + 5]
           ctx.fillStyle = tint > .5 ? '#e0ab6b' : '#badede'
           ctx.globalAlpha = opacity
           ctx.fillRect(x - size * aspect / 2, y - size / 2, size * aspect, size)
