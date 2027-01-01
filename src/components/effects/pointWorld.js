@@ -10,6 +10,8 @@ export function createPointWorld(host, track, points) {
   const reduced = () => media.matches
   let width, height, frame = 0, visible = false, elapsed = 0, previous = 0, disposed = false
   let top = 0, step = 1, pointerX = -10000, pointerY = -10000, pulse = 0
+  const offsets = new Float32Array(points.length * 4)
+  let driftX = 0, driftY = 0
   const surface = createPointSurface(host, points.length, wake)
   function wake() {
     if (!disposed && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw)
@@ -39,6 +41,9 @@ export function createPointWorld(host, track, points) {
     const turn = Math.sin(t * .18) * .055 + ease(p - 1) * (.33 + Math.sin(t * .12) * .17)
     const cs = Math.cos(turn), sn = Math.sin(turn)
     const scale = Math.min(width * .31, height * .31)
+    const springDt = Math.min(.033, dt)
+    const drag = Math.exp(-springDt * 10)
+    driftX *= drag; driftY *= drag
     const data = surface.data
     for (let i = 0; i < points.length; i++) {
       const q = points[i]
@@ -72,10 +77,25 @@ export function createPointWorld(host, track, points) {
       const zoom = depth * scale * (1 + Math.sin(t * .65) * .012)
       let sx = width / 2 + x * zoom, sy = height / 2 + y * zoom
       const dx = sx - pointerX, dy = sy - pointerY
-      const distance = Math.sqrt(dx * dx + dy * dy)
-      if (!still && distance > 0 && distance < 100) {
-        const push = (1 - distance / 100) ** 2 * (16 + pulse * 24) / distance
-        sx += dx * push; sy += dy * push
+      // A damped displacement field carries a little of the pointer's momentum.
+      // Front particles displace farther and settle after the pointer has left.
+      const k = i * 4
+      if (!still) {
+        const radius = Math.min(135, width * .23) * Math.sqrt(depth)
+        const distance2 = dx * dx + dy * dy
+        let forceX = 0, forceY = 0
+        if (distance2 < radius * radius) {
+          const d = Math.sqrt(distance2) + 1
+          const weight = (1 - d / radius) ** 2 * Math.min(depth, 2)
+          const push = (22 + pulse * 42) / d
+          forceX = weight * (dx * push + driftX * .3 - dy * .065)
+          forceY = weight * (dy * push + driftY * .3 + dx * .065)
+        }
+        offsets[k + 2] = (offsets[k + 2] + (forceX - offsets[k]) * 155 * springDt) * drag
+        offsets[k + 3] = (offsets[k + 3] + (forceY - offsets[k + 1]) * 155 * springDt) * drag
+        offsets[k] += offsets[k + 2] * springDt
+        offsets[k + 1] += offsets[k + 3] * springDt
+        sx += offsets[k]; sy += offsets[k + 1]
       }
       const j = i * 6
       data[j] = sx; data[j + 1] = sy
@@ -94,6 +114,10 @@ export function createPointWorld(host, track, points) {
   function move(e) {
     if (e.pointerType === 'touch' || reduced()) return
     const box = host.getBoundingClientRect()
+    if (pointerX > -9999) {
+      driftX = Math.max(-80, Math.min(80, e.clientX - box.left - pointerX))
+      driftY = Math.max(-80, Math.min(80, e.clientY - box.top - pointerY))
+    }
     pointerX = e.clientX - box.left; pointerY = e.clientY - box.top
   }
   function leave() { pointerX = pointerY = -10000 }
