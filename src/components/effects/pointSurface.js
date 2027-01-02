@@ -38,7 +38,7 @@ void main() {
     float depth = 4./max(1.,4.-pos.z);
     gl_Position = vec4(pos.xy*motion.z*depth/viewport*vec2(2.,-2.),0.,1.);
     gl_PointSize = max(1.,(1.45+seed*1.25)*depth*(viewport.x<650.?.76:1.))*density*aspect;
-    alpha = min(1.,(wall ? .13+.12*seed+.39*proximity : .56+.44*seed)*min(1.2,depth)*motion.w);
+    alpha = min(1.,(wall ? .22+.14*seed+.30*proximity : .56+.44*seed)*min(1.2,depth)*motion.w);
     tint = particleTint;
     return;
   }

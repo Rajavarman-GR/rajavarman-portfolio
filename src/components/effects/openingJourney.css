@@ -1,5 +1,5 @@
 .opening-journey, body:has(.opening-journey) .world-canvas {
-  --rail: clamp(118px, 11vw, 180px);
+  --rail: 0px;
   --dock: 0px;
   --page-edge: clamp(22px, 3.4vw, 60px);
   color: #e8efed;
@@ -74,4 +74,27 @@
 @media (prefers-reduced-motion: no-preference) {
   .resting-tunnel canvas { animation: tunnel-breathe 6s ease-in-out infinite alternate; }
   @keyframes tunnel-breathe { to { transform: scale(1.012); } }
+}
+
+@media (min-width: 761px) {
+  body:has(.opening-journey) .archive-header { pointer-events: none; }
+  body:has(.opening-journey) .archive-header nav a {
+    pointer-events: auto;
+    text-shadow: 0 1px 3px #08090a, 0 0 8px #08090a;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-home.opening-journey section#gallery {
+    height: 240svh;
+    display: block;
+    container-type: normal;
+  }
+  #gallery .opening-caption {
+    position: sticky;
+    top: 0;
+    height: calc(100svh - var(--dock));
+    display: grid;
+    place-content: center;
+    pointer-events: none;
+  }
 }

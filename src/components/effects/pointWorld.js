@@ -40,7 +40,8 @@ export function createPointWorld(host, track, points) {
     const index = Math.max(0, anchors.findLastIndex(y => y <= scrollY + .5))
     const next = anchors[index + 1]
     const scroll = scrollY === anchors[index] ? index : index + (next === undefined ? 0 : clamp(1 - (next - scrollY) / step))
-    const gap = Math.min(Math.abs(scrollY - (anchors[index] ?? 0)), Math.abs((next ?? Infinity) - scrollY)) / step
+    const galleryHold = index === 6 && next !== undefined && next - scrollY >= step
+    const gap = galleryHold ? 0 : Math.min(Math.abs(scrollY - (anchors[index] ?? 0)), Math.abs((next ?? Infinity) - scrollY)) / step
     const quiet = anchors.length ? 1 - .95 * ease((gap - .52) / .42) : .13
     const phase = clamp((now - warpStart) / 720)
     const warp = still ? 0 : ease(phase / .23) * (1 - ease((phase - .48) / .52))
@@ -55,7 +56,8 @@ export function createPointWorld(host, track, points) {
     driftX *= drag; driftY *= drag
     const scene = Math.floor(p), fraction = p - scene
     const tunnelWeight = Math.max(0, 1 - Math.abs(p - 6))
-    const fly = ease((p - 5.48) / 1.5) * .82 + phase * warp * .48
+    const ambientTravel = still ? 0 : scrollY / step * .065
+    const fly = ambientTravel + ease((p - 5.48) / 1.5) * .82 + phase * warp * .48
     const data = surface.data
     const gpuTunnel = host.dataset.renderer === 'webgl2' && scene >= 5 && scene <= 6 &&
       !warp && pointerX < -9999 && now >= settleUntil
@@ -124,7 +126,7 @@ export function createPointWorld(host, track, points) {
         angle = Math.atan2(y, x)
       }
       if (q.wall) {
-        alpha = .13 + .12 * q.seed + .39 * Math.max(warp, tunnelWeight)
+        alpha = .22 + .14 * q.seed + .30 * Math.max(warp, tunnelWeight)
       } else {
         const rx = x * cs + z * sn
         z = z * cs - x * sn - (1 - entry) * (6 + q.seed * 5)
