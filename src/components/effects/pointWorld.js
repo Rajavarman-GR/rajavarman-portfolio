@@ -14,7 +14,7 @@ export function createPointWorld(host, track, points) {
   const tube = [0, 0, 0]
   const offsets = new Float32Array(points.length * 4)
   let driftX = 0, driftY = 0, settleUntil = 0
-  const surface = createPointSurface(host, points.length, wake)
+  const surface = createPointSurface(host, points, wake)
   function wake() {
     if (!disposed && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw)
   }
@@ -57,7 +57,9 @@ export function createPointWorld(host, track, points) {
     const tunnelWeight = Math.max(0, 1 - Math.abs(p - 6))
     const fly = ease((p - 5.48) / 1.5) * .82 + phase * warp * .48
     const data = surface.data
-    for (let i = 0; i < points.length; i++) {
+    const gpuTunnel = host.dataset.renderer === 'webgl2' && scene >= 5 && scene <= 6 &&
+      !warp && pointerX < -9999 && now >= settleUntil
+    if (!gpuTunnel) for (let i = 0; i < points.length; i++) {
       const q = points[i]
       let x = q.x, y = q.y, z = q.z, alpha = .56 + .44 * q.seed
       if (p <= 2 && !q.wall) {
@@ -163,7 +165,7 @@ export function createPointWorld(host, track, points) {
     host.style.setProperty('--mouth', String(tunnelWeight * (.13 + .025 * Math.sin(t * .8))))
     const restingTunnel = tunnelWeight === 1 && phase === 1 && !still
     host.classList.toggle('resting-tunnel', restingTunnel)
-    surface.draw()
+    surface.draw(gpuTunnel ? [p, fly, scale * (1 + Math.sin(t * .65) * .012), quiet] : null)
     if (!still && (!restingTunnel || now < settleUntil)) wake()
   }
   const resize = new ResizeObserver(measure)
