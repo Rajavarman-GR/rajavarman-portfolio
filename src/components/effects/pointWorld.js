@@ -24,7 +24,7 @@ export function createPointWorld(host, track, points) {
     height = box.height
     const panels = [...track.querySelectorAll('.opening-panel')]
     step = panels[0]?.offsetHeight || innerHeight
-    anchors = panels.map(panel => panel.getBoundingClientRect().top + scrollY)
+    anchors = panels.map(panel => Math.round(panel.getBoundingClientRect().top + scrollY))
     if (host.firstChild.width !== Math.round(width * Math.min(devicePixelRatio || 1, 1.5)) || host.firstChild.height !== Math.round(height * Math.min(devicePixelRatio || 1, 1.5))) surface.resize(width, height)
     wake()
   }
@@ -39,7 +39,7 @@ export function createPointWorld(host, track, points) {
     const t = still ? 0 : elapsed
     const index = Math.max(0, anchors.findLastIndex(y => y <= scrollY + .5))
     const next = anchors[index + 1]
-    const scroll = index + (next === undefined ? 0 : clamp(1 - (next - scrollY) / step))
+    const scroll = scrollY === anchors[index] ? index : index + (next === undefined ? 0 : clamp(1 - (next - scrollY) / step))
     const gap = Math.min(Math.abs(scrollY - (anchors[index] ?? 0)), Math.abs((next ?? Infinity) - scrollY)) / step
     const quiet = anchors.length ? 1 - .95 * ease((gap - .52) / .42) : .13
     const phase = clamp((now - warpStart) / 720)
@@ -59,24 +59,27 @@ export function createPointWorld(host, track, points) {
     const data = surface.data
     for (let i = 0; i < points.length; i++) {
       const q = points[i]
-      const morph = ease((p - 1 - q.seed * .16) / .84)
-      const loose = Math.sin(Math.PI * morph)
-      let x = q.x * (1 + swell * .38), y = q.y * (1 + swell * .38), z = q.z
-      if (q.letter) {
-        const gather = ease((p - .18 - q.seed * .12) / .67)
-        x += (q.letter[0] - x) * gather
-        y += (q.letter[1] - y) * gather
-        y *= 1 - .94 * Math.sin(Math.PI * gather)
+      let x = q.x, y = q.y, z = q.z, alpha = .56 + .44 * q.seed
+      if (p <= 2 && !q.wall) {
+        const morph = ease((p - 1 - q.seed * .16) / .84)
+        const loose = Math.sin(Math.PI * morph)
+        x *= 1 + swell * .38; y *= 1 + swell * .38
+        if (q.letter) {
+          const gather = ease((p - .18 - q.seed * .12) / .67)
+          x += (q.letter[0] - x) * gather
+          y += (q.letter[1] - y) * gather
+          y *= 1 - .94 * Math.sin(Math.PI * gather)
+        }
+        x += (q.target[0] - x) * morph
+        y += (q.target[1] - y) * morph
+        z += (q.target[2] - z) * morph
+        // Curl of a sinusoidal vector potential, sampled at each seed position.
+        x += loose * (Math.cos(q.y * 7 + p) - Math.sin(q.z * 5 - p)) * .52
+        y += loose * (Math.cos(q.z * 5 - p) - Math.sin(q.x * 6 + p)) * .52
+        z += loose * (Math.cos(q.x * 6 + p) - Math.sin(q.y * 7 + p)) * 1.15
+        alpha = (1 - .85 * swell * (1 - morph)) * (.56 + .44 * q.seed)
+        if (q.letter) alpha += .32 * swell * (1 - morph)
       }
-      x += (q.target[0] - x) * morph
-      y += (q.target[1] - y) * morph
-      z += (q.target[2] - z) * morph
-      // Curl of a sinusoidal vector potential, sampled at each seed position.
-      x += loose * (Math.cos(q.y * 7 + p) - Math.sin(q.z * 5 - p)) * .52
-      y += loose * (Math.cos(q.z * 5 - p) - Math.sin(q.x * 6 + p)) * .52
-      z += loose * (Math.cos(q.x * 6 + p) - Math.sin(q.y * 7 + p)) * 1.15
-      let alpha = (1 - .85 * swell * (1 - morph)) * (.56 + .44 * q.seed)
-      if (q.letter) alpha += .32 * swell * (1 - morph)
       let aspect = 1, angle = 0, tint = q.tint
       if (p > 2 && !q.wall) {
         const from = scene === 2 ? q.target : q.shapes[scene - 3]

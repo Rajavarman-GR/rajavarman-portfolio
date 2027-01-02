@@ -8,7 +8,12 @@
 .opening-surface {
   position: absolute;
   inset: 0 0 var(--dock, 0px) var(--rail, 0px);
-  background: radial-gradient(ellipse at center, transparent 10%, rgb(98 164 174 / var(--mouth, 0)) 30%, rgb(72 116 120 / 7%) 43%, transparent 72%);
+  background: radial-gradient(ellipse at center, transparent 10%, transparent 30%, rgb(72 116 120 / 7%) 43%, transparent 72%);
+}
+.opening-surface::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 10%, #62a4ae 30%, transparent 43%);
+  opacity: var(--mouth, 0); will-change: opacity;
 }
 .opening-surface canvas { width: 100%; height: 100%; display: block; }
 .portfolio-home.opening-journey section.opening-panel {
