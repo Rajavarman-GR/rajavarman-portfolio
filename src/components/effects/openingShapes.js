@@ -1,3 +1,4 @@
+import { attachJourneyTargets, scapyLines } from './journeyShapes'
 const tau = Math.PI * 2
 const intro = ["I'm Rajavarman,", 'a cybersecurity student', 'in Chennai.']
 export const introLines = intro
@@ -9,9 +10,10 @@ function ink(lines, font, lineHeight, span) {
   canvas.height = 400
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   ctx.font = font
-  ctx.textAlign = 'center'
+  const code = lines === scapyLines
+  ctx.textAlign = code ? 'left' : 'center'
   ctx.textBaseline = 'middle'
-  lines.forEach((line, i) => ctx.fillText(line, 480, 200 + (i - (lines.length - 1) / 2) * lineHeight))
+  lines.forEach((line, i) => ctx.fillText(line, code ? 12 : 480, 200 + (i - (lines.length - 1) / 2) * lineHeight))
   const pixels = ctx.getImageData(0, 0, 960, 400).data
   const dots = []
   let left = 960, right = 0, top = 400, bottom = 0
@@ -47,7 +49,7 @@ export function openingShapes(compact) {
   const letters = ink(intro, '500 75px "IBM Plex Sans", sans-serif', 78, 2.75)
   const { edges, nodes } = network()
   const pick = list => list[Math.floor(random() * list.length)]
-  return Array.from({ length: compact ? 3900 : 9200 }, (_, i) => {
+  const points = Array.from({ length: compact ? 3900 : 9200 }, (_, i) => {
     const seed = random()
     if (i % 8 === 0) {
       const z = random() * 8 - 6, angle = random() * tau + z * .82
@@ -62,4 +64,5 @@ export function openingShapes(compact) {
     for (let k = 0; k < 3; k++) target[k] = target[k] / length + (random() - .5) * (node ? .049 : .009)
     return { x, y, z: (random() - .5) * .24, seed, target, letter: i % 4 === 0 ? pick(letters) : null, tint: node ? .95 : random() * .22 }
   })
+  return attachJourneyTargets(points, ink(scapyLines, '700 49px "IBM Plex Mono", monospace', 76, 2.98))
 }

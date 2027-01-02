@@ -1,31 +1,37 @@
 // Both backends consume the same perspective-projected point stream in CSS pixels.
 // Each vertex carries its centre, diameter, fogged opacity, tint and streak aspect.
-const stride = 6
+const stride = 7
 const vertex = `#version 300 es
 in vec4 point;
-in vec2 style;
+in vec3 style;
 uniform vec2 viewport;
 uniform float density;
 out float alpha;
 out float tint;
 out float aspect;
+out float angle;
 void main() {
   gl_Position = vec4(point.xy / viewport * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
   gl_PointSize = point.z * density * style.y;
   alpha = point.w;
   tint = style.x;
   aspect = style.y;
+  angle = style.z;
 }`
 const fragment = `#version 300 es
 precision mediump float;
 in float alpha;
 in float tint;
 in float aspect;
+in float angle;
 out vec4 colour;
 void main() {
-  vec2 uv = (gl_PointCoord - .5) * vec2(2., 2. * aspect);
+  vec2 d = 2. * (gl_PointCoord - .5);
+  vec2 axis = vec2(cos(angle), sin(angle));
+  vec2 uv = vec2(dot(d,axis), dot(d,vec2(-axis.y,axis.x)) * aspect);
   float grain = 1. - smoothstep(.48, 1., length(uv));
-  colour = vec4(mix(vec3(.73,.87,.89), vec3(.88,.67,.42), tint), grain * alpha);
+  vec3 ink = mix(vec3(.73,.87,.89), vec3(.88,.67,.42), max(tint,0.));
+  colour = vec4(mix(ink, vec3(79.,195.,255.) / 255., max(-tint,0.)), grain * alpha);
 }`
 
 function createProgram(gl) {
@@ -57,7 +63,7 @@ export function createPointSurface(host, count, invalidate) {
       buffer = gl.createBuffer()
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
       gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW)
-      for (const [name, size, offset] of [['point', 4, 0], ['style', 2, 4]]) {
+      for (const [name, size, offset] of [['point', 4, 0], ['style', 3, 4]]) {
         const loc = gl.getAttribLocation(program, name)
         gl.enableVertexAttribArray(loc)
         gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride * 4, offset * 4)
@@ -106,9 +112,14 @@ export function createPointSurface(host, count, invalidate) {
         for (let i = 0; i < data.length; i += stride) {
           const x = data[i], y = data[i + 1], size = data[i + 2]
           const opacity = data[i + 3], tint = data[i + 4], aspect = data[i + 5]
-          ctx.fillStyle = tint > .5 ? '#e0ab6b' : '#badede'
+          ctx.fillStyle = tint < -.5 ? '#4fc3ff' : tint > .5 ? '#e0ab6b' : '#badede'
           ctx.globalAlpha = opacity
-          ctx.fillRect(x - size * aspect / 2, y - size / 2, size * aspect, size)
+          if (aspect > 1.2) {
+            const angle = data[i + 6], cos = Math.cos(angle) * density, sin = Math.sin(angle) * density
+            ctx.setTransform(cos, sin, -sin, cos, x * density, y * density)
+            ctx.fillRect(-size * aspect / 2, -size / 2, size * aspect, size)
+            ctx.setTransform(density, 0, 0, density, 0, 0)
+          } else ctx.fillRect(x - size / 2, y - size / 2, size, size)
         }
       }
     },

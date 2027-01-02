@@ -1,3 +1,4 @@
+import JourneyScene from '../components/effects/JourneyScene'
 import OpeningJourney from '../components/effects/OpeningJourney'
 import MixedHeadline from '../components/MixedHeadline'
 import PacketJourney from '../components/interactions/PacketJourney'
@@ -39,7 +40,7 @@ function disturbParticles(event) {
 function WanPaths() {
   const [backup, setBackup] = useState(false)
   return <div className="wan-paths">
-    <p>Illustrative sample</p>
+    <p>Illustrative sample</p><p>From packet visibility to resilient IT/OT paths.</p>
     <div className="wan-tracks" aria-label="WAN paths">
       <span data-active={!backup}>WAN1 · Primary</span>
       <span data-active={backup}>WAN2 · Backup</span>
@@ -55,13 +56,19 @@ export default function Home() {
   const leadership = leadershipExperience[0]
 
   return (
-    <div className="portfolio-home concept-home network-v2">
+    <div className="portfolio-home concept-home network-v2 opening-journey">
       <a href="#work" className="skip-work">Skip to work</a>
       <div className="journey-progress" aria-hidden="true" />
       <OpeningJourney />
+      <JourneyScene id="practice" />
       <section id="skills" className="world-skills" aria-labelledby="skills-title"><div className="concept-container"><p className="portfolio-overline">Practice</p><MixedHeadline id="skills-title">I study how networks behave.</MixedHeadline><div className="world-skills-grid"><p>Packet capture<br /><span>Traffic and protocol investigation</span></p><p>Network segmentation<br /><span>IT/OT boundaries and policy</span></p><p>Security engineering<br /><span>Isolated labs and defensive tools</span></p></div></div></section>
       <section id="about" className="concept-about" aria-labelledby="about-title"><div className="concept-container concept-about-grid"><div><p className="portfolio-overline">About</p><MixedHeadline id="about-title">Cybersecurity student in Chennai.</MixedHeadline></div><div className="concept-about-copy"><p>I’m {profile.name}, a final-year {profile.degree} student specialising in {profile.specialisation} at {profile.institution}.</p><p>I build small tools and isolated labs to study packet flows, segmentation policies, and network controls. My work centres on network defence, security engineering, and IT/OT security.</p><Link className="concept-text-link" to="/about">More about my work <ArrowUpRight size={15} /></Link></div></div></section>
-      <section id="it" className="world-chapter it-chapter journey-chapter" aria-labelledby="it-title"><div className="journey-sticky"><div className="chapter-visual packet-visual" aria-hidden="true"><span className="packet-lane" /><span className="packet-lane" /><span className="packet-lane" /><span className="packet-node">01</span><span className="packet-node">10</span><span className="packet-node">01</span></div><p className="portfolio-overline">01 / IT · Packet analysis</p><MixedHeadline id="it-title">Every packet carries a story.</MixedHeadline><p>Follow the signal from capture to investigation.</p></div></section>
+      <div className="opening-notes"><p>Chennai, India</p><p>Network Security / OT Security<br />Security Engineering</p><a href="#skills">Explore my practice ↓</a></div>
+      <JourneyScene id="it" />
+      <JourneyScene id="scapy" />
+      <JourneyScene id="gallery" />
+      <JourneyScene id="sniffer" />
+      <JourneyScene id="ot" />
       <section
         id="work"
         className="concept-work"
@@ -72,13 +79,12 @@ export default function Home() {
             <div>
               <MixedHeadline id="current-projects-title">Current projects</MixedHeadline>
             </div>
-            <p className="concept-section-note">Simulation, packet analysis, and network defence.</p>
+            <p className="concept-section-note">Simulation, packet analysis, and network defence. Follow the signal from capture to investigation.</p>
           </header>
 
           <div className="concept-project-list">
             {featuredProjects.map((project, index) => (
               <Fragment key={project.slug}>
-              {index === 1 && <section id="ot" className="world-chapter ot-chapter journey-chapter" aria-labelledby="ot-title"><div className="journey-sticky"><div className="chapter-visual industrial-visual" aria-hidden="true"><span className="industrial-node" /><span className="industrial-node" /><span className="industrial-node" /><span className="industrial-path" /><span className="industrial-path" /></div><p className="portfolio-overline">02 / OT · Segmented systems</p><MixedHeadline id="ot-title">A boundary is a design decision.</MixedHeadline><p>From packet visibility to resilient IT/OT paths.</p></div></section>}
               <article
                 className={`concept-project${index % 2 ? ' is-reversed' : ''}`}
                 data-project-scene={index === 0 ? 'packet' : 'industrial'}
@@ -118,6 +124,7 @@ export default function Home() {
         </div>
       </section>
 
+      <JourneyScene id="interests" />
       <section id="research" className="concept-research" aria-labelledby="research-title">
         <div className="concept-container">
           <header className="concept-section-heading">
@@ -142,6 +149,7 @@ export default function Home() {
         </div>
       </section>
 
+      <JourneyScene id="milestones" />
       <section
         id="experience"
         className="concept-experience"
@@ -178,6 +186,7 @@ export default function Home() {
         </div>
       </section>
 
+      <JourneyScene id="connect" />
       <section
         id="contact"
         className="concept-contact"
@@ -204,7 +213,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="contact-monogram" aria-hidden="true">GR</div>
+
       </section>
     </div>
   )
